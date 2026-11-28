@@ -177,7 +177,7 @@ SCREENS.vs=(cfg)=>{const A=C[cfg.a.id],Bd=C[cfg.b.id];let done=false;
 /* --- combat --- */
 SCREENS.fight=()=>({focus:0,draw(dt){const M=GM;
   if(pressed.has('Escape')){if(M.cfg.net)NETS.quitAsk=!NETS.quitAsk;else{M.paused=!M.paused;UI.focus=0;}sfx('ui',1);}
-  updGame(dt);if(M.cfg.net&&GM===M){netHostTick(dt,M);netAlive(dt);}if(GM!==M||SCR.name!=='fight'){return;}
+  updGame(dt);if(M.cfg.net&&GM===M){netHostTick(dt,M);netAlive(dt,1);}if(GM!==M||SCR.name!=='fight'){return;}
   drawFight(M);drawHud(M);
   if(M.cfg.net){UI.focus=-1;netOverlay();return;}
   if(!M.paused){if(reg(224,28,32,20,()=>{M.paused=true;UI.focus=0;})&&UI.moved){}gh.fillStyle='rgba(12,10,28,.6)';gh.fillRect(233,34,14,9);gh.fillStyle='#c8d0f0';gh.fillRect(237,36,2,5);gh.fillRect(241,36,2,5);UI.focus=-1;}

@@ -2113,7 +2113,7 @@ SCREENS.vs=(cfg)=>{const A=C[cfg.a.id],Bd=C[cfg.b.id];let done=false;
 /* --- combat --- */
 SCREENS.fight=()=>({focus:0,draw(dt){const M=GM;
   if(pressed.has('Escape')){if(M.cfg.net)NETS.quitAsk=!NETS.quitAsk;else{M.paused=!M.paused;UI.focus=0;}sfx('ui',1);}
-  updGame(dt);if(M.cfg.net&&GM===M){netHostTick(dt,M);netAlive(dt);}if(GM!==M||SCR.name!=='fight'){return;}
+  updGame(dt);if(M.cfg.net&&GM===M){netHostTick(dt,M);netAlive(dt,1);}if(GM!==M||SCR.name!=='fight'){return;}
   drawFight(M);drawHud(M);
   if(M.cfg.net){UI.focus=-1;netOverlay();return;}
   if(!M.paused){if(reg(224,28,32,20,()=>{M.paused=true;UI.focus=0;})&&UI.moved){}gh.fillStyle='rgba(12,10,28,.6)';gh.fillRect(233,34,14,9);gh.fillStyle='#c8d0f0';gh.fillRect(237,36,2,5);gh.fillRect(241,36,2,5);UI.focus=-1;}
@@ -2235,7 +2235,7 @@ boot();
 
 /* ===== 12_online.js ===== */
 /* ---------------- Joc en línia (sales amb codi, Supabase Realtime) ---------------- */
-const NETCFG={url:'https://nttmojdapmseghvhdkcq.supabase.co',key:'sb_publishable_FCe3iwSXvI5ieX88_E4uTQ_cKzrsXv0',lib:'vendor/supabase.js',rate:1/20};
+const NETCFG={url:'https://nttmojdapmseghvhdkcq.supabase.co',key:'sb_publishable_FCe3iwSXvI5ieX88_E4uTQ_cKzrsXv0',lib:'vendor/supabase.js',rate:1/10};
 const NETMODE=(()=>{try{return new URLSearchParams(location.search).get('net')||'';}catch(e){return'';}})();
 const NET_OK=NETMODE==='local'||!/claude/i.test(location.hostname||'');
 const NETS={room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],sendT:0,kaT:0,rin:null,gin:null,status:''};
@@ -2298,7 +2298,7 @@ function netRead(f){const i=f.inp,r=NETS.rin;if(!r||NETS.lost){for(const k in i)
 function netGuestInput(dt){const pf=NETS.gpf||(NETS.gpf={ctrl:'solo',inp:{}});readInput(pf);const i=pf.inp,G=NETS.gin||(NETS.gin={c:{},h:[0,0,0,0],dirty:true});
   const h=[i.left?1:0,i.right?1:0,i.up?1:0,i.down?1:0];if(h.join()!==G.h.join()){G.h=h;G.dirty=true;}
   for(const k of NETEDGE){const p=k==='up'?codesFor('solo','up').some(c=>pressed.has(c)):i[k];if(p){G.c[k]=(G.c[k]||0)+1;G.dirty=true;}}
-  NETS.sendT-=dt;if((G.dirty&&NETS.sendT<=0)||NETS.sendT<-.4){netSend('in',{h:G.h,c:G.c});G.dirty=false;NETS.sendT=1/30;}}
+  NETS.sendT-=dt;if((G.dirty&&NETS.sendT<=0)||NETS.sendT<-.9){netSend('in',{h:G.h,c:G.c});G.dirty=false;NETS.sendT=1/12;}}
 /* instantànies de l'estat (amfitrió -> convidat) */
 const DROPF=new Set(['d','ai','inp','o','trail']),DROPM=new Set(['f','ents','events','parts']);
 function r2(v){return Number.isInteger(v)?v:Math.round(v*100)/100;}
@@ -2322,7 +2322,7 @@ function netHostTick(dt,M){NETS.sendT-=dt;if(NETS.sendT<=0){NETS.sendT=NETCFG.ra
 {const _sfx=sfx,_fxs=fxs;sfx=function(k,f){if(NETS.role==='host'&&GM&&GM.cfg&&GM.cfg.net&&NETS.sq.length<40)NETS.sq.push('s:'+k);return _sfx(k,f);};
   fxs=function(n){if(NETS.role==='host'&&GM&&GM.cfg&&GM.cfg.net&&NETS.sq.length<40)NETS.sq.push('f:'+n);return _fxs(n);};}
 /* senyal de vida i desconnexions */
-function netAlive(dt){if(!NETS.room||!NETS.peer)return;NETS.kaT-=dt;if(NETS.kaT<=0){NETS.kaT=1;netSend('ka',{});}if(performance.now()-NETS.last>7000)NETS.lost=true;}
+function netAlive(dt,quiet){if(!NETS.room||!NETS.peer)return;NETS.kaT-=dt;if(!quiet&&NETS.kaT<=0){NETS.kaT=1.5;netSend('ka',{});}if(performance.now()-NETS.last>7000)NETS.lost=true;}
 function netOverlay(){if(!NETS.room)return;
   if(NETS.lost){dim(.7);panel(110,92,260,78,'#14163a','#e2202e');txt(gh,'L\'ALTRE JUGADOR',240,102,TS.mid,.5);txt(gh,'S\'HA DESCONNECTAT',240,120,TS.mid,.5);
     const f=UI.btns.length;bbtn('TORNA AL MENÚ',180,146,120,16,()=>netLeave());if(UI.focus<0||UI.focus<f)UI.focus=f;return;}
@@ -2354,7 +2354,7 @@ SCREENS.netjoin=()=>{codeIn.value='';return{back(){netReset();go('online');},dra
     if(NETS.helloT!==undefined&&!NETS.peer){NETS.helloT-=dt;if(NETS.helloT<=0){NETS.helloT=1;netSend('hello',{});}if(performance.now()-NETS.t0>9000&&!NETS.full)NETS.status='NO S\'HA TROBAT CAP PARTIDA AMB AQUEST CODI';}}
   else txt(gh,'TOCA LA CASELLA PER ESCRIURE',240,160,TS.dim,.5);
   bbtn('ENTRA',190,198,100,18,()=>netJoinGo());bbtn('ENRERE',4,252,50,14,()=>{netReset();go('online');},TS.s);}};};
-SCREENS.netview=()=>({back(){NETS.quitAsk=!NETS.quitAsk;},draw(dt){netGuestInput(dt);netAlive(dt);const S=NETS.snap;
+SCREENS.netview=()=>({back(){NETS.quitAsk=!NETS.quitAsk;},draw(dt){netGuestInput(dt);netAlive(dt,1);const S=NETS.snap;
   if(!S){dim(1);txt(gh,'ESPERANT L\'ALTRE JUGADOR...',240,128,Math.sin(scrT*4)>0?TS.y:TS.s,.5);netOverlay();return;}
   const G=S.G,a=clamp((performance.now()-S.t)/(NETCFG.rate*1000),0,1);G.f.forEach((f,i)=>{f.x=lerp(S.px[i],S.tx[i],a);f.y=lerp(S.py[i],S.ty[i],a);});G.cam=lerp(S.pc,S.tc,a);
   GM=G;drawFight(G);drawHud(G);netOverlay();}});
