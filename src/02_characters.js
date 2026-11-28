@@ -1,35 +1,35 @@
 /* ---------------- Personatges ---------------- */
 const SKA='#f0c39c',SKB='#e5b188',SKC='#f6d2b4';
 const C={
-sanchez:{name:'Sánchez',party:'PSOE',col:'#e30613',skin:SKB,hair:'#2e2c33',hair2:'#8f8f99',style:'coiffed',jaw:'square',nose:2,brow:2,smile:2,age:1,suit:'#263a6a',shirt:'#ffffff',tie:'#c8102e',leg:22,
+sanchez:{cm:190,name:'Sánchez',party:'PSOE',col:'#e30613',skin:SKB,hair:'#2e2c33',hair2:'#8f8f99',style:'coiffed',jaw:'square',nose:2,brow:2,smile:2,age:1,suit:'#263a6a',shirt:'#ffffff',tie:'#c8102e',
   pw:'El pentinat',pd:'Es pentina i esquiva tots els atacs durant 6 s.'},
-feijoo:{name:'Feijóo',party:'PP',col:'#1d8fe0',skin:SKC,hair:'#b2b4bc',hair2:'#d8d9de',style:'side',jaw:'long',nose:2,brow:1,browc:'#7a7a82',age:2,smile:2,suit:'#1b2544',shirt:'#eef3fa',tie:'#1d6b52',
+feijoo:{cm:178,name:'Feijóo',party:'PP',col:'#1d8fe0',skin:SKC,hair:'#b2b4bc',hair2:'#d8d9de',style:'side',jaw:'long',nose:2,brow:1,browc:'#7a7a82',age:2,smile:2,suit:'#1b2544',shirt:'#eef3fa',tie:'#1d6b52',
   pw:'Ayuso borda',pd:'Treu Ayuso a bordar: 50% fa mal al rival, 50% et borda a tu i et deixa immòbil.'},
-rufian:{name:'Rufián',party:'ERC',col:'#f5a800',skin:SKB,hair:'#1c1b1f',style:'quiff',jaw:'oval',nose:1,brow:2,smile:1,beard:'trim',bc:'#2a221e',suit:'#2b52a8',shirt:'#18181c',turtle:1,pants:'#22242c',
+rufian:{cm:177,name:'Rufián',party:'ERC',col:'#f5a800',skin:SKB,hair:'#1c1b1f',style:'quiff',jaw:'oval',nose:1,brow:2,smile:1,beard:'trim',bc:'#2a221e',suit:'#2b52a8',shirt:'#18181c',turtle:1,pants:'#22242c',
   pw:'Tuits',pd:'Envia 3 ocells piuladors contra el rival.'},
-nogueras:{name:'Nogueras',party:'JUNTS',col:'#00b5a5',f:1,skin:SKA,hair:'#d6b47c',hair2:'#7a5a3a',style:'long',len:27,center:1,jaw:'pointed',smile:2,top:'knit',suit:'#d8c6a6',shirt:'#d8c6a6',pants:'#2e2c3a',lip:'#c4506a',
+nogueras:{cm:168,name:'Nogueras',party:'JUNTS',col:'#00b5a5',f:1,skin:SKA,hair:'#d6b47c',hair2:'#7a5a3a',style:'long',len:27,center:1,jaw:'pointed',smile:2,top:'knit',suit:'#d8c6a6',shirt:'#d8c6a6',pants:'#2e2c3a',lip:'#c4506a',
   pw:'Truc de màgia',pd:'Puigdemont surt de sota una estelada: doble de mal 6 s.'},
-colau:{name:'Colau',party:'Frente Amplio',short:'F. Amplio',col:'#d6246e',f:1,skin:SKA,hair:'#cfc8b6',hair2:'#a39a86',style:'pixie',jaw:'round',smile:2,age:1,suit:'#efede6',shirt:'#ffffff',scarf:1,pants:'#2e3440',lip:'#c47a7a',
+colau:{cm:163,name:'Colau',party:'Frente Amplio',short:'F. Amplio',col:'#d6246e',f:1,skin:SKA,hair:'#cfc8b6',hair2:'#a39a86',style:'pixie',jaw:'round',smile:2,age:1,suit:'#efede6',shirt:'#ffffff',scarf:1,pants:'#2e3440',lip:'#c47a7a',
   pw:'Casa de fusta',pd:'Construeix una casa de fusta i es protegeix 6 s.'},
-montero:{name:'Montero',party:'Podemos',col:'#7a34a0',f:1,skin:SKB,hair:'#2c1d16',style:'bob',len:19,part:1,jaw:'pointed',smile:2,ear:'#e0b040',suit:'#c6aede',shirt:'#f6f0fa',pants:'#3a2f4a',lip:'#c23a52',
+montero:{cm:164,name:'Montero',party:'Podemos',col:'#7a34a0',f:1,skin:SKB,hair:'#2c1d16',style:'bob',len:19,part:1,jaw:'pointed',smile:2,ear:'#e0b040',suit:'#c6aede',shirt:'#f6f0fa',pants:'#3a2f4a',lip:'#c23a52',
   pw:'Iglesias TV',pd:'Pablo Iglesias surt per la tele: doble de mal 6 s.'},
-matute:{name:'Matute',party:'EH Bildu',col:'#3fae6a',skin:SKA,hair:'#c9c9cd',style:'buzz',jaw:'oval',nose:1,brow:1,browc:'#8a8a90',age:1,smile:1,top:'shirt',suit:'#9cb5da',shirt:'#9cb5da',pants:'#3a4252',
+matute:{cm:178,name:'Matute',party:'EH Bildu',col:'#3fae6a',skin:SKA,hair:'#c9c9cd',style:'buzz',jaw:'oval',nose:1,brow:1,browc:'#8a8a90',age:1,smile:1,top:'shirt',suit:'#9cb5da',shirt:'#9cb5da',pants:'#3a4252',
   pw:'Otegi i la ikurriña',pd:'Otegi oneja la ikurriña: doble de mal 6 s.'},
-vaquero:{name:'Vaquero',party:'PNB',col:'#1f8a3b',f:1,skin:SKC,hair:'#1c181a',style:'curly',jaw:'oval',smile:2,age:1,ear:'#d8d8e0',top:'blouse',suit:'#f4f4f2',shirt:'#f4f4f2',pants:'#3f5f94',lip:'#c8102e',
+vaquero:{cm:162,name:'Vaquero',party:'PNB',col:'#1f8a3b',f:1,skin:SKC,hair:'#1c181a',style:'curly',jaw:'oval',smile:2,age:1,ear:'#d8d8e0',top:'blouse',suit:'#f4f4f2',shirt:'#f4f4f2',pants:'#3f5f94',lip:'#c8102e',
   pw:'Casa de formigó',pd:'Casa de formigó amb ikurriña: invencible 6 s.'},
-rego:{name:'Rego',party:'BNG',col:'#5aa7dd',skin:SKA,hair:'#4a4038',style:'bald',jaw:'round',nose:1,brow:1,browc:'#4a4038',age:1,beard:'full',bc:'#8c7e6e',top:'sweater',collar:'#e8e8ec',suit:'#7a2e2c',shirt:'#7a2e2c',pants:'#3a3a44',
+rego:{cm:172,name:'Rego',party:'BNG',col:'#5aa7dd',skin:SKA,hair:'#4a4038',style:'bald',jaw:'round',nose:1,brow:1,browc:'#4a4038',age:1,beard:'full',bc:'#8c7e6e',top:'sweater',collar:'#e8e8ec',suit:'#7a2e2c',shirt:'#7a2e2c',pants:'#3a3a44',
   pw:'A estreleira',pd:'Oneja la bandera gallega: doble de mal 6 s.'},
-valido:{name:'Valido',party:'Coalición Canaria',short:'CC',col:'#e0b400',f:1,skin:SKB,hair:'#b8935a',hair2:'#7a5a36',style:'wavy',len:24,jaw:'oval',age:1,smile:1,top:'blouse',suit:'#24a050',shirt:'#24a050',pants:'#e9e4d6',lip:'#c4506a',
+valido:{cm:163,name:'Valido',party:'Coalición Canaria',short:'CC',col:'#e0b400',f:1,skin:SKB,hair:'#b8935a',hair2:'#7a5a36',style:'wavy',len:24,jaw:'oval',age:1,smile:1,top:'blouse',suit:'#24a050',shirt:'#24a050',pants:'#e9e4d6',lip:'#c4506a',
   pw:'El drago',pd:'Planta un drago: immune 6 s.'},
-abascal:{name:'Abascal',party:'VOX',col:'#63be21',skin:SKB,hair:'#3a3532',hair2:'#8e8a86',style:'swept',jaw:'square',nose:1,brow:2,angry:1,age:1,beard:'big',bc:'#5e5853',bc2:'#aaa49e',suit:'#232a40',shirt:'#ffffff',tie:'#7a1e2e',broad:1,
+abascal:{cm:180,name:'Abascal',party:'VOX',col:'#63be21',skin:SKB,hair:'#3a3532',hair2:'#8e8a86',style:'swept',jaw:'square',nose:1,brow:2,angry:1,age:1,beard:'big',bc:'#5e5853',bc2:'#aaa49e',suit:'#232a40',shirt:'#ffffff',tie:'#7a1e2e',broad:1,
   pw:'La bufada del llop',pd:'Bufa com el llop: l\'efecte depèn del rival.'},
-hereu:{name:'Hereu',party:'PSOE',col:'#e30613',skin:SKC,hair:'#a4a4aa',style:'thin',jaw:'round',fat:1,nose:1,brow:1,browc:'#7a7a80',smile:1,age:2,suit:'#3a3e48',shirt:'#c4d8ee',tie:'#1e2a5a',
+hereu:{cm:182,name:'Hereu',party:'PSOE',col:'#e30613',skin:SKC,hair:'#a4a4aa',style:'thin',jaw:'round',fat:1,nose:1,brow:1,browc:'#7a7a80',smile:1,age:2,suit:'#3a3e48',shirt:'#c4d8ee',tie:'#1e2a5a',
   pw:'Súper Sánchez',pd:'Sánchez arriba amb capa de superheroi: doble de mal 6 s.'},
-albiol:{name:'Albiol',party:'PP',col:'#1d8fe0',skin:SKA,hair:'#4a4a52',hair2:'#9a9aa2',style:'side',jaw:'long',nose:2,brow:2,browc:'#3a3a40',age:1,glasses:'rect',gcol:'#6a4426',suit:'#1e2c52',shirt:'#c4d8ee',tie:'#1c2440',leg:24,broad:1,
+albiol:{cm:201,name:'Albiol',party:'PP',col:'#1d8fe0',skin:SKA,hair:'#4a4a52',hair2:'#9a9aa2',style:'side',jaw:'long',nose:2,brow:2,browc:'#3a3a40',age:1,glasses:'rect',gcol:'#6a4426',suit:'#1e2c52',shirt:'#c4d8ee',tie:'#1c2440',broad:1,
   pw:'Gegant',pd:'Es torna gegant i fa el doble de mal 6 s.'},
-aizcorbe:{name:'Aizcorbe',party:'VOX',col:'#63be21',skin:SKC,hair:'#e6e6e8',style:'receding',jaw:'oval',nose:1,brow:1,browc:'#9a9aa0',age:2,smile:1,glasses:'round',gcol:'#7a4a2a',suit:'#243566',shirt:'#cfe0f2',tie:'#2e5aa8',
+aizcorbe:{cm:175,name:'Aizcorbe',party:'VOX',col:'#63be21',skin:SKC,hair:'#e6e6e8',style:'receding',jaw:'oval',nose:1,brow:1,browc:'#9a9aa0',age:2,smile:1,glasses:'round',gcol:'#7a4a2a',suit:'#243566',shirt:'#cfe0f2',tie:'#2e5aa8',
   pw:'Abascal i la bandera',pd:'Surt Abascal amb la bandera: rep la meitat de mal 6 s.'},
-graupera:{name:'Graupera',party:'Alhora',col:'#5a5cf0',skin:SKB,hair:'#9a8a80',style:'bald',jaw:'oval',nose:1,brow:1,browc:'#3a3028',smile:2,age:1,beard:'full',bc:'#4e4844',bc2:'#a49e98',glasses:'rect',gcol:'#3e2618',top:'shirt',suit:'#f4f4f0',shirt:'#f4f4f0',pants:'#2c303c',
+graupera:{cm:180,name:'Graupera',party:'Alhora',col:'#5a5cf0',skin:SKB,hair:'#9a8a80',style:'bald',jaw:'oval',nose:1,brow:1,browc:'#3a3028',smile:2,age:1,beard:'full',bc:'#4e4844',bc2:'#a49e98',glasses:'rect',gcol:'#3e2618',top:'shirt',suit:'#f4f4f0',shirt:'#f4f4f0',pants:'#2c303c',
   pw:'Pluja de llibres',pd:'Fa ploure llibres: els que li cauen li tornen energia, els que toquen el rival li treuen vida.'},
 /* secundaris */
 ayuso:{name:'Ayuso',f:1,dress:1,skin:SKA,hair:'#3a2418',style:'wavy',len:18,part:1,jaw:'pointed',suit:'#1f5a48',shirt:'#1f5a48',lip:'#c8102e'},
@@ -43,6 +43,8 @@ C.junqueras={name:'Junqueras',skin:SKA,hair:'#6a5448',style:'short',jaw:'round',
 C.sanchezR=Object.assign({},C.sanchez,{suit:'#d4141c',shirt:'#d4141c',tie:null,top:'sweater',pants:'#2a3a5a'});
 C.albiolJ=Object.assign({},C.albiol,{suit:'#0b8a3e',shirt:'#0b8a3e',tie:null,top:'jersey',tank:1,shorts:1,pants:'#141418',num:'7'});
 for(const k in C)C[k].id=k;
+/* alçades en cm: Sánchez, Albiol, Feijóo i Rufián segons la premsa; Abascal i Montero segons fòrums d'alçades;
+   la resta són estimacions a partir de fotos. El cap no s'escala (caricatura): l'alçada canvia cames, tors i braços. */
 const ALL=['sanchez','feijoo','rufian','nogueras','colau','montero','matute','vaquero','rego','valido','abascal','graupera','hereu','albiol','aizcorbe'];
 /* tots els súper poders necessiten la barra plena i tenen 10 s d'espera */
 for(const id of ALL){C[id].cost=100;C[id].cd=10;}
@@ -67,6 +69,10 @@ function flagCol(k,i,j,w,h){
   if(k==='vox'){const top=-h*.32,yy=dy-top;if(yy>=0&&yy<h*.64&&Math.abs(ax-(h*.64-yy)*.42)<1.2)return'#ffffff';return'#5aa832';}
   if(k==='arrano'){if((ax<1.4&&dy>-h*.32&&dy<h*.28)||(Math.abs(dy+ax*.35)<1.4&&ax<w*.4)||(Math.abs(dy-h*.22-ax*.15)<.9&&ax<w*.18)||Math.hypot(dx,dy+h*.36)<1.6)return'#141414';return'#ffd21e';}
   if(k==='junts'){if((Math.abs(dx-2)<1&&dy>-h*.3&&dy<h*.15)||(Math.hypot(dx+.5,dy-h*.15)<3&&Math.hypot(dx+.5,dy-h*.15)>1.6&&dy>h*.12))return'#ffffff';return'#00b5a5';}
+  /* EAJ-PNB: cercle amb una ona vermella a dalt i una de verda a baix, separades per una franja blanca, i el text eaj/pnv */
+  if(k==='pnv'){const cx=w*.34,cy=h/2-.5,r=h*.42,x=i-cx,y=j-cy;
+    if(x*x+y*y<=r*r){const s=y+Math.sin(x/r*PI)*r*.32;if(Math.abs(s)<r*.2)return'#ffffff';return s<0?'#be1824':'#046e44';}
+    const tx=i-w*.68;if(tx>=0&&tx<w*.26&&((Math.abs(j-h*.36)<1.1)||(Math.abs(j-h*.66)<1.1))&&((tx|0)%3!==2))return'#1c1c19';return'#ffffff';}
   if(k==='erc'){if(star(w/2,h/2,h*.32))return'#ffffff';return'#f5a800';}
   if(k==='alhora'){const yy=dy+h*.32;if(yy>=0&&yy<h*.64&&(Math.abs(ax-yy*.42)<1.1||(Math.abs(dy-h*.08)<.7&&ax<yy*.42)))return'#ffffff';return'#5a5cf0';}
   if(k==='fem'){const r=Math.hypot(dx,dy+2.2);if(Math.abs(r-h*.2)<.9)return'#ffffff';if(ax<.8&&dy>h*.02&&dy<h*.4)return'#ffffff';if(ay-h*.3<.8&&Math.abs(dy-h*.28)<.8&&ax<2.5)return'#ffffff';return'#7a2a9a';}

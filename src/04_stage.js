@@ -195,7 +195,7 @@ function initStage(){
   STG.vig=mkc(VW,VH);{const x=c2d(STG.vig),g=x.createRadialGradient(VW/2,VH*.55,VH*.45,VW/2,VH*.55,VW*.72);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(6,4,24,.55)');x.fillStyle=g;x.fillRect(0,0,VW,VH);}
 }
 /* afició amb banderes de cada bàndol */
-const PFLAGS={PP:['esp','pp'],PSOE:['esp','rep','psoe'],VOX:['fra','vox'],PNB:['ikur'],'EH Bildu':['ikur','arrano'],JUNTS:['est','junts'],ERC:['est','rep','erc'],
+const PFLAGS={PP:['esp','pp'],PSOE:['esp','rep','psoe'],VOX:['fra','vox'],PNB:['ikur','pnv'],'EH Bildu':['ikur','arrano'],JUNTS:['est','junts'],ERC:['est','rep','erc'],
   'Coalición Canaria':['can'],BNG:['gal'],Alhora:['est','alhora'],Podemos:['fem','podemos'],'Frente Amplio':['rep','lgtb']};
 const FANX=[[18,44,70,96,122,144],[464,488,514,540,566,592]];
 function drawFans(g,bx,t,T,excite){const M=GM;if(!M||!M.f||!M.f[0].d)return;const fs=M.f.slice().sort((a,b)=>a.x-b.x);

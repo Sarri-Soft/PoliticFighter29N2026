@@ -1,19 +1,22 @@
 /* ---------------- Cossos articulats ---------------- */
 const RC={tip:[0,0]};
 const ORX=128,ORY=178,T_LEN=28,UA=15,FA=14;
+/* proporció del cos segons l'alçada real (1 = 180 cm) i alçada total relativa del sprite */
+function bodyK(d){return d&&d.cm?clamp(((d.cm/180*96)-25)/71,.8,1.25):1;}
+function heightK(d){return (25+71*bodyK(d))/96;}
 /* p: posa (angles en graus). Extremitats: 0 = cap avall, positiu = endavant. N = costat proper (davant), F = costat llunyà.
    o: {ex,messy,flag,T,cape,comb,v,air} */
 function renderChar(d,p,o){
-  o=o||{};const m=prep(d),TH=d.leg||20,rot=p.rot||0,f=d.f,br=d.broad?1.5:0;
+  o=o||{};const m=prep(d),kb=bodyK(d),TH=20*kb,rot=p.rot||0,f=d.f,br=d.broad?1.5:0;
   const hd=getHead(d,o.ex||'n',o.messy);
   const R=rad(rot),cR=Math.cos(R),sR=Math.sin(R),rotP=(x,y)=>[x*cR-y*sR,x*sR+y*cR];
   const lr=rad(p.lean+rot),Ux=Math.sin(lr),Uy=-Math.cos(lr),Vx=Math.cos(lr),Vy=Math.sin(lr);
   const J=(q,a,l)=>{const r=rad(a-rot);return[q[0]+l*Math.sin(r),q[1]+l*Math.cos(r)];};
   const hN=rotP(-2.5,0),hF=rotP(2,0);
   const kN=J(hN,p.lN1,TH),aN=J(kN,p.lN2,TH),kF=J(hF,p.lF1,TH),aF=J(kF,p.lF2,TH);
-  const pt0=(v,u)=>[v*Vx+u*Ux,v*Vy+u*Uy];
+  const pt0=(v,u)=>(u*=kb,[v*Vx+u*Ux,v*Vy+u*Uy]);
   const sN=pt0(-4.2,23),sF=pt0(7.2,23.5);
-  const eN=J(sN,p.aN1,UA),wN=J(eN,p.aN2,FA),eF=J(sF,p.aF1,UA),wF=J(eF,p.aF2,FA);
+  const eN=J(sN,p.aN1,UA*kb),wN=J(eN,p.aN2,FA*kb),eF=J(sF,p.aF1,UA*kb),wF=J(eF,p.aF2,FA*kb);
   const hp=pt0(1,30.5);
   /* peus */
   const air=o.air||rot,gl=Math.max(aN[1],aF[1]);
@@ -22,7 +25,7 @@ function renderChar(d,p,o){
   let low=Math.max(aN[1]+3.2,aF[1]+3.2,tN[1]+2.6,tF[1]+2.6);
   if(rot||p.low){const hb=pt0(-9,2),sb=pt0(-9.5,22);low=Math.max(low,hb[1]+1,sb[1]+2,hp[1]+(Math.abs(rot)>50?9:0),wN[1]+3,wF[1]+3,rotP(0,6)[1]);}
   const ox=ORX+(p.hx||0),oy=ORY-low;
-  const P=(q)=>[q[0]+ox,q[1]+oy],pt=(v,u)=>[v*Vx+u*Ux+ox,v*Vy+u*Uy+oy];
+  const P=(q)=>[q[0]+ox,q[1]+oy],pt=(v,u)=>(u*=kb,[v*Vx+u*Ux+ox,v*Vy+u*Uy+oy]);
   const SK=m.skin,SU=m.suit;
   /* capa de superheroi */
   if(o.cape){const a=pt(-8,25),b=pt(6,25),w=Math.sin((o.T||0)*9)*3,c=pt(-30-w,6+w),e=pt(-34+w,20-w);const CP=M('#d4141c');

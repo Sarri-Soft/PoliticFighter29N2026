@@ -23,7 +23,7 @@ Un joc d'Estudi Sarri.
 | Puntada rasa (tomba el rival) | J | L | B |
 | Súper poder / LÍMIT | H | P | Y |
 
-Esc o Start: pausa · M: música. Les tecles i els botons es poden canviar a *Controls i ajuda*.
+Esc o Start: pausa · M: música. Les tecles i els botons es poden canviar a *Controls*; a *Ajuda: com es juga* hi ha els moviments, els poders i el LÍMIT.
 Al mòbil hi ha un joystick i botons tàctils.
 
 - **Súper poder:** cal la barra d'energia plena; després hi ha 10 s d'espera.

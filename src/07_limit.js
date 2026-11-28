@@ -49,7 +49,7 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
   for(let k=M.ents.length-1;k>=0;k--){const e=M.ents[k];e.age+=dt;e.t-=dt;let dead=e.t<=0;const o=e.tgt,f=e.owner;
     switch(e.type){
       case'heart':e.x+=e.vx*dt;e.y+=Math.sin(e.age*10)*30*dt;if(M.phase==='fight'&&hitTest(o,e.x,e.y,4)){dead=true;o.hearts=(o.hearts||0)+1;sfx('ui2');for(let i=0;i<6;i++)M.parts.push({x:e.x,y:e.y,vx:(rnd()-.5)*90,vy:-60*rnd(),t:.5,c:'#ff4a6a',w:2,h:2});
-          burst(e.x,e.y,['#ff2a4a','#ff8aa8','#ffffff'],14,180);if(o.hearts>=3){freeze(o,5,'heart','ENAMORAT!','#c81a4a');shock(o.x,GY-60,1);burst(o.x,GY-70,['#ff2a4a','#ff8aa8'],30,260,{heart:1,gr:120});M.shake=.25;}}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
+          burst(e.x,e.y,['#ff2a4a','#ff8aa8','#ffffff'],14,180);if(o.hearts>=3){freeze(o,5,'heart',o.d.f?'ENAMORADA!':'ENAMORAT!','#c81a4a');shock(o.x,GY-60,1);burst(o.x,GY-70,['#ff2a4a','#ff8aa8'],30,260,{heart:1,gr:120});M.shake=.25;}}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
       case'vortex':{if(M.phase!=='fight'){dead=true;break;}if(dead&&!e.hit&&!e.back){dead=false;e.back=1;e.t=3;e.bt=0;fxs('vortex');say(f.x,-140,'ES GIRA!','#8fd6ff',1);}
         const tg=e.back?f:o;if(e.back)e.bt+=dt;const dx=tg.x-e.x;e.x+=Math.sign(dx)*Math.min(Math.abs(dx),120*dt*(e.age<.4||(e.back&&e.bt<.4)?.3:1));
         if(!e.hit&&Math.abs(dx)<16&&tg.y>-52&&hitTest(tg,e.x,GY-30,10)){e.hit=true;dead=true;hurt(tg,30,Math.sign(dx)||1,{knock:1,hx:e.x,hy:GY-40,by:f});}

@@ -49,27 +49,35 @@ SCREENS.title=()=>({draw(dt){demo(dt);dim(.58);
   gh.fillStyle='#0c0a1c';gh.fillRect(128,95,224,15);gh.fillStyle='#ffd21e';gh.fillRect(128,96,224,1);gh.fillRect(128,108,224,1);gh.fillStyle='#16183c';gh.fillRect(128,97,224,11);
   txt(gh,'* ELECCIONS GENERALS 29N *',240,99,TS.sb,.5);
   ALL.forEach((id,i)=>{gh.fillStyle=C[id].col;gh.fillRect(152+i*16,112,16,2);});
-  mitem('1 JUGADOR',120,()=>startSolo(),1);mitem('2 JUGADORS',137,()=>startVs(),1);mitem('TORNEIG',154,()=>go('tsetup'),1);if(NET_OK)mitem('JUGAR EN LÍNIA',171,()=>go('online'),1);txt(gh,ALL.length+' CANDIDATS · ELS DEL MATEIX PARTIT NO ES PODEN ENFRONTAR',240,NET_OK?191:180,TS.dim,.5);
-  mitem('DIFICULTAT DE LA MÀQUINA: '+{easy:'FÀCIL',normal:'NORMAL',hard:'DIFÍCIL'}[S.diff],201,()=>{S.diff={easy:'normal',normal:'hard',hard:'easy'}[S.diff];});
-  mitem('MÚSICA: '+(MUS.on?'SÍ':'NO')+'  (TECLA M)',212,()=>musToggle());
-  mitem('CONTROLS I AJUDA',223,()=>go('help'));
-  if(DL_OK)mitem('DESCARREGA EL JOC PER JUGAR SENSE INTERNET',234,()=>downloadGame());
-  if(DLT>0){DLT-=dt;txt(gh,DLMSG,240,DL_OK?246:243,TS.y,.5);}else
-  txt(gh,'FLETXES O WASD: MOURE\'S · ENTER O CLIC: TRIAR',240,DL_OK?246:243,TS.dim,.5);
-  txt(gh,'UN JOC D\'ESTUDI SARRI',240,DL_OK?259:258,TS.dim2,.5);
+  mitem('1 JUGADOR',120,()=>startSolo(),1);mitem('2 JUGADORS',137,()=>startVs(),1);mitem('TORNEIG',154,()=>go('tsetup'),1);if(NET_OK)mitem('JUGAR EN LÍNIA',171,()=>go('online'),1);
+  mitem('DIFICULTAT DE LA MÀQUINA: '+{easy:'FÀCIL',normal:'NORMAL',hard:'DIFÍCIL'}[S.diff],194,()=>{S.diff={easy:'normal',normal:'hard',hard:'easy'}[S.diff];});
+  mitem('MÚSICA: '+(MUS.on?'SÍ':'NO')+'  (TECLA M)',206,()=>musToggle());
+  mitem('CONTROLS',218,()=>go('controls'));mitem('AJUDA: COM ES JUGA',230,()=>go('help'));
+  if(DLT>0){DLT-=dt;txt(gh,DLMSG,240,244,TS.y,.5);}else if(DL_OK)mitem('DESCARREGA EL JOC PER JUGAR SENSE INTERNET',243,()=>downloadGame());
+  txt(gh,'UN JOC D\'ESTUDI SARRI',240,259,TS.dim2,.5);
 }});
 
-/* --- ajuda --- */
+/* --- controls --- */
 function keycap(k,x,y){const w=Math.max(11,k.length*6+5);gh.fillStyle='#0c0a1c';gh.fillRect(x-1,y-1,w+2,13);gh.fillStyle='#e8ecff';gh.fillRect(x,y,w,10);gh.fillStyle='#9aa2c8';gh.fillRect(x,y+10,w,1);gh.fillStyle='#ffffff';gh.fillRect(x,y,w,1);txt(gh,k,x+w/2+.5,y+2,TS.dk,.5);return w+3;}
-SCREENS.help=()=>({back(){go('title');},draw(dt){demo(dt);dim(.8);
+SCREENS.controls=()=>({back(){go('title');},draw(dt){demo(dt);dim(.8);
   txt(gh,'CONTROLS',240,8,TS.big3,.5);
   const row=(lab,k1,k2,y)=>{txt(gh,lab,240,y+2,TS.sb,.5);let x=92-k1.reduce((a,k)=>a+Math.max(11,k.length*6+5)+3,0)/2;for(const k of k1)x+=keycap(k,Math.round(x),y);x=388-k2.reduce((a,k)=>a+Math.max(11,k.length*6+5)+3,0)/2;for(const k of k2)x+=keycap(k,Math.round(x),y);};
   panel(20,40,144,146,'#1a1c40','#e2202e');panel(316,40,144,146,'#1a1c40','#2a8fe0');txt(gh,'JUGADOR 1',92,46,TS.y,.5);txt(gh,'JUGADOR 2',388,46,TS.y,.5);
   const K=(p,a)=>keyName(KM[p][a][0]);row('MOURE\'S',[K('p1','left'),K('p1','right')],[K('p2','left'),K('p2','right')],58);row('SALTAR',[K('p1','up')],[K('p2','up')],74);row('AJUPIR-SE',[K('p1','down')],[K('p2','down')],90);row('COP DE PUNY',[K('p1','punch')],[K('p2','punch')],106);row('PUNTADA',[K('p1','kick')],[K('p2','kick')],122);row('PUNTADA RASA',[K('p1','sweep')],[K('p2','sweep')],138);row('SÚPER PODER',[K('p1','special')],[K('p2','special')],154);
   txt(gh,'CONTRA LA MÀQUINA',92,166,TS.dim,.5);txt(gh,'VALEN TOTS DOS JOCS',92,175,TS.dim,.5);const PN=x=>PADMAP[x].map(padName).join('/');txt(gh,'TAMBÉ TECLAT NUMÈRIC:',388,166,TS.dim,.5);txt(gh,'1 · 2 · 3 · 4 (RASA)',388,175,TS.dim,.5);
-  const L=['PUNTADA RASA: TOMBA EL RIVAL (TAMBÉ AVALL + PUNTADA)','SALT AMB DIRECCIÓ: ENDAVANT O ENDARRERE · A L\'AIRE: PUNY O PUNTADA VOLADORA','BEN A PROP, EL PUNY AGAFA EL RIVAL I EL LLANÇA · BLOQUEIG: CAMINA ENRERE','SÚPER PODER: CAL LA BARRA PLENA · DESPRÉS ESPERA 10 S PER TORNAR-LO A FER','LÍMIT: UN SOL COP · 3A RONDA · MENYS DEL 50% DE VIDA · BARRA PLENA','COMANDAMENT: '+PN('punch')+' PUNY · '+PN('kick')+' PUNTADA · '+PN('sweep')+' RASA · '+PN('special')+' PODER · '+PN('up')+' SALT','ESC: PAUSA · M: MÚSICA SÍ/NO · AL MÒBIL HI HA BOTONS TÀCTILS'];
-  L.forEach((s,i)=>txt(gh,s,240,190+i*9,i<6?TS.s:TS.dim,.5));
-  bbtn('CONFIGURA ELS CONTROLS',110,253,176,15,()=>go('keys'));bbtn('ENRERE',294,253,76,15,()=>go('title'));}});
+  const L=['COMANDAMENT: '+PN('punch')+' PUNY · '+PN('kick')+' PUNTADA · '+PN('sweep')+' RASA · '+PN('special')+' PODER · '+PN('up')+' SALT','MENÚS: FLETXES O WASD PER MOURE\'S · ENTER O CLIC PER TRIAR','ESC O START: PAUSA · M: MÚSICA SÍ/NO · AL MÒBIL: JOYSTICK I BOTONS'];
+  L.forEach((s,i)=>txt(gh,s,240,198+i*13,i?TS.dim:TS.s,.5));
+  bbtn('CONFIGURA ELS CONTROLS',110,248,176,16,()=>go('keys'));bbtn('ENRERE',294,248,76,16,()=>go('title'));}});
+
+/* --- ajuda: com es juga --- */
+const HELP=[['MOVIMENTS','#ffd21e',['SALTA AMB DIRECCIÓ PER ANAR ENDAVANT O ENDARRERE.','A L\'AIRE POTS FER UN COP DE PUNY O UNA PUNTADA VOLADORA.','LA PUNTADA RASA TOMBA EL RIVAL (TAMBÉ AVALL + PUNTADA).','BEN A PROP, EL COP DE PUNY AGAFA EL RIVAL I EL LLANÇA.','PER BLOQUEJAR, CAMINA ENRERE. LA RASA NOMÉS ES BLOQUEJA AJUPIT.']],
+  ['SÚPER PODER','#6adcff',['CAL LA BARRA D\'ENERGIA PLENA.','DESPRÉS HAS D\'ESPERAR 10 S PER TORNAR-LO A FER.']],
+  ['LÍMIT','#ff8ac8',['UN SOL COP PER COMBAT, A LA 3A RONDA,','AMB MENYS DEL 50% DE VIDA I LA BARRA PLENA.','SI EL RIVAL L\'ESQUIVA, POT TORNAR CONTRA TU: ET FA LA MEITAT DE MAL.']],
+  ['COMBAT','#9dff9d',['GUANYA QUI GUANYA 2 RONDES. SI NO REPS CAP COP: PERFECTE!','ELS CANDIDATS DEL MATEIX PARTIT NO ES PODEN ENFRONTAR.']]];
+SCREENS.help=()=>({back(){go('title');},draw(dt){demo(dt);dim(.84);
+  txt(gh,'COM ES JUGA',240,8,TS.big3,.5);
+  let y=34;for(const [h,c,ls] of HELP){const ph=15+ls.length*10;panel(24,y,432,ph,'#1a1c40',c);txt(gh,h,36,y+4,fst(c,1,1),0);ls.forEach((l,i)=>txt(gh,l,36,y+15+i*10,TS.s,0));y+=ph+5;}
+  bbtn('ENRERE',195,250,90,16,()=>go('title'));}});
 
 /* --- selecció de candidat --- */
 const TAGC={J1:'#e2202e',J2:'#2a8fe0',CPU:'#6a7090'};
@@ -239,7 +247,7 @@ SCREENS.bracket=()=>({back(){},draw(dt){demo(dt);dim(.88);
     for(let k=conf.length-1;k>=0;k--){const c=conf[k];c.y+=c.vy*dt;c.x+=Math.sin(scrT*5+c.ph)*20*dt;gh.fillStyle=c.c;gh.fillRect(c.x|0,c.y|0,2,Math.sin(scrT*12+c.ph)>0?3:1);if(c.y>VH)conf.splice(k,1);}
     gh.fillStyle='rgba(8,6,30,.75)';gh.fillRect(0,168,VW,74);gh.fillStyle='#ffe24a';gh.fillRect(0,168,VW,1);gh.fillRect(0,241,VW,1);
     const cup=FXS.cup;gh.drawImage(cup,96+cup.dx,236+cup.dy);charStage(d,170,238,1,(()=>{const p=mix(idlePose(scrT),PO.win,1);p.aN1+=Math.sin(q12(scrT)*9)*5;p.v=1;return p;})(),'win');
-    txt(gh,'CAMPIÓ DEL TORNEIG',316,176,TS.y,.5);txt(gh,d.name,316,190,d.name.length>8?TS.big3:TS.big,.5);chip(gh,d.party+(fin.w.h?' · J'+fin.w.h:''),316,224,d.col,.5);
+    txt(gh,(d.f?'CAMPIONA':'CAMPIÓ')+' DEL TORNEIG',316,176,TS.y,.5);txt(gh,d.name,316,190,d.name.length>8?TS.big3:TS.big,.5);chip(gh,d.party+(fin.w.h?' · J'+fin.w.h:''),316,224,d.col,.5);
     bbtn('MENÚ',200,248,80,16,()=>{TR=null;conf.length=0;go('title');});}
   else{const m=nx.m,cpu=!m.a.h&&!m.b.h;panel(60,196,360,46,'#14163a','#ffd21e');txt(gh,'PROPER COMBAT · '+rname(R[nx.r].length,TR.n===12&&nx.r===0),240,201,TS.y,.5);
     txt(gh,C[m.a.id].name+(m.a.h?' (J'+m.a.h+')':'')+'  VS  '+C[m.b.id].name+(m.b.h?' (J'+m.b.h+')':''),240,212,TS.sb,.5);
@@ -257,7 +265,7 @@ SCREENS.keys=()=>{let W=null,msg='',msgT=0;
   const assignPad=(a,bi)=>{if(bi===9||(bi>=12&&bi<=15)){msg='START I LA CREU NO ES PODEN CANVIAR';msgT=3;return;}
     const old=PADMAP[a][0];let sw='';for(const b in PADMAP){if(b===a)continue;const i=PADMAP[b].indexOf(bi);if(i>=0){if(PADMAP[b].length===1){PADMAP[b]=[old];sw=ACTL[b];}else PADMAP[b].splice(i,1);}}
     PADMAP[a]=[bi];saveControls();sfx('win',1);msg=sw?'INTERCANVIAT AMB '+sw:'GUARDAT';msgT=2.5;W=null;};
-  return{back(){if(W){W=null;return;}go('help');},draw(dt){demo(dt);dim(.88);if(msgT>0)msgT-=dt;
+  return{back(){if(W){W=null;return;}go('controls');},draw(dt){demo(dt);dim(.88);if(msgT>0)msgT-=dt;
     if(W){UI.block=true;if(W.p==='pad'){if(PADS.last.n>=W.f)assignPad(W.a,PADS.last.i);else if(pressed.has('Escape'))W=null;}
       else if(lastKey.n>=W.f&&lastKey.code)assignKey(W.p,W.a,lastKey.code);}
     txt(gh,'CONFIGURA ELS CONTROLS',240,8,TS.mid,.5);
@@ -270,7 +278,7 @@ SCREENS.keys=()=>{let W=null,msg='',msgT=0;
     const st=W?(W.p==='pad'?'PREM UN BOTÓ DEL COMANDAMENT (ESC PER CANCEL·LAR)':'PREM UNA TECLA (ESC PER CANCEL·LAR)'):msgT>0?msg:(PADS.n?PADS.n+(PADS.n>1?' COMANDAMENTS CONNECTATS (EL PRIMER ÉS J1)':' COMANDAMENT CONNECTAT (J1)'):'CAP COMANDAMENT DETECTAT: CONNECTA\'N UN I PREM UN BOTÓ');
     txt(gh,st,240,214,W||msgT>0?TS.y:TS.dim,.5);txt(gh,'START: PAUSA · AL MENÚ, A ACCEPTA I B TORNA ENRERE',240,225,TS.dim,.5);
     bbtn('PER DEFECTE',140,240,100,16,()=>{for(const p of['p1','p2'])for(const a of ACTS)KM[p][a]=KM_DEF[p][a].slice();PADMAP=JSON.parse(JSON.stringify(PADMAP_DEF));saveControls();msg='CONTROLS PER DEFECTE';msgT=2.5;sfx('ui2',1);});
-    bbtn('ENRERE',250,240,90,16,()=>{W=null;go('help');});
+    bbtn('ENRERE',250,240,90,16,()=>{W=null;go('controls');});
   }};};
 
 /* ---------------- Bucle ---------------- */
