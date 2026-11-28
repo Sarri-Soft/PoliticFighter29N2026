@@ -294,8 +294,9 @@ function ai(f,dt){
   const A=f.ai,o=f.o,inp=f.inp,dx=o.x-f.x,dist=Math.abs(dx);
   inp.punch=inp.kick=inp.special=false;
   if(f.st==='jump'&&!f.atk&&f.vy>-90&&dist<58&&rnd()<A.agg*dt*10){inp[rnd()<.5?'kick':'punch']=true;}
-  {const bu=GM.ents.find(e=>e.type==='bull'&&e.ph==='run'&&!e.done),k=GM.f.indexOf(f);if(bu&&!bu.passed[k===GM.f.indexOf(bu.tgt)?0:1]){const ah=(f.x-bu.x)*bu.dir;
-    if(ah>0&&(ah-40)/Math.max(bu.v,150)<.28){if(bu.ai[k]===undefined)bu.ai[k]=rnd()<(A.dodge??.6);if(bu.ai[k]){if(f.y>=0&&f.fx.frozen<=0){inp.up=true;inp.left=inp.right=inp.down=false;}return;}}}}
+  {const k=GM.f.indexOf(f);let bu=GM.ents.find(e=>e.type==='bull'&&e.ph==='run'&&!e.done);if(bu&&bu.passed[k===GM.f.indexOf(bu.tgt)?0:1])bu=null;
+    if(!bu){bu=GM.ents.find(e=>e.type==='wave'&&!e.hit&&e.age>.2&&(e.back?e.owner:e.tgt)===f);if(bu){bu.ai=bu.ai||{};bu.v=50+190*Math.min(1,bu.age/.7);}}
+    if(bu){const ah=(f.x-bu.x)*bu.dir;if(ah>0&&(ah-40)/Math.max(bu.v,150)<.28){if(bu.ai[k]===undefined)bu.ai[k]=rnd()<(A.dodge??.6);if(bu.ai[k]){if(f.y>=0&&f.fx.frozen<=0){inp.up=true;inp.left=inp.right=inp.down=false;}return;}}}}
   A.t-=dt;if(A.t>0)return;
   A.t=A.int*(.6+rnd()*.8);
   inp.left=inp.right=inp.up=inp.down=false;

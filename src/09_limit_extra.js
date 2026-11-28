@@ -24,7 +24,7 @@ function drawShout(e){const t=e.tgt,M=GM,lines=wrapText(e.txt,18),st={s:2,c:e.co
 /* text que cap en un ample */
 function fitTxt(ctx,str,x,y,maxW,styles,al){for(const st of styles){if(txtW(str,st)<=maxW){txt(ctx,str,x,y,st,al);return;}}txt(ctx,str,x,y,styles[styles.length-1],al);}
 /* pilotes que sempre van cap al rival */
-function homeBall(e,dt){const o=e.tgt;if(!e.home||!o)return;e.el=(e.el||0)+dt;const rem=e.tt-e.el;if(rem<.06)return;
+function homeBall(e,dt){const o=e.back?e.owner:e.tgt;if(!e.home||!o)return;e.el=(e.el||0)+dt;const rem=e.tt-e.el;if(rem<.06)return;
   const ty=GY+o.y-58*scaleOf(o);e.vx=(o.x-e.x)/rem;e.vy=(ty-e.y-.5*e.g*rem*rem)/rem;}
 function spawnFireball(f,o,aim){const M=GM;const x0=M.cam+70,y0=FLY-112,tt=.95+rnd()*.35,tx=aim?o.x+o.vx*.3+(rnd()-.5)*30:M.cam+30+rnd()*(VW-60),gg=320;
   ent({type:'fireball',x:x0,y:y0,vx:(tx-x0)/tt,vy:(GY-6-y0-.5*gg*tt*tt)/tt,g:gg,owner:f,tgt:o,t:3});fxs('fire');}
@@ -44,7 +44,8 @@ function updEnts2(dt){const M=GM;for(const f of M.f)if(f.fbCd>0)f.fbCd-=dt;
     else if(e.type==='fireball'){e.vy+=e.g*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;const o=e.tgt;
       if(rnd()<.9)M.parts.push({x:e.x,y:e.y,vx:(rnd()-.5)*20,vy:-20-rnd()*20,t:.35,c:rnd()<.5?'#ff7a1a':'#ffd21e',w:2,h:2});
       if(rnd()<.3)M.parts.push({x:e.x,y:e.y,vx:(rnd()-.5)*10,vy:-15,t:.8,c:'#5a5a60',w:3,h:3});
-      if(M.phase==='fight'&&(o.fbCd||0)<=0&&hitTest(o,e.x,e.y,6)){o.fbCd=.5;hurt(o,6,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y});burst(e.x,e.y,['#ff7a1a','#ffd21e','#ffffff'],18,220);e.t=0;}
+      const vt=M.phase==='fight'?[o,e.owner].find(t=>t&&(t.fbCd||0)<=0&&hitTest(t,e.x,e.y,6)):null;
+      if(vt){vt.fbCd=.5;hurt(vt,6,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y,by:e.owner});burst(e.x,e.y,['#ff7a1a','#ffd21e','#ffffff'],18,220);e.t=0;}
       else if(e.y>=GY-4){burst(e.x,GY-4,['#ff7a1a','#ffd21e','#6a4a3a'],14,200);addFx('dust',e.x,GY-3,1);M.shake=Math.max(M.shake,.12);e.t=0;}}
     else if(e.type==='gphrase')updGph(e,dt);
     else if(e.type==='sat'){const tx=e.tgt.x;e.x+=Math.sign(tx-e.x)*Math.min(Math.abs(tx-e.x),95*dt);}

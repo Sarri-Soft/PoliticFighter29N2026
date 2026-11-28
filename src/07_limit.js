@@ -2,13 +2,13 @@
 const LIMN={sanchez:'Cors vermells',feijoo:'L\'Aznar dispara',rufian:'Remolí d\'ocells',nogueras:'Guants de boxa',colau:'La pancarta',montero:'L\'envestida',matute:'Pilota basca',
   vaquero:'Mode zen',rego:'Viva Galiza ceibe!',valido:'El volcà',abascal:'L\'ombra del dictador',graupera:'Tsunami de llibres',hereu:'Làsers del satèl·lit',albiol:'La Penya',aizcorbe:'Els lleons del Congrés'};
 const LIMD={sanchez:'Samarreta vermella i 3 cors: si el rival els rep tots, queda immòbil 5 s. Contra PP o VOX, planta una bandera gegant que l\'immobilitza 5 s.',
-  feijoo:'Apareix l\'Aznar i dispara a l\'aire: el rival queda immòbil 5 s.',rufian:'Un remolí d\'ocells persegueix el rival 5 s. Es pot esquivar saltant, però torna. Si toca: 30 de mal.',
+  feijoo:'Apareix l\'Aznar i dispara a l\'aire: el rival queda immòbil 5 s.',rufian:'Un remolí d\'ocells persegueix el rival 5 s. Es pot esquivar saltant, però torna. Si toca: 30 de mal. Si no l\'atrapa, es gira i persegueix el Rufián 3 s (15 de mal).',
   nogueras:'Guants vermells de boxa: triple de mal durant 5 s, i cada cop de puny deixa una estelada.',colau:'Treu una pancarta i triplica la força durant 5 s.',
-  montero:'Pablo Iglesias surt per darrere del rival i l\'envesteix com un toro: 30 de mal. Es pot esquivar saltant, però llavors pot envestir la Montero, que també l\'haurà de saltar (ella en rep la meitat: 15).',matute:'Llança una pilota basca cada segon durant 5 s: 6 de mal cadascuna.',
+  montero:'Pablo Iglesias surt per darrere del rival i l\'envesteix com un toro: 30 de mal. Es pot esquivar saltant, però llavors pot envestir la Montero, que també l\'haurà de saltar (ella en rep la meitat: 15).',matute:'Llança una pilota basca cada segon durant 5 s: 6 de mal cadascuna. Si una falla, rebota a la paret i torna cap al Matute (3 de mal).',
   vaquero:'Levita en mode zen 6 s: qui la pica es fa mal a si mateix.',rego:'Amb un megàfon crida "Viva Galiza ceibe!". Si les lletres toquen el rival, queda immòbil 5 s reaccionant a la seva manera.',
-  valido:'Un volcà en erupció fa ploure rocs 5 s: 6 de mal per roc.',abascal:'Apareix el dictador amb una aura fosca i tot es torna en blanc i negre 10 s: els seus cops fan el doble i els del rival la meitat.',
-  graupera:'Un tsunami de llibres escombra l\'escenari: 30 de mal si no el salta.',hereu:'Es fa de nit i un satèl·lit dispara un làser cada segon durant 5 s: 6 de mal cadascun.',
-  albiol:'Amb la samarreta de la Penya llança una pilota de bàsquet cada segon durant 5 s: 6 de mal cadascuna.',
+  valido:'Un volcà en erupció fa ploure rocs 5 s: 6 de mal per roc. Els rocs també poden caure sobre la Valido (3 de mal).',abascal:'Apareix el dictador amb una aura fosca i tot es torna en blanc i negre 10 s: els seus cops fan el doble i els del rival la meitat.',
+  graupera:'Un tsunami de llibres escombra l\'escenari: 30 de mal si no el salta. Si el salta, rebota al final i torna cap al Graupera, que també l\'ha de saltar (15 de mal).',hereu:'Es fa de nit i un satèl·lit dispara un làser cada segon durant 5 s: 6 de mal cadascun.',
+  albiol:'Amb la samarreta de la Penya llança una pilota de bàsquet cada segon durant 5 s: 6 de mal cadascuna. Si una falla, rebota a la paret i torna cap a l\'Albiol (3 de mal).',
   aizcorbe:'Els dos lleons del Congrés baixen 5 s: llancen foc o salten a mossegar. 15 de mal per atac, com a màxim un cop per lleó.'};
 function limName(id,rv){if(id==='sanchez'&&rv&&PP_VOX(rv))return'Planta la bandera';return LIMN[id];}
 function limDesc(id,rv){if(id==='sanchez'&&rv){return PP_VOX(rv)?'Planta una bandera d\'Espanya gegant davant del rival de PP o VOX: queda immòbil 5 s.':'Samarreta vermella i 3 cors: si el rival els rep tots, queda immòbil 5 s.';}return LIMD[id];}
@@ -52,14 +52,19 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
     switch(e.type){
       case'heart':e.x+=e.vx*dt;e.y+=Math.sin(e.age*10)*30*dt;if(M.phase==='fight'&&hitTest(o,e.x,e.y,4)){dead=true;o.hearts=(o.hearts||0)+1;sfx('ui2');for(let i=0;i<6;i++)M.parts.push({x:e.x,y:e.y,vx:(rnd()-.5)*90,vy:-60*rnd(),t:.5,c:'#ff4a6a',w:2,h:2});
           burst(e.x,e.y,['#ff2a4a','#ff8aa8','#ffffff'],14,180);if(o.hearts>=3){freeze(o,5,'heart','ENAMORAT!','#c81a4a');shock(o.x,GY-60,1);burst(o.x,GY-70,['#ff2a4a','#ff8aa8'],30,260,{heart:1,gr:120});M.shake=.25;}}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
-      case'vortex':{if(M.phase!=='fight'){dead=true;break;}const dx=o.x-e.x;e.x+=Math.sign(dx)*Math.min(Math.abs(dx),120*dt*(e.age<.4?.3:1));
-        if(!e.hit&&Math.abs(dx)<16&&o.y>-52&&hitTest(o,e.x,GY-30,10)){e.hit=true;dead=true;hurt(o,30,Math.sign(dx)||1,{knock:1,hx:e.x,hy:GY-40});}
+      case'vortex':{if(M.phase!=='fight'){dead=true;break;}if(dead&&!e.hit&&!e.back){dead=false;e.back=1;e.t=3;e.bt=0;fxs('vortex');say(f.x,-140,'ES GIRA!','#8fd6ff',1);}
+        const tg=e.back?f:o;if(e.back)e.bt+=dt;const dx=tg.x-e.x;e.x+=Math.sign(dx)*Math.min(Math.abs(dx),120*dt*(e.age<.4||(e.back&&e.bt<.4)?.3:1));
+        if(!e.hit&&Math.abs(dx)<16&&tg.y>-52&&hitTest(tg,e.x,GY-30,10)){e.hit=true;dead=true;hurt(tg,30,Math.sign(dx)||1,{knock:1,hx:e.x,hy:GY-40,by:f});}
         if(rnd()<dt*20)M.parts.push({x:e.x+(rnd()-.5)*24,y:GY-rnd()*60,vx:(rnd()-.5)*60,vy:-20,t:.3,c:'#8fd6ff',w:2,h:1});break;}
-      case'wave':e.x+=e.dir*(50+190*Math.min(1,e.age/.7))*dt;if(!e.hit&&e.age>.35&&o.y>-44&&hitTest(o,e.x+e.dir*10,GY-20,12)){e.hit=true;hurt(o,30,e.dir,{knock:1,hx:e.x,hy:GY-30});shock(o.x,GY-40,1);burst(o.x,GY-40,['#f4efe2','#c0392b','#2e86c1','#e1b12c'],40,320);M.zp=.3;}
-        if(e.x<M.cam-60||e.x>M.cam+VW+60)dead=true;if(rnd()<dt*25)M.parts.push({x:e.x-e.dir*8,y:GY-rnd()*36,vx:-e.dir*40,vy:-30*rnd(),t:.4,c:['#c0392b','#2e86c1','#e1b12c','#f4efe2'][(rnd()*4)|0],w:2,h:2});break;
+      case'wave':{e.x+=e.dir*(50+190*Math.min(1,e.age/.7))*dt;const tg=e.back?f:o;
+        if(!e.hit&&e.age>.35&&tg.y>-44&&hitTest(tg,e.x+e.dir*10,GY-20,12)){e.hit=true;hurt(tg,30,e.dir,{knock:1,hx:e.x,hy:GY-30,by:f});shock(tg.x,GY-40,1);burst(tg.x,GY-40,['#f4efe2','#c0392b','#2e86c1','#e1b12c'],40,320);M.zp=.3;}
+        if(!e.hit&&!e.back&&M.phase==='fight'&&(e.dir>0?e.x>M.cam+VW-6:e.x<M.cam+6)){e.back=1;e.dir=-e.dir;e.ai={};fxs('wave');M.shake=Math.max(M.shake,.35);shock(e.x,GY-40,1);burst(e.x,GY-50,['#f4efe2','#2e86c1','#ffffff'],30,260);say(f.x,-140,'TORNA!','#2e86c1',1);}
+        if(e.x<M.cam-60||e.x>M.cam+VW+60)dead=true;}if(rnd()<dt*25)M.parts.push({x:e.x-e.dir*8,y:GY-rnd()*36,vx:-e.dir*40,vy:-30*rnd(),t:.4,c:['#c0392b','#2e86c1','#e1b12c','#f4efe2'][(rnd()*4)|0],w:2,h:2});break;
       case'laser':if(e.warn>0){e.warn-=dt;if(e.warn<=0){fxs('laser');shock(e.x,GY-4,1);burst(e.x,GY-6,['#ff2030','#ffd0d0','#ffffff','#ffe24a'],30,300);M.shake=Math.max(M.shake,.3);M.wflash=.08;M.shake=.1;if(M.phase==='fight'&&Math.abs(o.x-e.x)<15&&o.st!=='down')hurt(o,6,1,{quiet:1,hx:o.x,hy:GY-60});addFx('dust',e.x,GY-3,1);}}break;
-      case'ball':{e.vy+=e.g*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.r=(e.r||0)+dt*12;
-        if(!e.hit&&M.phase==='fight'&&hitTest(o,e.x,e.y,5)){e.hit=true;dead=true;hurt(o,e.dmg,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y});sfx('block');shock(e.x,e.y,0);burst(e.x,e.y,['#ffffff','#ffe24a',e.kind==='basket'?'#e8701e':'#f4f0e6'],16,220);M.shake=Math.max(M.shake,.15);}
+      case'ball':{e.vy+=e.g*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.r=(e.r||0)+dt*12;const tg=e.back?f:o,sv=Math.sign(e.vx)||1;
+        if(!e.back&&!e.wall&&!e.hit&&(e.x-o.x)*sv>18){e.wall=1;e.home=0;e.bounces=Math.max(e.bounces,2);e.t=Math.max(e.t,2.5);if(Math.abs(e.vx)<160)e.vx=sv*160;}
+        if(e.wall&&!e.back&&(sv>0?e.x>M.cam+VW-6:e.x<M.cam+6)){e.back=1;e.home=1;e.el=0;e.tt=.75;e.bounces=1;e.t=2.5;e.x=clamp(e.x,M.cam+6,M.cam+VW-6);fxs(e.kind==='basket'?'bball':'pelota');addFx('ring',e.x,e.y,1);M.shake=Math.max(M.shake,.1);}
+        if(!e.hit&&M.phase==='fight'&&hitTest(tg,e.x,e.y,5)){e.hit=true;dead=true;hurt(tg,e.dmg,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y,by:f});sfx('block');shock(e.x,e.y,0);burst(e.x,e.y,['#ffffff','#ffe24a',e.kind==='basket'?'#e8701e':'#f4f0e6'],16,220);M.shake=Math.max(M.shake,.15);}
         if(e.y>GY-4){if(e.bounces>0){e.bounces--;e.y=GY-4;e.vy*=-.55;e.vx*=.7;fxs(e.kind==='basket'?'bball':'pelota');}else dead=true;}break;}
       case'letters':e.x+=e.vx*dt;if(M.phase==='fight'&&hitTest(o,e.x+Math.sign(e.vx)*Math.min(252,(1+Math.floor(e.age*14))*14),e.y,10)){dead=true;regoShout(o);shock(o.x,GY-70,1);M.shake=.35;burst(o.x,GY-70,['#ffffff','#9fe0ff'],24,240);}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
       case'bull':updBull(e,dt);if(e.gone)dead=true;break;
