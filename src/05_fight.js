@@ -186,6 +186,7 @@ function hurt(o,dmg,dir,opt){
   if(o.fx.dodge>0){say(o.x,o.y-108,'ESQUIVA!','#9fd3ff');return false;}
   if(o.fx.house||o.fx.immune>0){say(o.x,o.y-108,'IMMUNE!','#9dff9d');sfx('block');addFx('blk',o.x,GY+o.y-56,1);return false;}
   if(o.fx.zen>0){say(o.x,o.y-108,'ZEN','#9fe0ff');return false;}
+  if(opt.by===o)dmg*=.5;/* el propi LÍMIT fa la meitat de mal */
   if(o.fx.resist>0)dmg*=.5;if(o.fx.franco>0)dmg*=.5;
   o.hp-=dmg;o.dmgTaken+=dmg;o.flash=.09;
   if(!opt.quiet){o.st='hit';o.t=0;o.vx=(dir||-o.face)*170;o.atk=null;o.hitLow=opt.low?1:0;

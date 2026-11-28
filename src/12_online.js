@@ -135,3 +135,10 @@ async function downloadGame(){if(DLT>0&&DLMSG==='PREPARANT LA DESCÀRREGA...')re
     const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));const a=document.createElement('a');a.href=url;a.download='PoliticFighter29N.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
     DLMSG='DESCARREGAT: OBRE EL FITXER AMB EL NAVEGADOR';DLT=5;sfx('win',1);}
   catch(e){DLMSG='NO S\'HA POGUT DESCARREGAR';DLT=4;sfx('block',1);}}
+
+/* estadístiques anònimes d'ús: només es compten visites i partides (mode i personatges), sense cap dada personal */
+const STAT_OK=NETMODE!=='local'&&!/claude/i.test(location.hostname||'')&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname||'')&&/^(https?|file):$/.test(location.protocol);
+function stat(row){if(!STAT_OK)return;try{row.src=location.protocol==='file:'?'offline':'web';
+  fetch(NETCFG.url+'/rest/v1/plays',{method:'POST',headers:{apikey:NETCFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row),keepalive:true}).catch(()=>{});}catch(e){}}
+function statMatch(cfg){stat({kind:'match',mode:cfg.net?'online':cfg.label?'torneig':cfg.b.ctrl==='p2'?'2p':'cpu',a:cfg.a.id,b:cfg.b.id,diff:cfg.net||cfg.b.ctrl==='p2'?null:(cfg.diff||null)});}
+stat({kind:'visit'});

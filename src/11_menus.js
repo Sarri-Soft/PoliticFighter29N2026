@@ -171,7 +171,7 @@ SCREENS.vs=(cfg)=>{const A=C[cfg.a.id],Bd=C[cfg.b.id];let done=false;
     if(cfg.label){gh.fillStyle='#0c0a1c';gh.fillRect(140,4,200,18);gh.fillStyle='#ffd21e';gh.fillRect(140,5,200,1);gh.fillRect(140,20,200,1);txt(gh,cfg.label,240,8,TS.mid,.5);}
     if(t>.4){const q=t-.4,sc=1+(1-ease(q/.18))*2.2,sx=q<.35?Math.round((rnd()-.5)*5):0;txtS(gh,'VS',240+sx,124,TS.ko,sc*.8);if(q<.07){gh.fillStyle='rgba(255,255,255,.7)';gh.fillRect(0,0,VW,VH);}}
     if(t>.45&&t<.5)sfx('hit2',1);
-    if(!done&&(t>2.5||(!cfg.net&&t>.7&&(anyKey||mclick)))){done=true;if(cfg.netGuest){go('netview');}else{startMatch(cfg);setTod(GM);go('fight');}}
+    if(!done&&(t>2.5||(!cfg.net&&t>.7&&(anyKey||mclick)))){done=true;if(cfg.netGuest){go('netview');}else{startMatch(cfg);setTod(GM);go('fight');statMatch(cfg);}}
   }};};
 
 /* --- combat --- */
