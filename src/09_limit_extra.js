@@ -1,4 +1,4 @@
-/* ---------------- LÍMITS, 3a passada ---------------- */
+/* ---------------- LÍMITs: bafarades, crits del Rego, volcà, lleons i bàsquet ---------------- */
 /* bafarades grans i llegibles */
 function freeze(t,sec,kind,shout,col){if(!t||t.st==='ko')return;t.fx.frozen=Math.max(t.fx.frozen,sec);t.frz=kind||'stun';t.atk=null;t.vx=0;
   if(t.y>=0&&!['down','fall','getup','thrown','house'].includes(t.st)){t.st='idle';t.t=0;}

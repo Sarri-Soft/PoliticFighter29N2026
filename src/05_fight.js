@@ -235,7 +235,7 @@ function trySpecial(f){
     case'abascal':f.castPose='blow';f.castDur=.8;later(.3,()=>blow(f,o));break;
     case'hereu':comp('super',6);f.comp.x=f.x-260*f.face;f.fx.dbl=6;break;
     case'albiol':f.fx.giant=6;f.fx.giantMax=6;f.fx.dbl=6;M.shake=.2;addFx('ring',f.x,GY-50,1);break;
-    case'aizcorbe':comp('abflag',10);f.fx.resist=10;break;
+    case'aizcorbe':comp('abflag',6);f.fx.resist=6;break;
   }
 }
 const GALEGO=['CARALLO!','BOAS NOITES!','MORRIÑA!','GRAZAS!','LUSCOFUSCO!','RIQUIÑO!'];

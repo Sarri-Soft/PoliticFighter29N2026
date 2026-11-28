@@ -27,16 +27,35 @@ Esc o Start: pausa · M: música. Les tecles i els botons es poden canviar a *Co
 Al mòbil hi ha un joystick i botons tàctils.
 
 - **Súper poder:** cal la barra d'energia plena; després hi ha 10 s d'espera.
-- **LÍMIT:** un sol cop per combat, a la 3a ronda, amb menys del 50 % de vida i la barra plena.
+- **LÍMIT:** un sol cop per combat, a la 3a ronda, amb menys del 50 % de vida i la barra plena. Alguns LÍMITs que el rival esquiva saltant es tornen contra qui els ha llançat, però només li fan la meitat de mal.
 
 ## Joc en línia
-Funciona amb Supabase Realtime (canals de difusió i presència, sense base de dades ni comptes).
-Qui crea la partida fa córrer el combat i envia l'estat unes 20 vegades per segon; l'altre envia les seves tecles.
+Funciona amb Supabase Realtime (canals de difusió i presència, sense comptes).
+Qui crea la partida fa córrer el combat i envia l'estat 10 vegades per segon; l'altre envia les seves tecles (com a màxim 12 vegades per segon), per quedar dins del límit de missatges del pla gratuït.
 La llibreria `vendor/supabase.js` (supabase-js 2.45.4, llicència MIT a `vendor/SUPABASE_LICENSE`) va inclosa al repositori.
 Per provar-ho en un sol ordinador sense internet: obre `index.html?net=local` en dues pestanyes del mateix navegador.
 
+## Estadístiques d'ús
+El joc compta de manera anònima les visites i les partides (mode, personatges i dificultat) a la taula `plays` de Supabase. No es guarda cap dada personal, ni IP, ni identificador, ni galetes. Des de la web només s'hi pot afegir files; les vistes `estadistiques_diaries` i `estadistiques_personatges` només es poden consultar des del tauler de Supabase. No es compta res quan el joc s'obre des de `localhost` ni des de l'artefacte de Claude.
+
 ## Desenvolupament
-El codi és a `src/`, dividit en mòduls numerats. Després de canviar-lo, executa:
+El codi és a `src/`, dividit en mòduls numerats:
+
+| Fitxer | Contingut |
+|---|---|
+| `00_shell.html` | Estils, canvas i botons tàctils |
+| `01_core.js` | Motor de sprites, colors i tipografia |
+| `02_characters.js` | Candidats, caps i banderes |
+| `03_body_poses.js` | Cossos articulats i postures |
+| `04_stage.js` | Escenari del Congrés i públic |
+| `05_fight.js` | Controls, física, cops i súper poders |
+| `06_draw_hud.js` | Dibuix dels lluitadors i marcador |
+| `07_limit.js` … `09_limit_extra.js` | LÍMITs i els seus efectes |
+| `10_audio.js` | Música i efectes de so |
+| `11_menus.js` | Menús, selecció, torneig i resultats |
+| `12_online.js` | Joc en línia, descàrrega i estadístiques |
+
+Després de canviar-lo, executa:
 
 ```bash
 ./build.sh

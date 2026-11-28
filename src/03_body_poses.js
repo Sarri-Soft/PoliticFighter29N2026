@@ -14,7 +14,7 @@ function renderChar(d,p,o){
   const pt0=(v,u)=>[v*Vx+u*Ux,v*Vy+u*Uy];
   const sN=pt0(-4.2,23),sF=pt0(7.2,23.5);
   const eN=J(sN,p.aN1,UA),wN=J(eN,p.aN2,FA),eF=J(sF,p.aF1,UA),wF=J(eF,p.aF2,FA);
-  const nk=pt0(.5,27),hp=pt0(1,30.5);
+  const hp=pt0(1,30.5);
   /* peus */
   const air=o.air||rot,gl=Math.max(aN[1],aF[1]);
   const foot=(a,ang)=>(!air&&a[1]>gl-3.5)?[a[0]+7.5,a[1]+1]:J(a,ang+72,7.5);

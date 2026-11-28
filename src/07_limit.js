@@ -13,8 +13,6 @@ const LIMD={sanchez:'Samarreta vermella i 3 cors: si el rival els rep tots, qued
 function limName(id,rv){if(id==='sanchez'&&rv&&PP_VOX(rv))return'Planta la bandera';return LIMN[id];}
 function limDesc(id,rv){if(id==='sanchez'&&rv){return PP_VOX(rv)?'Planta una bandera d\'Espanya gegant davant del rival de PP o VOX: queda immòbil 5 s.':'Samarreta vermella i 3 cors: si el rival els rep tots, queda immòbil 5 s.';}return LIMD[id];}
 function limitReady(f){const M=GM;return M&&!M.demo&&M.round>=3&&f.hp<50&&f.hp>0&&f.en>=100&&!f.limitUsed&&!f.fx.house&&f.fx.frozen<=0;}
-function freeze(t,sec,kind,shout,col){if(!t||t.st==='ko')return;t.fx.frozen=Math.max(t.fx.frozen,sec);t.frz=kind||'stun';t.atk=null;t.vx=0;
-  if(t.y>=0&&!['down','fall','getup','thrown','house'].includes(t.st)){t.st='idle';t.t=0;}if(shout)say(t.x,-138,shout,col||'#20202a',0,1,Math.min(sec,4.5));}
 /* Matute juga a pilota basca amb xistera */
 function updPelota(f,dt){const M=GM,o=f.o,u=f.t%1,cyc=Math.floor(f.t);f.face=o.x>=f.x?1:-1;
   if(u>.68&&cyc>=f.pelN&&cyc<5){f.pelN=cyc+1;const sc=scaleOf(f),tx=f.x+f.face*RC.tip[0]*sc,ty=GY+f.y+RC.tip[1]*sc,dx=o.x-tx,tt=.7;
@@ -66,7 +64,6 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
         if(e.wall&&!e.back&&(sv>0?e.x>M.cam+VW-6:e.x<M.cam+6)){e.back=1;e.home=1;e.el=0;e.tt=.75;e.bounces=1;e.t=2.5;e.x=clamp(e.x,M.cam+6,M.cam+VW-6);fxs(e.kind==='basket'?'bball':'pelota');addFx('ring',e.x,e.y,1);M.shake=Math.max(M.shake,.1);}
         if(!e.hit&&M.phase==='fight'&&hitTest(tg,e.x,e.y,5)){e.hit=true;dead=true;hurt(tg,e.dmg,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y,by:f});sfx('block');shock(e.x,e.y,0);burst(e.x,e.y,['#ffffff','#ffe24a',e.kind==='basket'?'#e8701e':'#f4f0e6'],16,220);M.shake=Math.max(M.shake,.15);}
         if(e.y>GY-4){if(e.bounces>0){e.bounces--;e.y=GY-4;e.vy*=-.55;e.vx*=.7;fxs(e.kind==='basket'?'bball':'pelota');}else dead=true;}break;}
-      case'letters':e.x+=e.vx*dt;if(M.phase==='fight'&&hitTest(o,e.x+Math.sign(e.vx)*Math.min(252,(1+Math.floor(e.age*14))*14),e.y,10)){dead=true;regoShout(o);shock(o.x,GY-70,1);M.shake=.35;burst(o.x,GY-70,['#ffffff','#9fe0ff'],24,240);}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
       case'bull':updBull(e,dt);if(e.gone)dead=true;break;
       case'lion':updLion(e,dt);break;
       case'flame':e.x+=e.dir*220*dt;if(!e.owner.lhit[e.side]&&o.y>-40&&hitTest(o,e.x,GY-26,10)){e.owner.lhit[e.side]=true;dead=true;hurt(o,15,e.dir,{hx:e.x,hy:GY-30});}
@@ -108,26 +105,6 @@ function drawBullE(e,x){const T=GM.T;let p,ex='atk',hop=0,al=1;
   if(e.ph==='in'&&e.pt<.4){const t=FXS.tv,bx=Math.round(x);ga.globalAlpha=Math.max(0,1-e.pt/.4);ga.drawImage(t,bx+t.dx,GY+t.dy);ga.globalAlpha=1;}
   if(e.ph==='run')for(let i=0;i<4;i++){ga.fillStyle='rgba(255,255,255,.55)';ga.fillRect(Math.round(x-e.dir*(26+i*9+((T*90)%9))),GY-52+i*11,8,1);}
   const vis=x>-4&&x<VW+4;if((e.ph==='paw'||e.ph==='in')&&(!vis||Math.sin(T*18)>0)){const ax=clamp(x,12,VW-12);txt(ga,'!',ax,GY-112,fst('#ff3040',2,1),.5);}}
-function updLion(e,dt){const M=GM,o=e.tgt,f=e.owner;f.lhit=f.lhit||[false,false];e.pt+=dt;
-  if(e.t<.75&&e.ph!=='back'){e.ph='back';e.pt=0;e.x0=e.x;e.y0=e.y;}
-  if(e.ph==='back'){const u=Math.min(1,e.pt/.65),hx=(e.side?437:171)+M.cam*(1-BF);e.face=e.side?-1:1;e.x=lerp(e.x0,hx,u);e.y=lerp(e.y0,176,u)-Math.sin(PI*u)*50;if(u>=1)e.t=0;return;}
-  if(e.ph==='down'){const tx=e.side?M.cam+VW-60:M.cam+60;if(e.pt===dt){e.x0=e.x;e.y0=e.y;e.x1=tx;}const u=Math.min(1,e.pt/.6);e.x=lerp(e.x0,e.x1,u);e.y=lerp(e.y0,GY,u)-Math.sin(PI*u)*40;if(u>=1){e.ph='wait';e.pt=0;e.wait=.3+rnd()*.9;addFx('dust',e.x,GY-3,1);shock(e.x,GY-20,1);M.shake=Math.max(M.shake,.3);say(e.x,-90,'GRRR!','#ffe24a',1);}}
-  else if(e.ph==='wait'){e.face=o.x>e.x?1:-1;if(e.pt>e.wait&&!f.lhit[e.side]&&e.tries<2&&e.t>1){e.tries++;e.pt=0;if(rnd()<.5){e.ph='fire';}else{e.ph='pounce';e.x0=e.x;e.x1=o.x;sfx('jump');}}}
-  else if(e.ph==='fire'){if(e.pt>.3&&!e.fired){e.fired=1;ent({type:'flame',x:e.x+e.face*20,dir:e.face,side:e.side,owner:f,tgt:o,t:3});fxs('fire');fxs('lion');}if(e.pt>.8){e.ph='wait';e.fired=0;e.pt=0;e.wait=.6+rnd()*.8;}}
-  else if(e.ph==='pounce'){const u=Math.min(1,e.pt/.6);e.x=lerp(e.x0,e.x1,u);e.y=GY-Math.sin(PI*u)*70;if(u>=1){addFx('dust',e.x,GY-3,1);M.shake=.12;
-      if(!f.lhit[e.side]&&Math.abs(o.x-e.x)<28&&o.y>-30&&!['down','getup','thrown','ko'].includes(o.st)){f.lhit[e.side]=true;hurt(o,15,e.face,{knock:1,hx:o.x,hy:GY-40});say(o.x,-120,'MOSSEGADA!','#ffe24a',1);}
-      e.ph='wait';e.pt=0;e.wait=.5+rnd()*.8;}}
-}
-function regoShout(t){const id=t.id,M=GM;
-  const kneel=['sanchez','feijoo','albiol','abascal','aizcorbe'];
-  if(kneel.includes(id))freeze(t,5,'kneel','VIVA ESPAÑA!','#c81a2a');
-  else if(id==='hereu')freeze(t,5,'stun','VISCA CATALUNYA I VISCA ESPANYA!');
-  else if(id==='nogueras'||id==='graupera')freeze(t,5,'cheer','VISCA CATALUNYA LLIURE!');
-  else if(id==='matute')freeze(t,5,'cheer','GORA EUSKAL HERRIA ASKATUTA!');
-  else if(id==='vaquero')freeze(t,5,'cheer','GORA EUSKADI ASKATUTA!');
-  else if(id==='rufian'){freeze(t,5,'cheer');ent({type:'junq',x:M.cam-30,tgt:t,t:5,face:1});}
-  else freeze(t,5,'think');
-  sfx('win');}
 /* dibuix */
 function drawEnts(M){const cam=M.cam,T=M.T;
   for(const e of M.ents){const x=Math.round(e.x-cam);
@@ -163,7 +140,6 @@ function drawEnts(M){const cam=M.cam,T=M.T;
       case'laser':{if(e.warn>0){const r=Math.round(6+e.warn*30);g.fillStyle=Math.sin(T*40)>0?'#ff3040':'#ffb0b0';for(let a2=0;a2<24;a2++){const an=a2*PI/12+T*4;g.fillRect(Math.round(x+Math.cos(an)*r),Math.round(GY-2+Math.sin(an)*r*.35),2,1);}g.fillRect(x-1,GY-2-r,2,r);}else{const a=Math.min(1,Math.max(0,e.t/.3)),w=Math.round(16*a);g.globalAlpha=a*.35;g.fillStyle='#ff6070';g.fillRect(x-w,e.y0||0,w*2+1,GY-(e.y0||0));g.globalAlpha=a;const y0=e.y0||0;g.fillStyle='#ff2030';g.fillRect(x-5,y0,11,GY-y0);g.fillStyle='#ffd0d0';g.fillRect(x-2,y0,5,GY-y0);g.fillStyle='#ffffff';g.fillRect(x-1,y0,3,GY-y0);g.globalAlpha=1;}break;}
       case'ball':{const y=Math.round(e.y);if(e.kind==='basket'){drawBasket(x,y,e.r||0);}
         else{g.fillStyle='#2a2a2a';g.fillRect(x-3,y-3,7,7);g.fillStyle='#f4f0e6';g.fillRect(x-2,y-2,5,5);g.fillStyle='#c0b8a0';g.fillRect(x+1,y,2,2);}break;}
-      case'letters':{const st={s:2,c:['#ffffff','#bfe6ff','#5aa7dd'],o:'#0c1830',b:1,i:1,sh:'#000000'};txt(g,'VIVA GALIZA CEIBE!'.slice(0,Math.min(18,1+Math.floor(e.age*14))),x,Math.round(e.y-6+Math.sin(e.age*8)*2),st,e.vx>0?0:1);break;}
       case'flame':drawFlame(x,e.dir,T);break;
       case'volcano':{const s=Math.min(1,e.age/.6,e.t/.4),bx=70,h=Math.round(110*s);g.fillStyle='#4a3428';for(let yy=0;yy<h;yy++){const w=Math.round(10+yy*.8);g.fillRect(bx-w,FLY-h+yy,w*2,1);}g.fillStyle='#ff5a1a';g.fillRect(bx-9,FLY-h,18,4);
         if(rnd()<.6)M.parts.push({x:cam+bx+(rnd()-.5)*14,y:FLY-h,vx:(rnd()-.5)*90,vy:-100-rnd()*80,t:.8,c:rnd()<.5?'#ff7a1a':'#ffd21e',w:2,h:2,gr:200});

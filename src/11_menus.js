@@ -1,7 +1,7 @@
 /* ---------------- Interfície ---------------- */
 const UI={btns:[],focus:0,lmx:-1,lmy:-1,moved:false};
 let SCR=null,scrT=0,fade=0;
-const S={roster:'gen',diff:'normal',tsize:4,thum:1};
+const S={diff:'normal',tsize:4,thum:1};
 let TR=null,lastCfg=null;
 const SCREENS={};
 const SMUS={title:'menu',help:'menu',select:'menu',tsetup:'menu',bracket:'menu',vs:'menu',fight:'fight',online:'menu',nethost:'menu',netjoin:'menu'};
@@ -48,7 +48,7 @@ SCREENS.title=()=>({draw(dt){demo(dt);dim(.58);
   const ph=((scrT*300)%1500)-150;txtShine('POLITIC',228-(1-k)*400,14,LOGO1,.5,ph);txtShine('FIGHTER',254+(1-k2)*400,52,LOGO2,.5,ph-60);
   gh.fillStyle='#0c0a1c';gh.fillRect(128,95,224,15);gh.fillStyle='#ffd21e';gh.fillRect(128,96,224,1);gh.fillRect(128,108,224,1);gh.fillStyle='#16183c';gh.fillRect(128,97,224,11);
   txt(gh,'* ELECCIONS GENERALS 29N *',240,99,TS.sb,.5);
-  ROSTER.gen.forEach((id,i)=>{gh.fillStyle=C[id].col;gh.fillRect(152+i*16,112,16,2);});
+  ALL.forEach((id,i)=>{gh.fillStyle=C[id].col;gh.fillRect(152+i*16,112,16,2);});
   mitem('1 JUGADOR',120,()=>startSolo(),1);mitem('2 JUGADORS',137,()=>startVs(),1);mitem('TORNEIG',154,()=>go('tsetup'),1);if(NET_OK)mitem('JUGAR EN LÍNIA',171,()=>go('online'),1);txt(gh,ALL.length+' CANDIDATS · ELS DEL MATEIX PARTIT NO ES PODEN ENFRONTAR',240,NET_OK?191:180,TS.dim,.5);
   mitem('DIFICULTAT DE LA MÀQUINA: '+{easy:'FÀCIL',normal:'NORMAL',hard:'DIFÍCIL'}[S.diff],201,()=>{S.diff={easy:'normal',normal:'hard',hard:'easy'}[S.diff];});
   mitem('MÚSICA: '+(MUS.on?'SÍ':'NO')+'  (TECLA M)',212,()=>musToggle());
@@ -75,7 +75,7 @@ SCREENS.help=()=>({back(){go('title');},draw(dt){demo(dt);dim(.8);
 const TAGC={J1:'#e2202e',J2:'#2a8fe0',CPU:'#6a7090'};
 /* --- selecció: es pot triar i canviar lliurement; el combat comença amb el botó --- */
 function defRival(id,other){if(other&&other!==id&&!sameParty(id,other))return other;const d=id==='abascal'?'colau':id==='sanchez'||id==='hereu'?'feijoo':'sanchez';return sameParty(id,d)?'rufian':d;}
-SCREENS.select=(a)=>{const ids=ROSTER[S.roster].slice(),n=ids.length+1,cols=n>14?8:n>12?7:n>8?6:4,rows=Math.ceil(n/cols),tw=52,th=48,y0=27;
+SCREENS.select=(a)=>{const ids=ALL.slice(),n=ids.length+1,cols=n>14?8:n>12?7:n>8?6:4,rows=Math.ceil(n/cols),tw=52,th=48,y0=27;
   a.sel=a.sel||a.slots.map(()=>null);a.act=a.act||0;a.anim=a.anim||a.slots.map(()=>9);
   const NS=a.slots.length,ready=()=>a.lock!==undefined?(!!a.sel[a.lock]&&!NETS.ready):a.sel.every(Boolean);let msgSel='',msgT=0;
   const assign=(id)=>{if(a.lock!==undefined&&NETS.ready){sfx('block',1);return;}const s=a.lock!==undefined?a.lock:a.act,others=a.sel.filter((q,i)=>i!==s);

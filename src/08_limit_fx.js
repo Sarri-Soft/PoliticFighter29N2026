@@ -20,7 +20,6 @@ function limFx(dt){const M=GM,T=M.T;
       if(rnd()<.25)M.parts.push({x:e.x+(rnd()-.5)*20,y:GY-3,vx:(rnd()-.5)*90,vy:-60-rnd()*60,t:.6,c:'#b8ae98',w:3,h:2,gr:300});}
     if(e.type==='ball'&&rnd()<.9)M.parts.push({x:e.x,y:e.y,vx:-e.vx*.05,vy:-e.vy*.05,t:.22,c:e.kind==='basket'?'#ffb070':'#ffffff',w:2,h:2});
     if(e.type==='wave'){if(rnd()<.7)M.parts.push({x:e.x+e.dir*6,y:GY-rnd()*50,vx:e.dir*(40+rnd()*60),vy:-40-rnd()*60,t:.7,c:'#f4efe2',w:3,h:2,gr:150});M.shake=Math.max(M.shake,.05);}
-    if(e.type==='letters'){e.ring=(e.ring||0)-1/60;if(e.ring<=0){e.ring=.18;addFx('ring',e.x,e.y,1);}}
     if(e.type==='lion'&&e.ph==='pounce'&&rnd()<.6)M.parts.push({x:e.x,y:e.y,vx:0,vy:0,t:.25,c:'#7d9a80',w:3,h:3});
     if(e.type==='flame'&&rnd()<.6)M.parts.push({x:e.x,y:GY-26-rnd()*10,vx:-e.dir*20,vy:-30-rnd()*30,t:.8,c:'#5a5a60',w:3,h:3});
   }

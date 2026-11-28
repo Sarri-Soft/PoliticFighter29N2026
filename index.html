@@ -214,35 +214,35 @@ function wrapText(str,maxc){const out=[];let cur='';for(const w of String(str).s
 const SKA='#f0c39c',SKB='#e5b188',SKC='#f6d2b4';
 const C={
 sanchez:{name:'Sánchez',party:'PSOE',col:'#e30613',skin:SKB,hair:'#2e2c33',hair2:'#8f8f99',style:'coiffed',jaw:'square',nose:2,brow:2,smile:2,age:1,suit:'#263a6a',shirt:'#ffffff',tie:'#c8102e',leg:22,
-  pw:'El pentinat',pd:'Es pentina i esquiva tots els atacs durant 6 s.',cost:35,cd:6},
+  pw:'El pentinat',pd:'Es pentina i esquiva tots els atacs durant 6 s.'},
 feijoo:{name:'Feijóo',party:'PP',col:'#1d8fe0',skin:SKC,hair:'#b2b4bc',hair2:'#d8d9de',style:'side',jaw:'long',nose:2,brow:1,browc:'#7a7a82',age:2,smile:2,suit:'#1b2544',shirt:'#eef3fa',tie:'#1d6b52',
-  pw:'Ayuso borda',pd:'Treu Ayuso a bordar: 50% fa mal al rival, 50% et borda a tu i et deixa immòbil.',cost:0,cd:9},
+  pw:'Ayuso borda',pd:'Treu Ayuso a bordar: 50% fa mal al rival, 50% et borda a tu i et deixa immòbil.'},
 rufian:{name:'Rufián',party:'ERC',col:'#f5a800',skin:SKB,hair:'#1c1b1f',style:'quiff',jaw:'oval',nose:1,brow:2,smile:1,beard:'trim',bc:'#2a221e',suit:'#2b52a8',shirt:'#18181c',turtle:1,pants:'#22242c',
-  pw:'Tuits',pd:'Envia 3 ocells piuladors contra el rival.',cost:30,cd:2.5},
+  pw:'Tuits',pd:'Envia 3 ocells piuladors contra el rival.'},
 nogueras:{name:'Nogueras',party:'JUNTS',col:'#00b5a5',f:1,skin:SKA,hair:'#d6b47c',hair2:'#7a5a3a',style:'long',len:27,center:1,jaw:'pointed',smile:2,top:'knit',suit:'#d8c6a6',shirt:'#d8c6a6',pants:'#2e2c3a',lip:'#c4506a',
-  pw:'Truc de màgia',pd:'Puigdemont surt de sota una estelada: doble de mal 6 s.',cost:0,cd:20},
+  pw:'Truc de màgia',pd:'Puigdemont surt de sota una estelada: doble de mal 6 s.'},
 colau:{name:'Colau',party:'Frente Amplio',short:'F. Amplio',col:'#d6246e',f:1,skin:SKA,hair:'#cfc8b6',hair2:'#a39a86',style:'pixie',jaw:'round',smile:2,age:1,suit:'#efede6',shirt:'#ffffff',scarf:1,pants:'#2e3440',lip:'#c47a7a',
-  pw:'Casa de fusta',pd:'Construeix una casa de fusta i es protegeix 6 s.',cost:40,cd:12},
+  pw:'Casa de fusta',pd:'Construeix una casa de fusta i es protegeix 6 s.'},
 montero:{name:'Montero',party:'Podemos',col:'#7a34a0',f:1,skin:SKB,hair:'#2c1d16',style:'bob',len:19,part:1,jaw:'pointed',smile:2,ear:'#e0b040',suit:'#c6aede',shirt:'#f6f0fa',pants:'#3a2f4a',lip:'#c23a52',
-  pw:'Iglesias TV',pd:'Pablo Iglesias surt per la tele: doble de mal 6 s.',cost:0,cd:20},
+  pw:'Iglesias TV',pd:'Pablo Iglesias surt per la tele: doble de mal 6 s.'},
 matute:{name:'Matute',party:'EH Bildu',col:'#3fae6a',skin:SKA,hair:'#c9c9cd',style:'buzz',jaw:'oval',nose:1,brow:1,browc:'#8a8a90',age:1,smile:1,top:'shirt',suit:'#9cb5da',shirt:'#9cb5da',pants:'#3a4252',
-  pw:'Otegi i la ikurriña',pd:'Otegi oneja la ikurriña: doble de mal 6 s.',cost:0,cd:20},
+  pw:'Otegi i la ikurriña',pd:'Otegi oneja la ikurriña: doble de mal 6 s.'},
 vaquero:{name:'Vaquero',party:'PNB',col:'#1f8a3b',f:1,skin:SKC,hair:'#1c181a',style:'curly',jaw:'oval',smile:2,age:1,ear:'#d8d8e0',top:'blouse',suit:'#f4f4f2',shirt:'#f4f4f2',pants:'#3f5f94',lip:'#c8102e',
-  pw:'Casa de formigó',pd:'Casa de formigó amb ikurriña: invencible 6 s.',cost:0,cd:25},
+  pw:'Casa de formigó',pd:'Casa de formigó amb ikurriña: invencible 6 s.'},
 rego:{name:'Rego',party:'BNG',col:'#5aa7dd',skin:SKA,hair:'#4a4038',style:'bald',jaw:'round',nose:1,brow:1,browc:'#4a4038',age:1,beard:'full',bc:'#8c7e6e',top:'sweater',collar:'#e8e8ec',suit:'#7a2e2c',shirt:'#7a2e2c',pants:'#3a3a44',
-  pw:'A estreleira',pd:'Oneja la bandera gallega: doble de mal 6 s.',cost:0,cd:20},
+  pw:'A estreleira',pd:'Oneja la bandera gallega: doble de mal 6 s.'},
 valido:{name:'Valido',party:'Coalición Canaria',short:'CC',col:'#e0b400',f:1,skin:SKB,hair:'#b8935a',hair2:'#7a5a36',style:'wavy',len:24,jaw:'oval',age:1,smile:1,top:'blouse',suit:'#24a050',shirt:'#24a050',pants:'#e9e4d6',lip:'#c4506a',
-  pw:'El drago',pd:'Planta un drago: immune 6 s.',cost:0,cd:25},
+  pw:'El drago',pd:'Planta un drago: immune 6 s.'},
 abascal:{name:'Abascal',party:'VOX',col:'#63be21',skin:SKB,hair:'#3a3532',hair2:'#8e8a86',style:'swept',jaw:'square',nose:1,brow:2,angry:1,age:1,beard:'big',bc:'#5e5853',bc2:'#aaa49e',suit:'#232a40',shirt:'#ffffff',tie:'#7a1e2e',broad:1,
-  pw:'La bufada del llop',pd:'Bufa com el llop: l\'efecte depèn del rival.',cost:30,cd:5},
+  pw:'La bufada del llop',pd:'Bufa com el llop: l\'efecte depèn del rival.'},
 hereu:{name:'Hereu',party:'PSOE',col:'#e30613',skin:SKC,hair:'#a4a4aa',style:'thin',jaw:'round',fat:1,nose:1,brow:1,browc:'#7a7a80',smile:1,age:2,suit:'#3a3e48',shirt:'#c4d8ee',tie:'#1e2a5a',
-  pw:'Súper Sánchez',pd:'Sánchez arriba amb capa de superheroi: doble de mal 6 s.',cost:0,cd:16},
+  pw:'Súper Sánchez',pd:'Sánchez arriba amb capa de superheroi: doble de mal 6 s.'},
 albiol:{name:'Albiol',party:'PP',col:'#1d8fe0',skin:SKA,hair:'#4a4a52',hair2:'#9a9aa2',style:'side',jaw:'long',nose:2,brow:2,browc:'#3a3a40',age:1,glasses:'rect',gcol:'#6a4426',suit:'#1e2c52',shirt:'#c4d8ee',tie:'#1c2440',leg:24,broad:1,
-  pw:'Gegant',pd:'Es torna gegant i fa el doble de mal 6 s.',cost:0,cd:20},
+  pw:'Gegant',pd:'Es torna gegant i fa el doble de mal 6 s.'},
 aizcorbe:{name:'Aizcorbe',party:'VOX',col:'#63be21',skin:SKC,hair:'#e6e6e8',style:'receding',jaw:'oval',nose:1,brow:1,browc:'#9a9aa0',age:2,smile:1,glasses:'round',gcol:'#7a4a2a',suit:'#243566',shirt:'#cfe0f2',tie:'#2e5aa8',
-  pw:'Abascal i la bandera',pd:'Surt Abascal amb la bandera: rep la meitat de mal 10 s.',cost:0,cd:20},
+  pw:'Abascal i la bandera',pd:'Surt Abascal amb la bandera: rep la meitat de mal 6 s.'},
 graupera:{name:'Graupera',party:'Alhora',col:'#5a5cf0',skin:SKB,hair:'#9a8a80',style:'bald',jaw:'oval',nose:1,brow:1,browc:'#3a3028',smile:2,age:1,beard:'full',bc:'#4e4844',bc2:'#a49e98',glasses:'rect',gcol:'#3e2618',top:'shirt',suit:'#f4f4f0',shirt:'#f4f4f0',pants:'#2c303c',
-  pw:'Pluja de llibres',pd:'Fa ploure llibres: els que li cauen li tornen energia, els que toquen el rival li treuen vida.',cost:40,cd:8},
+  pw:'Pluja de llibres',pd:'Fa ploure llibres: els que li cauen li tornen energia, els que toquen el rival li treuen vida.'},
 /* secundaris */
 ayuso:{name:'Ayuso',f:1,dress:1,skin:SKA,hair:'#3a2418',style:'wavy',len:18,part:1,jaw:'pointed',suit:'#1f5a48',shirt:'#1f5a48',lip:'#c8102e'},
 puigdemont:{name:'Puigdemont',skin:SKA,hair:'#8e8e96',style:'mop',jaw:'round',nose:1,brow:1,browc:'#5e5e66',smile:1,age:1,glasses:'thin',gcol:'#a0a6b4',suit:'#2e4a7a',shirt:'#c4d8ee',tie:'#4a4a8a',pin:'#ffd21e'},
@@ -256,7 +256,7 @@ C.sanchezR=Object.assign({},C.sanchez,{suit:'#d4141c',shirt:'#d4141c',tie:null,t
 C.albiolJ=Object.assign({},C.albiol,{suit:'#0b8a3e',shirt:'#0b8a3e',tie:null,top:'jersey',tank:1,shorts:1,pants:'#141418',num:'7'});
 for(const k in C)C[k].id=k;
 const ALL=['sanchez','feijoo','rufian','nogueras','colau','montero','matute','vaquero','rego','valido','abascal','graupera','hereu','albiol','aizcorbe'];
-const ROSTER={all:ALL,gen:ALL,cat:ALL};
+/* tots els súper poders necessiten la barra plena i tenen 10 s d'espera */
 for(const id of ALL){C[id].cost=100;C[id].cd=10;}
 function sameParty(a,b){return !!(a&&b&&C[a]&&C[b]&&C[a].party===C[b].party);}
 const MW=M('#f6f2ea'),MK=M('#1a1622'),MWH=M('#ffffff'),MRED=M('#8a1c26'),MWOOD=M('#8a6238'),MMET=M('#8d93a3');
@@ -436,7 +436,7 @@ function renderChar(d,p,o){
   const pt0=(v,u)=>[v*Vx+u*Ux,v*Vy+u*Uy];
   const sN=pt0(-4.2,23),sF=pt0(7.2,23.5);
   const eN=J(sN,p.aN1,UA),wN=J(eN,p.aN2,FA),eF=J(sF,p.aF1,UA),wF=J(eF,p.aF2,FA);
-  const nk=pt0(.5,27),hp=pt0(1,30.5);
+  const hp=pt0(1,30.5);
   /* peus */
   const air=o.air||rot,gl=Math.max(aN[1],aF[1]);
   const foot=(a,ang)=>(!air&&a[1]>gl-3.5)?[a[0]+7.5,a[1]+1]:J(a,ang+72,7.5);
@@ -1065,7 +1065,7 @@ function trySpecial(f){
     case'abascal':f.castPose='blow';f.castDur=.8;later(.3,()=>blow(f,o));break;
     case'hereu':comp('super',6);f.comp.x=f.x-260*f.face;f.fx.dbl=6;break;
     case'albiol':f.fx.giant=6;f.fx.giantMax=6;f.fx.dbl=6;M.shake=.2;addFx('ring',f.x,GY-50,1);break;
-    case'aizcorbe':comp('abflag',10);f.fx.resist=10;break;
+    case'aizcorbe':comp('abflag',6);f.fx.resist=6;break;
   }
 }
 const GALEGO=['CARALLO!','BOAS NOITES!','MORRIÑA!','GRAZAS!','LUSCOFUSCO!','RIQUIÑO!'];
@@ -1527,8 +1527,6 @@ const LIMD={sanchez:'Samarreta vermella i 3 cors: si el rival els rep tots, qued
 function limName(id,rv){if(id==='sanchez'&&rv&&PP_VOX(rv))return'Planta la bandera';return LIMN[id];}
 function limDesc(id,rv){if(id==='sanchez'&&rv){return PP_VOX(rv)?'Planta una bandera d\'Espanya gegant davant del rival de PP o VOX: queda immòbil 5 s.':'Samarreta vermella i 3 cors: si el rival els rep tots, queda immòbil 5 s.';}return LIMD[id];}
 function limitReady(f){const M=GM;return M&&!M.demo&&M.round>=3&&f.hp<50&&f.hp>0&&f.en>=100&&!f.limitUsed&&!f.fx.house&&f.fx.frozen<=0;}
-function freeze(t,sec,kind,shout,col){if(!t||t.st==='ko')return;t.fx.frozen=Math.max(t.fx.frozen,sec);t.frz=kind||'stun';t.atk=null;t.vx=0;
-  if(t.y>=0&&!['down','fall','getup','thrown','house'].includes(t.st)){t.st='idle';t.t=0;}if(shout)say(t.x,-138,shout,col||'#20202a',0,1,Math.min(sec,4.5));}
 /* Matute juga a pilota basca amb xistera */
 function updPelota(f,dt){const M=GM,o=f.o,u=f.t%1,cyc=Math.floor(f.t);f.face=o.x>=f.x?1:-1;
   if(u>.68&&cyc>=f.pelN&&cyc<5){f.pelN=cyc+1;const sc=scaleOf(f),tx=f.x+f.face*RC.tip[0]*sc,ty=GY+f.y+RC.tip[1]*sc,dx=o.x-tx,tt=.7;
@@ -1580,7 +1578,6 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
         if(e.wall&&!e.back&&(sv>0?e.x>M.cam+VW-6:e.x<M.cam+6)){e.back=1;e.home=1;e.el=0;e.tt=.75;e.bounces=1;e.t=2.5;e.x=clamp(e.x,M.cam+6,M.cam+VW-6);fxs(e.kind==='basket'?'bball':'pelota');addFx('ring',e.x,e.y,1);M.shake=Math.max(M.shake,.1);}
         if(!e.hit&&M.phase==='fight'&&hitTest(tg,e.x,e.y,5)){e.hit=true;dead=true;hurt(tg,e.dmg,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y,by:f});sfx('block');shock(e.x,e.y,0);burst(e.x,e.y,['#ffffff','#ffe24a',e.kind==='basket'?'#e8701e':'#f4f0e6'],16,220);M.shake=Math.max(M.shake,.15);}
         if(e.y>GY-4){if(e.bounces>0){e.bounces--;e.y=GY-4;e.vy*=-.55;e.vx*=.7;fxs(e.kind==='basket'?'bball':'pelota');}else dead=true;}break;}
-      case'letters':e.x+=e.vx*dt;if(M.phase==='fight'&&hitTest(o,e.x+Math.sign(e.vx)*Math.min(252,(1+Math.floor(e.age*14))*14),e.y,10)){dead=true;regoShout(o);shock(o.x,GY-70,1);M.shake=.35;burst(o.x,GY-70,['#ffffff','#9fe0ff'],24,240);}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
       case'bull':updBull(e,dt);if(e.gone)dead=true;break;
       case'lion':updLion(e,dt);break;
       case'flame':e.x+=e.dir*220*dt;if(!e.owner.lhit[e.side]&&o.y>-40&&hitTest(o,e.x,GY-26,10)){e.owner.lhit[e.side]=true;dead=true;hurt(o,15,e.dir,{hx:e.x,hy:GY-30});}
@@ -1622,26 +1619,6 @@ function drawBullE(e,x){const T=GM.T;let p,ex='atk',hop=0,al=1;
   if(e.ph==='in'&&e.pt<.4){const t=FXS.tv,bx=Math.round(x);ga.globalAlpha=Math.max(0,1-e.pt/.4);ga.drawImage(t,bx+t.dx,GY+t.dy);ga.globalAlpha=1;}
   if(e.ph==='run')for(let i=0;i<4;i++){ga.fillStyle='rgba(255,255,255,.55)';ga.fillRect(Math.round(x-e.dir*(26+i*9+((T*90)%9))),GY-52+i*11,8,1);}
   const vis=x>-4&&x<VW+4;if((e.ph==='paw'||e.ph==='in')&&(!vis||Math.sin(T*18)>0)){const ax=clamp(x,12,VW-12);txt(ga,'!',ax,GY-112,fst('#ff3040',2,1),.5);}}
-function updLion(e,dt){const M=GM,o=e.tgt,f=e.owner;f.lhit=f.lhit||[false,false];e.pt+=dt;
-  if(e.t<.75&&e.ph!=='back'){e.ph='back';e.pt=0;e.x0=e.x;e.y0=e.y;}
-  if(e.ph==='back'){const u=Math.min(1,e.pt/.65),hx=(e.side?437:171)+M.cam*(1-BF);e.face=e.side?-1:1;e.x=lerp(e.x0,hx,u);e.y=lerp(e.y0,176,u)-Math.sin(PI*u)*50;if(u>=1)e.t=0;return;}
-  if(e.ph==='down'){const tx=e.side?M.cam+VW-60:M.cam+60;if(e.pt===dt){e.x0=e.x;e.y0=e.y;e.x1=tx;}const u=Math.min(1,e.pt/.6);e.x=lerp(e.x0,e.x1,u);e.y=lerp(e.y0,GY,u)-Math.sin(PI*u)*40;if(u>=1){e.ph='wait';e.pt=0;e.wait=.3+rnd()*.9;addFx('dust',e.x,GY-3,1);shock(e.x,GY-20,1);M.shake=Math.max(M.shake,.3);say(e.x,-90,'GRRR!','#ffe24a',1);}}
-  else if(e.ph==='wait'){e.face=o.x>e.x?1:-1;if(e.pt>e.wait&&!f.lhit[e.side]&&e.tries<2&&e.t>1){e.tries++;e.pt=0;if(rnd()<.5){e.ph='fire';}else{e.ph='pounce';e.x0=e.x;e.x1=o.x;sfx('jump');}}}
-  else if(e.ph==='fire'){if(e.pt>.3&&!e.fired){e.fired=1;ent({type:'flame',x:e.x+e.face*20,dir:e.face,side:e.side,owner:f,tgt:o,t:3});fxs('fire');fxs('lion');}if(e.pt>.8){e.ph='wait';e.fired=0;e.pt=0;e.wait=.6+rnd()*.8;}}
-  else if(e.ph==='pounce'){const u=Math.min(1,e.pt/.6);e.x=lerp(e.x0,e.x1,u);e.y=GY-Math.sin(PI*u)*70;if(u>=1){addFx('dust',e.x,GY-3,1);M.shake=.12;
-      if(!f.lhit[e.side]&&Math.abs(o.x-e.x)<28&&o.y>-30&&!['down','getup','thrown','ko'].includes(o.st)){f.lhit[e.side]=true;hurt(o,15,e.face,{knock:1,hx:o.x,hy:GY-40});say(o.x,-120,'MOSSEGADA!','#ffe24a',1);}
-      e.ph='wait';e.pt=0;e.wait=.5+rnd()*.8;}}
-}
-function regoShout(t){const id=t.id,M=GM;
-  const kneel=['sanchez','feijoo','albiol','abascal','aizcorbe'];
-  if(kneel.includes(id))freeze(t,5,'kneel','VIVA ESPAÑA!','#c81a2a');
-  else if(id==='hereu')freeze(t,5,'stun','VISCA CATALUNYA I VISCA ESPANYA!');
-  else if(id==='nogueras'||id==='graupera')freeze(t,5,'cheer','VISCA CATALUNYA LLIURE!');
-  else if(id==='matute')freeze(t,5,'cheer','GORA EUSKAL HERRIA ASKATUTA!');
-  else if(id==='vaquero')freeze(t,5,'cheer','GORA EUSKADI ASKATUTA!');
-  else if(id==='rufian'){freeze(t,5,'cheer');ent({type:'junq',x:M.cam-30,tgt:t,t:5,face:1});}
-  else freeze(t,5,'think');
-  sfx('win');}
 /* dibuix */
 function drawEnts(M){const cam=M.cam,T=M.T;
   for(const e of M.ents){const x=Math.round(e.x-cam);
@@ -1677,7 +1654,6 @@ function drawEnts(M){const cam=M.cam,T=M.T;
       case'laser':{if(e.warn>0){const r=Math.round(6+e.warn*30);g.fillStyle=Math.sin(T*40)>0?'#ff3040':'#ffb0b0';for(let a2=0;a2<24;a2++){const an=a2*PI/12+T*4;g.fillRect(Math.round(x+Math.cos(an)*r),Math.round(GY-2+Math.sin(an)*r*.35),2,1);}g.fillRect(x-1,GY-2-r,2,r);}else{const a=Math.min(1,Math.max(0,e.t/.3)),w=Math.round(16*a);g.globalAlpha=a*.35;g.fillStyle='#ff6070';g.fillRect(x-w,e.y0||0,w*2+1,GY-(e.y0||0));g.globalAlpha=a;const y0=e.y0||0;g.fillStyle='#ff2030';g.fillRect(x-5,y0,11,GY-y0);g.fillStyle='#ffd0d0';g.fillRect(x-2,y0,5,GY-y0);g.fillStyle='#ffffff';g.fillRect(x-1,y0,3,GY-y0);g.globalAlpha=1;}break;}
       case'ball':{const y=Math.round(e.y);if(e.kind==='basket'){drawBasket(x,y,e.r||0);}
         else{g.fillStyle='#2a2a2a';g.fillRect(x-3,y-3,7,7);g.fillStyle='#f4f0e6';g.fillRect(x-2,y-2,5,5);g.fillStyle='#c0b8a0';g.fillRect(x+1,y,2,2);}break;}
-      case'letters':{const st={s:2,c:['#ffffff','#bfe6ff','#5aa7dd'],o:'#0c1830',b:1,i:1,sh:'#000000'};txt(g,'VIVA GALIZA CEIBE!'.slice(0,Math.min(18,1+Math.floor(e.age*14))),x,Math.round(e.y-6+Math.sin(e.age*8)*2),st,e.vx>0?0:1);break;}
       case'flame':drawFlame(x,e.dir,T);break;
       case'volcano':{const s=Math.min(1,e.age/.6,e.t/.4),bx=70,h=Math.round(110*s);g.fillStyle='#4a3428';for(let yy=0;yy<h;yy++){const w=Math.round(10+yy*.8);g.fillRect(bx-w,FLY-h+yy,w*2,1);}g.fillStyle='#ff5a1a';g.fillRect(bx-9,FLY-h,18,4);
         if(rnd()<.6)M.parts.push({x:cam+bx+(rnd()-.5)*14,y:FLY-h,vx:(rnd()-.5)*90,vy:-100-rnd()*80,t:.8,c:rnd()<.5?'#ff7a1a':'#ffd21e',w:2,h:2,gr:200});
@@ -1722,7 +1698,6 @@ function limFx(dt){const M=GM,T=M.T;
       if(rnd()<.25)M.parts.push({x:e.x+(rnd()-.5)*20,y:GY-3,vx:(rnd()-.5)*90,vy:-60-rnd()*60,t:.6,c:'#b8ae98',w:3,h:2,gr:300});}
     if(e.type==='ball'&&rnd()<.9)M.parts.push({x:e.x,y:e.y,vx:-e.vx*.05,vy:-e.vy*.05,t:.22,c:e.kind==='basket'?'#ffb070':'#ffffff',w:2,h:2});
     if(e.type==='wave'){if(rnd()<.7)M.parts.push({x:e.x+e.dir*6,y:GY-rnd()*50,vx:e.dir*(40+rnd()*60),vy:-40-rnd()*60,t:.7,c:'#f4efe2',w:3,h:2,gr:150});M.shake=Math.max(M.shake,.05);}
-    if(e.type==='letters'){e.ring=(e.ring||0)-1/60;if(e.ring<=0){e.ring=.18;addFx('ring',e.x,e.y,1);}}
     if(e.type==='lion'&&e.ph==='pounce'&&rnd()<.6)M.parts.push({x:e.x,y:e.y,vx:0,vy:0,t:.25,c:'#7d9a80',w:3,h:3});
     if(e.type==='flame'&&rnd()<.6)M.parts.push({x:e.x,y:GY-26-rnd()*10,vx:-e.dir*20,vy:-30-rnd()*30,t:.8,c:'#5a5a60',w:3,h:3});
   }
@@ -1739,7 +1714,7 @@ function limOverlay(M){const T=M.T;let col=null,a=0;
 function heartPx(ctx,x,y,s,c1,c2){const H=['01100110','11111111','11111111','01111110','00111100','00011000'];for(let r=0;r<6;r++)for(let c=0;c<8;c++)if(H[r][c]==='1'){ctx.fillStyle=r<2&&c>4?c2:c1;ctx.fillRect(Math.round(x-4*s+c*s),Math.round(y-3*s+r*s),s,s);}}
 
 /* ===== 09_limit_extra.js ===== */
-/* ---------------- LÍMITS, 3a passada ---------------- */
+/* ---------------- LÍMITs: bafarades, crits del Rego, volcà, lleons i bàsquet ---------------- */
 /* bafarades grans i llegibles */
 function freeze(t,sec,kind,shout,col){if(!t||t.st==='ko')return;t.fx.frozen=Math.max(t.fx.frozen,sec);t.frz=kind||'stun';t.atk=null;t.vx=0;
   if(t.y>=0&&!['down','fall','getup','thrown','house'].includes(t.st)){t.st='idle';t.t=0;}
@@ -1978,7 +1953,7 @@ function fxs(n){try{if(!AC||(GM&&GM.demo))return;musInit();if(!FXG){FXG=AC.creat
 /* ---------------- Interfície ---------------- */
 const UI={btns:[],focus:0,lmx:-1,lmy:-1,moved:false};
 let SCR=null,scrT=0,fade=0;
-const S={roster:'gen',diff:'normal',tsize:4,thum:1};
+const S={diff:'normal',tsize:4,thum:1};
 let TR=null,lastCfg=null;
 const SCREENS={};
 const SMUS={title:'menu',help:'menu',select:'menu',tsetup:'menu',bracket:'menu',vs:'menu',fight:'fight',online:'menu',nethost:'menu',netjoin:'menu'};
@@ -2025,7 +2000,7 @@ SCREENS.title=()=>({draw(dt){demo(dt);dim(.58);
   const ph=((scrT*300)%1500)-150;txtShine('POLITIC',228-(1-k)*400,14,LOGO1,.5,ph);txtShine('FIGHTER',254+(1-k2)*400,52,LOGO2,.5,ph-60);
   gh.fillStyle='#0c0a1c';gh.fillRect(128,95,224,15);gh.fillStyle='#ffd21e';gh.fillRect(128,96,224,1);gh.fillRect(128,108,224,1);gh.fillStyle='#16183c';gh.fillRect(128,97,224,11);
   txt(gh,'* ELECCIONS GENERALS 29N *',240,99,TS.sb,.5);
-  ROSTER.gen.forEach((id,i)=>{gh.fillStyle=C[id].col;gh.fillRect(152+i*16,112,16,2);});
+  ALL.forEach((id,i)=>{gh.fillStyle=C[id].col;gh.fillRect(152+i*16,112,16,2);});
   mitem('1 JUGADOR',120,()=>startSolo(),1);mitem('2 JUGADORS',137,()=>startVs(),1);mitem('TORNEIG',154,()=>go('tsetup'),1);if(NET_OK)mitem('JUGAR EN LÍNIA',171,()=>go('online'),1);txt(gh,ALL.length+' CANDIDATS · ELS DEL MATEIX PARTIT NO ES PODEN ENFRONTAR',240,NET_OK?191:180,TS.dim,.5);
   mitem('DIFICULTAT DE LA MÀQUINA: '+{easy:'FÀCIL',normal:'NORMAL',hard:'DIFÍCIL'}[S.diff],201,()=>{S.diff={easy:'normal',normal:'hard',hard:'easy'}[S.diff];});
   mitem('MÚSICA: '+(MUS.on?'SÍ':'NO')+'  (TECLA M)',212,()=>musToggle());
@@ -2052,7 +2027,7 @@ SCREENS.help=()=>({back(){go('title');},draw(dt){demo(dt);dim(.8);
 const TAGC={J1:'#e2202e',J2:'#2a8fe0',CPU:'#6a7090'};
 /* --- selecció: es pot triar i canviar lliurement; el combat comença amb el botó --- */
 function defRival(id,other){if(other&&other!==id&&!sameParty(id,other))return other;const d=id==='abascal'?'colau':id==='sanchez'||id==='hereu'?'feijoo':'sanchez';return sameParty(id,d)?'rufian':d;}
-SCREENS.select=(a)=>{const ids=ROSTER[S.roster].slice(),n=ids.length+1,cols=n>14?8:n>12?7:n>8?6:4,rows=Math.ceil(n/cols),tw=52,th=48,y0=27;
+SCREENS.select=(a)=>{const ids=ALL.slice(),n=ids.length+1,cols=n>14?8:n>12?7:n>8?6:4,rows=Math.ceil(n/cols),tw=52,th=48,y0=27;
   a.sel=a.sel||a.slots.map(()=>null);a.act=a.act||0;a.anim=a.anim||a.slots.map(()=>9);
   const NS=a.slots.length,ready=()=>a.lock!==undefined?(!!a.sel[a.lock]&&!NETS.ready):a.sel.every(Boolean);let msgSel='',msgT=0;
   const assign=(id)=>{if(a.lock!==undefined&&NETS.ready){sfx('block',1);return;}const s=a.lock!==undefined?a.lock:a.act,others=a.sel.filter((q,i)=>i!==s);
