@@ -146,7 +146,7 @@ function initFx(){
 
 /* ---------------- Combat ---------------- */
 let GM=null;
-const DIFF={easy:{int:.5,agg:.35,blk:.08,sp:.05,dm:.7},normal:{int:.28,agg:.6,blk:.3,sp:.1,dm:1},hard:{int:.13,agg:.88,blk:.6,sp:.2,dm:1.1}};
+const DIFF={easy:{int:.5,agg:.35,blk:.08,sp:.05,dm:.7,dodge:.35},normal:{int:.28,agg:.6,blk:.3,sp:.1,dm:1,dodge:.65},hard:{int:.13,agg:.88,blk:.6,sp:.2,dm:1.1,dodge:.9}};
 const WALLL=22,WALLR=STW-22;
 function mkF(id,ctrl,side,diff){prep(C[id]);return{id,d:C[id],ctrl,side,wins:0,perfW:[],limitUsed:false,inp:{},ai:ctrl==='cpu'?Object.assign({t:0},DIFF[diff||'normal']):null};}
 function resetF(f){f.x=STW/2+(f.side?76:-76);f.y=0;f.vx=0;f.vy=0;f.face=f.side?-1:1;f.st='idle';f.t=0;f.T=rnd()*3;f.hp=100;f.dhp=100;f.en=50;f.cd=2.5;f.atk=null;f.at=0;f.hitDone=false;f.blocking=false;f.guard=0;f.messy=false;f.comp=null;f.sdir=1;
@@ -293,6 +293,8 @@ function ai(f,dt){
   const A=f.ai,o=f.o,inp=f.inp,dx=o.x-f.x,dist=Math.abs(dx);
   inp.punch=inp.kick=inp.special=false;
   if(f.st==='jump'&&!f.atk&&f.vy>-90&&dist<58&&rnd()<A.agg*dt*10){inp[rnd()<.5?'kick':'punch']=true;}
+  {const bu=GM.ents.find(e=>e.type==='bull'&&e.ph==='run'&&!e.done),k=GM.f.indexOf(f);if(bu&&!bu.passed[k===GM.f.indexOf(bu.tgt)?0:1]){const ah=(f.x-bu.x)*bu.dir;
+    if(ah>0&&(ah-40)/Math.max(bu.v,150)<.28){if(bu.ai[k]===undefined)bu.ai[k]=rnd()<(A.dodge??.6);if(bu.ai[k]){if(f.y>=0&&f.fx.frozen<=0){inp.up=true;inp.left=inp.right=inp.down=false;}return;}}}}
   A.t-=dt;if(A.t>0)return;
   A.t=A.int*(.6+rnd()*.8);
   inp.left=inp.right=inp.up=inp.down=false;

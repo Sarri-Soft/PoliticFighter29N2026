@@ -1,10 +1,10 @@
 /* ---------------- LÍMIT: poder final de la 3a ronda ---------------- */
-const LIMN={sanchez:'Cors vermells',feijoo:'L\'Aznar dispara',rufian:'Remolí d\'ocells',nogueras:'Guants de boxa',colau:'La pancarta',montero:'El doble',matute:'Pilota basca',
+const LIMN={sanchez:'Cors vermells',feijoo:'L\'Aznar dispara',rufian:'Remolí d\'ocells',nogueras:'Guants de boxa',colau:'La pancarta',montero:'L\'envestida',matute:'Pilota basca',
   vaquero:'Mode zen',rego:'Viva Galiza ceibe!',valido:'El volcà',abascal:'L\'ombra del dictador',graupera:'Tsunami de llibres',hereu:'Làsers del satèl·lit',albiol:'La Penya',aizcorbe:'Els lleons del Congrés'};
 const LIMD={sanchez:'Samarreta vermella i 3 cors: si el rival els rep tots, queda immòbil 5 s. Contra PP o VOX, planta una bandera gegant que l\'immobilitza 5 s.',
   feijoo:'Apareix l\'Aznar i dispara a l\'aire: el rival queda immòbil 5 s.',rufian:'Un remolí d\'ocells persegueix el rival 5 s. Es pot esquivar saltant, però torna. Si toca: 30 de mal.',
   nogueras:'Guants vermells de boxa: triple de mal durant 5 s, i cada cop de puny deixa una estelada.',colau:'Treu una pancarta i triplica la força durant 5 s.',
-  montero:'Trenca la tele i en surt Pablo Iglesias, que copia els seus atacs 6 s com un doble.',matute:'Llança una pilota basca cada segon durant 5 s: 6 de mal cadascuna.',
+  montero:'Pablo Iglesias surt per darrere del rival i l\'envesteix com un toro: 30 de mal. Es pot esquivar saltant, però llavors pot envestir la Montero, que també l\'haurà de saltar.',matute:'Llança una pilota basca cada segon durant 5 s: 6 de mal cadascuna.',
   vaquero:'Levita en mode zen 6 s: qui la pica es fa mal a si mateix.',rego:'Amb un megàfon crida "Viva Galiza ceibe!". Si les lletres toquen el rival, queda immòbil 5 s reaccionant a la seva manera.',
   valido:'Un volcà en erupció fa ploure rocs 5 s: 6 de mal per roc.',abascal:'Apareix el dictador amb una aura fosca i tot es torna en blanc i negre 10 s: els seus cops fan el doble i els del rival la meitat.',
   graupera:'Un tsunami de llibres escombra l\'escenari: 30 de mal si no el salta.',hereu:'Es fa de nit i un satèl·lit dispara un làser cada segon durant 5 s: 6 de mal cadascun.',
@@ -33,7 +33,8 @@ function doLimit(f){
     case'rufian':ent({type:'vortex',x:f.x+dir*30,owner:f,tgt:o,t:5});fxs('vortex');later(1.4,()=>fxs('vortex'));later(2.8,()=>fxs('vortex'));break;
     case'nogueras':f.fx.tri=5;f.fx.gloves=5;fxs('gloves');addFx('ring',f.x,GY-50,1);break;
     case'colau':f.fx.tri=5;f.fx.banner=5;fxs('banner');addFx('ring',f.x,GY-50,1);break;
-    case'montero':fxs('glass');later(.45,()=>{const tx=f.x-dir*40;burst(tx,GY-50,['#cfefff','#ffffff','#8ab0d8'],40,280,{gr:500});shock(tx,GY-50,1);M.shake=.3;});ent({type:'clone',owner:f,tgt:o,t:6.6,x:f.x-dir*40,hd:false,lastT:0,lastSt:''});break;
+    case'montero':later(.15,()=>{const d2=Math.sign(o.x-f.x)||dir,bx=clamp(o.x+d2*110,M.cam-30,M.cam+VW+30);fxs('glass');burst(bx,GY-50,['#cfefff','#ffffff','#8ab0d8'],40,280,{gr:500});shock(bx,GY-50,1);M.shake=.3;
+      ent({type:'bull',x:bx,dir:-d2,v:0,ph:'in',pt:0,owner:f,tgt:o,t:9,done:0,passed:[0,0],ai:{}});});break;
     case'matute':f.fx.pelota=5.3;f.pelN=0;later(.05,()=>{if(f.st==='cast'||f.st==='idle'){f.st='pelota';f.t=0;}});break;
     case'vaquero':fxs('zen');f.fx.zen=6;shock(f.x,GY-40,1);burst(f.x,GY-40,['#9fe0ff','#ffffff','#ffb8d8'],30,200,{gr:0,t:1});f.st='zen';f.t=0;f.vx=0;break;
     case'rego':f.castPose='mega';f.castDur=3.6;f.regoHit=0;later(.3,()=>{if(f.st==='ko')return;const tp=f.megaTip||[f.x+dir*34,GY-92];ent({type:'gphrase',x0:tp[0]+dir*6,y:tp[1]-4,dir,owner:f,tgt:o,t:8});fxs('mega');later(.6,()=>fxs('mega'));later(1.2,()=>fxs('mega'));});break;
@@ -61,9 +62,7 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
         if(!e.hit&&M.phase==='fight'&&hitTest(o,e.x,e.y,5)){e.hit=true;dead=true;hurt(o,e.dmg,Math.sign(e.vx)||1,{quiet:1,hx:e.x,hy:e.y});sfx('block');shock(e.x,e.y,0);burst(e.x,e.y,['#ffffff','#ffe24a',e.kind==='basket'?'#e8701e':'#f4f0e6'],16,220);M.shake=Math.max(M.shake,.15);}
         if(e.y>GY-4){if(e.bounces>0){e.bounces--;e.y=GY-4;e.vy*=-.55;e.vx*=.7;fxs(e.kind==='basket'?'bball':'pelota');}else dead=true;}break;}
       case'letters':e.x+=e.vx*dt;if(M.phase==='fight'&&hitTest(o,e.x+Math.sign(e.vx)*Math.min(252,(1+Math.floor(e.age*14))*14),e.y,10)){dead=true;regoShout(o);shock(o.x,GY-70,1);M.shake=.35;burst(o.x,GY-70,['#ffffff','#9fe0ff'],24,240);}if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
-      case'clone':{const s=f;if(s.st==='ko'||M.phase!=='fight'){dead=true;break;}e.x+=(s.x-s.face*40-e.x)*Math.min(1,dt*8);
-        if(['punch','kick','slide','jump'].includes(s.st)&&(s.st!==e.lastSt||s.t<e.lastT))e.hd=false;e.lastSt=s.st;e.lastT=s.t;
-        const c=cloneObj(e);if(e.age>.6){const hb=atkBox(c);if(hb&&!e.hd){const u=hurtBox(o);if(hb.x1<u.x2&&hb.x2>u.x1&&hb.y1<u.y2&&hb.y2>u.y1&&!['down','getup','thrown','ko'].includes(o.st)){e.hd=true;applyHit(s,o,hb.dmg,hb.k,(Math.max(hb.x1,u.x1)+Math.min(hb.x2,u.x2))/2,GY+(hb.y1+hb.y2)/2);}}}break;}
+      case'bull':updBull(e,dt);if(e.gone)dead=true;break;
       case'lion':updLion(e,dt);break;
       case'flame':e.x+=e.dir*220*dt;if(!e.owner.lhit[e.side]&&o.y>-40&&hitTest(o,e.x,GY-26,10)){e.owner.lhit[e.side]=true;dead=true;hurt(o,15,e.dir,{hx:e.x,hy:GY-30});}
         if(rnd()<dt*40)M.parts.push({x:e.x,y:GY-20-rnd()*24,vx:-e.dir*30,vy:-40*rnd(),t:.3,c:rnd()<.5?'#ff7a1a':'#ffd21e',w:2,h:2});if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
@@ -73,7 +72,37 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
     }
     if(dead)M.ents.splice(k,1);}
 }
-function cloneObj(e){const s=e.owner;return{x:e.x,y:s.y,st:s.st,t:s.t,atk:s.atk,at:s.at,face:s.face,sdir:s.sdir,vy:s.vy,vx:s.vx,T:s.T,fx:{dodge:0,dbl:0,immune:0,giant:0,resist:0,frozen:0,flag:0},blink:1,guard:0,land:0,messy:false,hitLow:0,castPose:s.castPose,tdir:s.tdir,throwR:0,o:s.o,trail:[]};}
+/* Montero: Pablo Iglesias envesteix com un toro */
+function updBull(e,dt){const M=GM,f=e.owner,o=e.tgt;e.pt+=dt;
+  if(e.ph==='in'){if(e.pt>.45){e.ph='paw';e.pt=0;fxs('bull');}return;}
+  if(e.ph==='paw'){if(((e.pt*6)|0)!==e.pk){e.pk=(e.pt*6)|0;addFx('dust',e.x-e.dir*10,GY-3,-e.dir);if(e.pk%2)fxs('hoof');}
+    if(rnd()<dt*14)M.parts.push({x:e.x+e.dir*16,y:GY-40,vx:e.dir*(20+rnd()*30),vy:-10-rnd()*20,t:.5,c:'#f0f0f4',w:3,h:2});
+    if(e.pt>.95){e.ph='run';e.pt=0;fxs('charge');M.shake=Math.max(M.shake,.2);}return;}
+  if(e.ph==='run'){e.v=Math.min(300,e.v+800*dt);e.x+=e.dir*e.v*dt;M.shake=Math.max(M.shake,.05);
+    if(((e.pt*7)|0)!==e.pk){e.pk=(e.pt*7)|0;fxs('hoof');addFx('dust',e.x-e.dir*6,GY-3,-e.dir);}
+    if(rnd()<dt*30)M.parts.push({x:e.x-e.dir*14,y:GY-2-rnd()*6,vx:-e.dir*(30+rnd()*50),vy:-20-rnd()*30,t:.4,c:'#cbb89a',w:2,h:2});
+    const hx=e.x+e.dir*16;
+    if(!e.done&&M.phase==='fight')for(const [k,t] of [[0,o],[1,f]]){if(e.passed[k]||!t||t.st==='ko')continue;const u=hurtBox(t);
+      if((t.x-hx)*e.dir<-14){e.passed[k]=1;if(t.y<-20&&t.st!=='down'){say(t.x,-140,'OLÉ!','#ffe24a',1);M.excite=Math.max(M.excite,2);}continue;}
+      if(hx>u.x1-6&&hx<u.x2+6&&t.y>-32&&hitTest(t,hx,GY-26,6)){e.passed[k]=1;e.done=1;
+        hurt(t,30,e.dir,{knock:1,hx,hy:GY-40});shock(hx,GY-40,1);burst(hx,GY-40,['#ffffff','#ffe24a','#7a34a0','#c8202e'],40,320);M.shake=.5;M.zp=.3;M.zx=clamp(t.x-M.cam,80,VW-80);M.zy=GY-60;
+        if(t===f)say(f.x,-150,'AI, PABLO!','#c060ff',1);e.ph='brake';e.pt=0;break;}}
+    if(e.x<M.cam-70||e.x>M.cam+VW+70)e.gone=1;return;}
+  if(e.ph==='brake'){e.v=Math.max(0,e.v-900*dt);e.x+=e.dir*e.v*dt;if(rnd()<dt*30)M.parts.push({x:e.x+e.dir*8,y:GY-2,vx:e.dir*(20+rnd()*40),vy:-20-rnd()*30,t:.35,c:'#cbb89a',w:2,h:2});
+    if(e.pt>1.2){e.gone=1;burst(e.x,GY-50,['#c060ff','#ffffff'],24,200);addFx('dust',e.x,GY-4,1);}}
+}
+const PBULL={run1:{lean:60,head:20,aF1:-70,aF2:-95,aN1:-80,aN2:-100,lF1:58,lF2:6,lN1:-34,lN2:-66},run2:{lean:60,head:24,aF1:-62,aF2:-88,aN1:-74,aN2:-96,lF1:-14,lF2:-34,lN1:44,lN2:-16},
+  paw:{lean:46,head:18,aF1:-40,aF2:-70,aN1:-50,aN2:-80,lF1:40,lF2:-10,lN1:-40,lN2:-56},paw2:{lean:46,head:18,aF1:-40,aF2:-70,aN1:-50,aN2:-80,lF1:40,lF2:-10,lN1:-62,lN2:-90},
+  brake:{lean:-18,head:-8,aF1:150,aF2:170,aN1:40,aN2:90,lF1:50,lF2:20,lN1:-30,lN2:-40}};
+function drawBullE(e,x){const T=GM.T;let p,ex='atk',hop=0,al=1;
+  if(e.ph==='in'){const u=Math.min(1,e.pt/.45);p=mix(PO.cheer,PBULL.paw,u);hop=-Math.round(Math.sin(PI*u)*34);al=Math.min(1,e.pt/.15);ex='shout';}
+  else if(e.ph==='paw')p=((e.pt*6)|0)%2?PBULL.paw2:PBULL.paw;
+  else if(e.ph==='run'){p=((e.pt*10)|0)%2?PBULL.run2:PBULL.run1;ex='shout';hop=-(((e.pt*10)|0)%2)*2;}
+  else{p=e.pt<.5?mix(PBULL.run1,PBULL.brake,Math.min(1,e.pt/.2)):Object.assign({},PO.win,{v:1});ex=e.pt<.5?'hit':'win';al=Math.min(1,(1.2-e.pt)/.3);}
+  shadow(x,15);ga.globalAlpha=Math.max(0,al);renderChar(C.iglesias,p,{ex});const r=finish({ring:packHex('#c060ff'),rim:1});putSprite(ga,r,x,GY+hop,e.dir);ga.globalAlpha=1;
+  if(e.ph==='in'&&e.pt<.4){const t=FXS.tv,bx=Math.round(x);ga.globalAlpha=Math.max(0,1-e.pt/.4);ga.drawImage(t,bx+t.dx,GY+t.dy);ga.globalAlpha=1;}
+  if(e.ph==='run')for(let i=0;i<4;i++){ga.fillStyle='rgba(255,255,255,.55)';ga.fillRect(Math.round(x-e.dir*(26+i*9+((T*90)%9))),GY-52+i*11,8,1);}
+  const vis=x>-4&&x<VW+4;if((e.ph==='paw'||e.ph==='in')&&(!vis||Math.sin(T*18)>0)){const ax=clamp(x,12,VW-12);txt(ga,'!',ax,GY-112,fst('#ff3040',2,1),.5);}}
 function updLion(e,dt){const M=GM,o=e.tgt,f=e.owner;f.lhit=f.lhit||[false,false];e.pt+=dt;
   if(e.t<.75&&e.ph!=='back'){e.ph='back';e.pt=0;e.x0=e.x;e.y0=e.y;}
   if(e.ph==='back'){const u=Math.min(1,e.pt/.65),hx=(e.side?437:171)+M.cam*(1-BF);e.face=e.side?-1:1;e.x=lerp(e.x0,hx,u);e.y=lerp(e.y0,176,u)-Math.sin(PI*u)*50;if(u>=1)e.t=0;return;}
@@ -143,8 +172,7 @@ function drawEntsActors(M){/* personatges secundaris i lleons, a la capa d'actor
       renderChar(d,p,{ex:e.who==='aznar'?(e.shoot>0?'atk':'win'):'n',gun:e.who==='aznar'});const r=finish(e.ghost?{tint:[60,20,80,.25]}:{rim:1});putSprite(ga,r,x,GY,e.face);ga.globalAlpha=1;
       if(e.who==='aznar'&&e.shoot<=0&&e.shoot>-.14){const tx=Math.round(x+e.face*RC.tip[0]),ty=Math.round(GY+RC.tip[1]);ga.fillStyle='#fff6a0';ga.fillRect(tx-5,ty-1,11,3);ga.fillRect(tx-1,ty-6,3,11);ga.fillStyle='#ffffff';ga.fillRect(tx-2,ty-2,5,5);ga.fillStyle='#ff9a1e';ga.fillRect(tx-3,ty-8,1,3);ga.fillRect(tx+3,ty-8,1,3);}}
     else if(e.type==='junq'){const tx=e.tgt.x-e.tgt.face*20,arr=Math.abs(tx-e.x)<3;renderChar(C.junqueras,arr?PO.cheer:walkPose(T*1.6,false),{ex:'shout'});putSprite(ga,finish(),x,GY,arr?e.tgt.face:(Math.sign(tx-e.x)||e.tgt.face));}
-    else if(e.type==='clone'){const c=cloneObj(e),po=fighterPose(c);ga.globalAlpha=e.age<.6?0:Math.min(1,(e.age-.6)/.2,e.t/.3);renderChar(C.iglesias,po.p,po.o);const r=finish({ring:packHex('#c060ff'),rim:1});putSprite(ga,r,x,GY+c.y+po.hop,po.face);ga.globalAlpha=1;
-      if(e.age<.8){const t=FXS.tv,bx=Math.round(e.owner.x-cam-e.owner.face*40);ga.globalAlpha=Math.max(0,1-(e.age-.4)/.4);ga.drawImage(t,bx+t.dx,GY+t.dy);ga.fillStyle='#ffffff';for(let i=0;i<6;i++)ga.fillRect(bx-16+((i*7)%28),GY-64+((i*11)%30),5,1);ga.globalAlpha=1;}}
+    else if(e.type==='bull')drawBullE(e,x);
     else if(e.type==='lion')drawLionE(e,x);
   }
   /* pancarta de Colau */

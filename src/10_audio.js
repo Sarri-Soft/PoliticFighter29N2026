@@ -98,6 +98,9 @@ const FXDEF={
  banner:()=>{fxNoise(1.2,.18,'bandpass',900,1300,0,.7);},
  glass:()=>{fxNoise(.4,.35,'highpass',4000,6000);for(let i=0;i<5;i++)fxOsc('triangle',2500+i*400,2500+i*400,.15,.05,i*.04);},
  limit:()=>{fxOsc('sine',90,40,.9,.5);fxNoise(.5,.3,'lowpass',1200,200);[392,523,659,784].forEach((f,i)=>fxOsc('sawtooth',f,f*1.01,.5,.05,.1+i*.05));},
+ bull:()=>{fxNoise(.35,.4,'lowpass',900,250);fxNoise(.3,.35,'lowpass',800,220,.45);fxOsc('sawtooth',85,60,.5,.12,.05);},
+ hoof:()=>{fxOsc('sine',110,45,.07,.3);fxNoise(.05,.18,'lowpass',600,300);},
+ charge:()=>{fxOsc('sawtooth',120,70,.7,.16);fxNoise(.9,.3,'lowpass',400,120,0,1);},
  bball:()=>{fxOsc('sine',200,120,.08,.35);},
 };
 function fxs(n){try{if(!AC||(GM&&GM.demo))return;musInit();if(!FXG){FXG=AC.createGain();FXG.gain.value=.7;FXG.connect(AC.destination);}const f=FXDEF[n];if(f)f();}catch(e){}}
