@@ -57,6 +57,20 @@ function prep(d){if(d.M)return d.M;const pants=d.dress?d.skin:(d.pants||d.suit);
 const FLC={};function FM(h){return FLC[h]||(FLC[h]=M(h));}
 function flagCol(k,i,j,w,h){
   if(k==='ikur'){if(Math.abs(i-w/2+.5)<2.1||Math.abs(j-h/2+.5)<2.1)return'#ffffff';const d=i*h/w;if(Math.abs(j-d)<2.3||Math.abs(j-(h-1-d))<2.3)return'#0a8a3a';return'#d52b1e';}
+  {const dx=i-w/2+.5,dy=j-h/2+.5,ax=Math.abs(dx),ay=Math.abs(dy);
+  const star=(cx,cy,r)=>{const x=i-cx,y=j-cy;return Math.abs(x)+Math.abs(y)<r*1.3&&(Math.abs(x)<r*.45||Math.abs(y)<r*.45||Math.abs(x)+Math.abs(y)<r*.85);};
+  if(k==='rep')return j<h/3?'#c60b1e':j<h*2/3?'#ffc400':'#6a2a7a';
+  if(k==='lgtb')return['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787'][Math.min(5,Math.floor(j*6/h))];
+  if(k==='can')return i<w/3?'#ffffff':i<w*2/3?'#0768a9':'#ffcc00';
+  if(k==='pp'){if(Math.abs(dy+2-ax*.45)<1.3&&ax<w*.34)return'#1d8fe0';if(ay<1&&ax<1)return'#1d8fe0';return'#ffffff';}
+  if(k==='psoe'){if(Math.hypot(dx,dy+2)<h*.24)return(Math.hypot(dx-1,dy+3)<1.5)?'#ffd0d0':'#ffffff';if(ax<.8&&dy>0&&dy<h*.42)return'#ffffff';if(Math.abs(dy-2.5+dx*.6)<.8&&dx>0&&dx<4)return'#ffffff';return'#e30613';}
+  if(k==='vox'){const top=-h*.32,yy=dy-top;if(yy>=0&&yy<h*.64&&Math.abs(ax-(h*.64-yy)*.42)<1.2)return'#ffffff';return'#5aa832';}
+  if(k==='arrano'){if((ax<1.4&&dy>-h*.32&&dy<h*.28)||(Math.abs(dy+ax*.35)<1.4&&ax<w*.4)||(Math.abs(dy-h*.22-ax*.15)<.9&&ax<w*.18)||Math.hypot(dx,dy+h*.36)<1.6)return'#141414';return'#ffd21e';}
+  if(k==='junts'){if((Math.abs(dx-2)<1&&dy>-h*.3&&dy<h*.15)||(Math.hypot(dx+.5,dy-h*.15)<3&&Math.hypot(dx+.5,dy-h*.15)>1.6&&dy>h*.12))return'#ffffff';return'#00b5a5';}
+  if(k==='erc'){if(star(w/2,h/2,h*.32))return'#ffffff';return'#f5a800';}
+  if(k==='alhora'){const yy=dy+h*.32;if(yy>=0&&yy<h*.64&&(Math.abs(ax-yy*.42)<1.1||(Math.abs(dy-h*.08)<.7&&ax<yy*.42)))return'#ffffff';return'#5a5cf0';}
+  if(k==='fem'){const r=Math.hypot(dx,dy+2.2);if(Math.abs(r-h*.2)<.9)return'#ffffff';if(ax<.8&&dy>h*.02&&dy<h*.4)return'#ffffff';if(ay-h*.3<.8&&Math.abs(dy-h*.28)<.8&&ax<2.5)return'#ffffff';return'#7a2a9a';}
+  if(k==='podemos'){const r=Math.hypot(dx,dy);if(Math.abs(r-h*.32)<.9||Math.abs(r-h*.16)<.9)return'#ffffff';return'#6b2d8b';}}
   if(k==='gal'){const dx=i-w/2+.5,dy=j-h/2+.5;if(Math.abs(dx)+Math.abs(dy)<4.2&&(Math.abs(dx)<1.6||Math.abs(dy)<1.6||Math.abs(dx)+Math.abs(dy)<3))return'#d4141c';if(Math.abs(j-i*h/w)<3)return'#3a9be0';return'#ffffff';}
   if(k==='fra'){const b=Math.round(h/4);if(Math.abs(i-w*.36)<4&&Math.abs(j-h/2+.5)<3.2||(Math.abs(i-w*.36)<7&&Math.abs(j-h/2+1.5)<1.2))return'#26222a';return(j<b||j>=h-b)?'#c60b1e':'#ffc400';}
   if(k==='esp'){const b=Math.round(h/4);if(j>=b&&j<h-b&&Math.abs(i-w*.3)<2&&Math.abs(j-h/2+.5)<2)return'#a8322a';return(j<b||j>=h-b)?'#c60b1e':'#ffc400';}

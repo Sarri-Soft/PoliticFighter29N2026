@@ -53,8 +53,10 @@ SCREENS.title=()=>({draw(dt){demo(dt);dim(.58);
   mitem('DIFICULTAT DE LA MÀQUINA: '+{easy:'FÀCIL',normal:'NORMAL',hard:'DIFÍCIL'}[S.diff],201,()=>{S.diff={easy:'normal',normal:'hard',hard:'easy'}[S.diff];});
   mitem('MÚSICA: '+(MUS.on?'SÍ':'NO')+'  (TECLA M)',212,()=>musToggle());
   mitem('CONTROLS I AJUDA',223,()=>go('help'));
-  txt(gh,'FLETXES O WASD: MOURE\'S · ENTER O CLIC: TRIAR',240,243,TS.dim,.5);
-  txt(gh,'UN JOC D\'ESTUDI SARRI',240,258,TS.dim2,.5);
+  if(DL_OK)mitem('DESCARREGA EL JOC PER JUGAR SENSE INTERNET',234,()=>downloadGame());
+  if(DLT>0){DLT-=dt;txt(gh,DLMSG,240,DL_OK?246:243,TS.y,.5);}else
+  txt(gh,'FLETXES O WASD: MOURE\'S · ENTER O CLIC: TRIAR',240,DL_OK?246:243,TS.dim,.5);
+  txt(gh,'UN JOC D\'ESTUDI SARRI',240,DL_OK?259:258,TS.dim2,.5);
 }});
 
 /* --- ajuda --- */

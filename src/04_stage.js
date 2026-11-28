@@ -194,6 +194,16 @@ function initStage(){
   for(const p of STG.crowd)p.g={day:p.f,sunset:p.f.map(c=>gr2(c,'#f2b9a0','rgba(255,120,60,.08)')),night:p.f.map(c=>gr2(c,'#5a64a6'))};
   STG.vig=mkc(VW,VH);{const x=c2d(STG.vig),g=x.createRadialGradient(VW/2,VH*.55,VH*.45,VW/2,VH*.55,VW*.72);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(6,4,24,.55)');x.fillStyle=g;x.fillRect(0,0,VW,VH);}
 }
+/* afició amb banderes de cada bàndol */
+const PFLAGS={PP:['esp','pp'],PSOE:['esp','rep','psoe'],VOX:['fra','vox'],PNB:['ikur'],'EH Bildu':['ikur','arrano'],JUNTS:['est','junts'],ERC:['est','rep','erc'],
+  'Coalición Canaria':['can'],BNG:['gal'],Alhora:['est','alhora'],Podemos:['fem','podemos'],'Frente Amplio':['rep','lgtb']};
+const FANX=[[18,44,70,96,122,144],[464,488,514,540,566,592]];
+function drawFans(g,bx,t,T,excite){const M=GM;if(!M||!M.f||!M.f[0].d)return;const fs=M.f.slice().sort((a,b)=>a.x-b.x);
+  const tint=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null,ex=excite>0?1:0;
+  for(let s=0;s<2;s++){const ks=PFLAGS[fs[s].d.party]||['esp'];
+    FANX[s].forEach((px,i)=>{const k=ks[i%ks.length],sw=Math.sin(T*(ex?7:2.4)+i*1.7+s*2)*(ex?5:2.5),top=150+((i*7)%9)-Math.round(Math.abs(Math.sin(T*(ex?9:3)+i))*(ex?4:1)),x=Math.round(bx+px+sw);
+      g.fillStyle='#4a3a2a';for(let yy=top;yy<200;yy++)g.fillRect(Math.round(x-sw*(yy-top)/50),yy,1,1);
+      flagSp(k,20,20,T*1.3+i+s,20,13,1);flush(2);const r=finish(tint);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,x+1+r.x-20,top+r.y-20,r.w,r.h);});}}
 /* fons (darrere dels lluitadors) */
 const flashes=[];
 function drawStageBack(g,cam,t,T,excite){
@@ -211,6 +221,7 @@ function drawStageBack(g,cam,t,T,excite){
   const fl=STG.floor[t];for(let y=FLY;y<VH;y++)g.drawImage(fl,Math.round(80+cam*floorF(y)),y-FLY,VW,1,0,y,VW,1);
   /* públic */
   for(const p of STG.crowd){const up=!p.guard&&(excite>0?Math.sin(T*14+p.ph)>-.2:Math.sin(T*2.2+p.ph)>.86),c=p.g[t][up?1:0],bob=p.guard?0:Math.round(Math.sin(T*(excite>0?16:5)+p.ph)*(excite>0?1.2:.6));
+  drawFans(g,bx,t,T,excite);
     g.drawImage(c,bx+p.x+c.dx,p.y+c.dy-bob);}
 }
 /* primer pla i il·luminació (davant dels lluitadors) */

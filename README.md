@@ -3,7 +3,7 @@
 Joc de lluita en pixel art amb els candidats de les eleccions generals del 29N, davant del Congrés dels Diputats.
 Un joc d'Estudi Sarri.
 
-**Juga-hi:** obre `index.html` al navegador, o visita la pàgina de GitHub Pages del repositori.
+**Juga-hi:** visita la pàgina de GitHub Pages del repositori. Des del menú, *Descarrega el joc* et baixa un únic fitxer HTML per jugar des del teu ordinador sense internet.
 
 ## Modes
 - 1 jugador contra la màquina (fàcil, normal, difícil)

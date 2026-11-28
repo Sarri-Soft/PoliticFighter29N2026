@@ -5,7 +5,7 @@ const NET_OK=NETMODE==='local'||!/claude/i.test(location.hostname||'');
 const NETS={room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],sendT:0,kaT:0,rin:null,gin:null,status:''};
 let SBCLIENT=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('load'));document.head.appendChild(s);});}
-async function sbClient(){if(SBCLIENT)return SBCLIENT;if(!window.supabase)await loadScript(NETCFG.lib);SBCLIENT=window.supabase.createClient(NETCFG.url,NETCFG.key,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:50}}});return SBCLIENT;}
+async function sbClient(){if(SBCLIENT)return SBCLIENT;if(!window.supabase)await loadScript(window.__SBLIB?URL.createObjectURL(new Blob([window.__SBLIB],{type:'text/javascript'})):NETCFG.lib);SBCLIENT=window.supabase.createClient(NETCFG.url,NETCFG.key,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:50}}});return SBCLIENT;}
 function netCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=A[(Math.random()*A.length)|0];return s;}
 /* sala: dues implementacions amb la mateixa interfície */
 async function openRoom(code,role,h){const id=Math.random().toString(36).slice(2,10);
@@ -126,3 +126,12 @@ SCREENS.netresult=(a)=>({back(){NETS.quitAsk=!NETS.quitAsk;},draw(dt){netAlive(d
   if(G){GM=G;drawFight(G);}const mine=(NETS.role==='host'?0:1)===a.side,w=G?G.f[a.side]:null;
   dim(.55);txtS(gh,mine?'HAS GUANYAT!':'HAS PERDUT',240,60,mine?TS.big:TS.big3,1);if(w)chip(gh,w.d.name+' · '+w.d.party,240,92,w.d.col,.5);
   bbtn('REVENJA',150,236,90,18,()=>{netSend('again',{});netSelect();});bbtn('SURT',248,236,90,18,()=>netLeave());netOverlay();}});
+
+/* ---------------- Descàrrega del joc per jugar sense internet ---------------- */
+const DL_OK=/^https?:$/.test(location.protocol)&&NET_OK;let DLMSG='',DLT=0;
+async function downloadGame(){if(DLT>0&&DLMSG==='PREPARANT LA DESCÀRREGA...')return;DLMSG='PREPARANT LA DESCÀRREGA...';DLT=9;
+  try{const base=location.pathname.replace(/[^/]*$/,'');const [h,l]=await Promise.all([fetch(base+'index.html',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text();}),fetch(base+NETCFG.lib,{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'')]);
+    let html=h;if(l){const i=html.indexOf('<script>');if(i>=0)html=html.slice(0,i)+'<script>window.__SBLIB='+JSON.stringify(l).replace(/</g,'\\u003c')+';<'+'/script>\n'+html.slice(i);}
+    const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));const a=document.createElement('a');a.href=url;a.download='PoliticFighter29N.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    DLMSG='DESCARREGAT: OBRE EL FITXER AMB EL NAVEGADOR';DLT=5;sfx('win',1);}
+  catch(e){DLMSG='NO S\'HA POGUT DESCARREGAR';DLT=4;sfx('block',1);}}
