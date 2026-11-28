@@ -39,7 +39,7 @@ try{const sv=JSON.parse(localStorage.getItem('pf_keys')||'null');if(sv&&sv.p1&&s
 try{const sp=JSON.parse(localStorage.getItem('pf_pad')||'null');if(sp)for(const a in PADMAP_DEF){const v=sp[a];if(Array.isArray(v)&&v.every(x=>Number.isInteger(x)&&x>=0&&x<20))PADMAP[a]=v.slice(0,3);}}catch(e){}
 function saveControls(){try{localStorage.setItem('pf_keys',JSON.stringify({p1:KM.p1,p2:KM.p2}));localStorage.setItem('pf_pad',JSON.stringify(PADMAP));}catch(e){}}
 function codesFor(ctrl,a){if(ctrl==='solo')return codesFor('p1',a).concat(codesFor('p2',a));const pl=ctrl==='p1'?0:1;return KM[ctrl][a].concat(['G'+pl+':'+a],pl===0?['T:'+a]:[]);}
-function readInput(f){const i=f.inp,h=a=>codesFor(f.ctrl,a).some(c=>keys.has(c)),p=a=>codesFor(f.ctrl,a).some(c=>pressed.has(c));
+function readInput(f){if(f.ctrl==='net'){netRead(f);return;}const i=f.inp,h=a=>codesFor(f.ctrl,a).some(c=>keys.has(c)),p=a=>codesFor(f.ctrl,a).some(c=>pressed.has(c));
   i.left=h('left');i.right=h('right');i.up=h('up')||p('up');i.down=h('down');i.punch=p('punch');i.kick=p('kick');i.special=p('special');i.sweep=p('sweep');}
 /* comandaments (Gamepad API, disposició estàndard) */
 const PADS={n:0,seen:[false,false],prev:[{},{}],btnPrev:[[],[]],last:{i:-1,n:-1},names:[]};
@@ -155,7 +155,7 @@ function resetF(f){f.x=STW/2+(f.side?76:-76);f.y=0;f.vx=0;f.vy=0;f.face=f.side?-
 function startMatch(cfg){
   const solo=(cfg.a.ctrl==='cpu')!==(cfg.b.ctrl==='cpu');
   const fa=mkF(cfg.a.id,cfg.a.ctrl==='cpu'?'cpu':(solo?'solo':cfg.a.ctrl),0,cfg.diff),fb=mkF(cfg.b.id,cfg.b.ctrl==='cpu'?'cpu':(solo?'solo':cfg.b.ctrl),1,cfg.diff);
-  fa.tag=cfg.a.ctrl==='cpu'?'CPU':cfg.a.ctrl==='p2'?'J2':'J1';fb.tag=cfg.b.ctrl==='cpu'?'CPU':cfg.b.ctrl==='p2'?'J2':'J1';
+  fa.tag=cfg.a.ctrl==='cpu'?'CPU':cfg.a.ctrl==='p2'?'J2':'J1';fb.tag=cfg.b.ctrl==='cpu'?'CPU':(cfg.b.ctrl==='p2'||cfg.b.ctrl==='net')?'J2':'J1';
   GM={cfg,f:[fa,fb],round:1,phase:'intro',pt:0,time:60,proj:[],books:[],ents:[],bw:0,night:0,parts:[],floats:[],events:[],fx:[],shake:0,banner:null,T:0,msg:'',stop:0,cut:null,cam:80,slow:0,zoom:1,wflash:0,excite:0,demo:!!cfg.demo,tod:cfg.demo?'sunset':'day',paused:false};
   fa.o=fb;fb.o=fa;resetF(fa);resetF(fb);
   return GM;
