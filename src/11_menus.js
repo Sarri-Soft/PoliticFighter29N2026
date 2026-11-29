@@ -319,5 +319,5 @@ function startGame(){if(started)return;started=true;keys.clear();pressed.clear()
   function begin(e){if(!on||(e&&e.repeat))return;on=false;EV.forEach(n=>removeEventListener(n,begin,true));
     initAudio();
     ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame,audioContext:AC||undefined});return;}catch(err){}}startGame();}
+    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame,audioContext:AC||undefined,lang:'ca'});return;}catch(err){}}startGame();}
   EV.forEach(n=>addEventListener(n,begin,true));requestAnimationFrame(draw);})();
