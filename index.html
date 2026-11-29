@@ -952,6 +952,16 @@ function flagSp(k,x,y,T,w,h,dir){x=Math.round(x);y=Math.round(y);dir=dir||1;
   for(let i=0;i<w;i++){const ph=T*8-i*.42,oy=Math.round(Math.sin(ph)*2.2*(i/w)),c=Math.cos(ph),t=i<2?3:c>.45?4:c<-.5?2:3;
     for(let j=0;j<h;j++){const xx=x+dir*i,yy=y+j+oy;if(xx<2||yy<2||xx>SPW-3||yy>SPH-3)continue;sMat[yy*SPW+xx]=FM(flagCol(k,i,j,w,h));sTn[yy*SPW+xx]=t;}}
   bb(Math.max(2,Math.min(x,x+dir*w)),Math.max(2,y-3),Math.min(SPW-3,Math.max(x,x+dir*w)),Math.min(SPH-3,y+h+3));}
+/* bandera onejant amb memòria cau: cada fase de l'onada (16 per període) i cada tint es dibuixen una sola vegada.
+   Abans es tornaven a rasteritzar a cada fotograma, i als mòbils això feia baixar molt els fotogrames per segon. */
+const FLAGIMG={};
+function flagImg(k,T,w,h,fx,mode){
+  const N=16,PER=PI*2/8,ph=((Math.floor(T/PER*N)%N)+N)%N,key=k+'|'+w+'|'+h+'|'+ph+'|'+(mode|0)+'|'+(fx&&fx.tint?fx.tint.join(','):'');
+  const e=FLAGIMG[key];if(e!==undefined)return e;
+  flagSp(k,20,20,ph*PER/N,w,h,1);flush(mode|0);const r=finish(fx);if(!r)return FLAGIMG[key]=null;
+  const c=mkc(r.w,r.h);c.getContext('2d').drawImage(sCan,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+  return FLAGIMG[key]={c:c,dx:r.x-20,dy:r.y-20};}
+function drawFlag(g,k,T,w,h,fx,mode,x,y){const e=flagImg(k,T,w,h,fx,mode);if(e)g.drawImage(e.c,x+e.dx,y+e.dy);}
 
 /* ---------------- Caps (caricatures) ---------------- */
 const HX=17,HY=18,HDW=52,HDH=64,HPX=HX+9,HPY=HY+25;
@@ -1444,8 +1454,8 @@ function drawFans(g,bx,t,T,excite){const M=GM;if(!M||!M.f||!M.f[0].d)return;cons
   const tint=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null,ex=excite>0?1:0;
   for(let s=0;s<2;s++){const ks=PFLAGS[fs[s].d.party]||['esp'];
     FANX[s].forEach((px,i)=>{const k=ks[i%ks.length],sw=Math.sin(T*(ex?7:2.4)+i*1.7+s*2)*(ex?5:2.5),top=150+((i*7)%9)-Math.round(Math.abs(Math.sin(T*(ex?9:3)+i))*(ex?4:1)),x=Math.round(bx+px+sw);
-      g.fillStyle='#4a3a2a';for(let yy=top;yy<200;yy++)g.fillRect(Math.round(x-sw*(yy-top)/50),yy,1,1);
-      flagSp(k,20,20,T*1.3+i+s,20,13,1);flush(2);const r=finish(tint);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,x+1+r.x-20,top+r.y-20,r.w,r.h);});}}
+      g.fillStyle='#4a3a2a';{let px0=null,py0=top;for(let yy=top;yy<=200;yy++){const xx=yy<200?Math.round(x-sw*(yy-top)/50):null;if(xx!==px0){if(px0!==null)g.fillRect(px0,py0,1,yy-py0);px0=xx;py0=yy;}}}
+      drawFlag(g,k,T*1.3+i+s,20,13,tint,2,x+1,top);});}}
 /* fons (darrere dels lluitadors) */
 const flashes=[];
 function drawStageBack(g,cam,t,T,excite){
@@ -1457,8 +1467,8 @@ function drawStageBack(g,cam,t,T,excite){
   const bx=-Math.round(cam*BF);
   g.drawImage((GM&&GM.lionsOut?STG.bldN:STG.bld)[t],bx,0);
   /* banderes */
-  flagSp('esp',20,20,T,22,14,1);flush(2);let r=finish(t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,bx+181+r.x-20,51+r.y-20,r.w,r.h);
-  flagSp('eu',20,20,T+1.3,22,14,1);flush(2);r=finish(t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,bx+429+r.x-20,51+r.y-20,r.w,r.h);
+  {const ft=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null;drawFlag(g,'esp',T,22,14,ft,2,bx+181,51);drawFlag(g,'eu',T+1.3,22,14,ft,2,bx+429,51);}
+  let r=null;
   /* terra amb perspectiva */
   const fl=STG.floor[t];for(let y=FLY;y<VH;y++)g.drawImage(fl,Math.round(80+cam*floorF(y)),y-FLY,VW,1,0,y,VW,1);
   /* públic */
@@ -1989,7 +1999,7 @@ function drawHouse(f,front){
   const h=f.fx.house,M=GM,x=Math.round(f.x-M.cam),wood=h.type==='wood',img=wood?(front?FXS.woodF:FXS.woodB):(front?FXS.concF:FXS.concB),w=img.width,ht=img.height;
   const k=Math.min(1,h.age/.2),vis=Math.max(1,Math.round(ht*k)),top=GY+2-vis;
   ga.drawImage(img,0,0,w,vis,x-(w>>1),top,w,vis);
-  if(!wood&&!front&&k>=1){flagSp('ikur',20,20,M.T,28,18,1);flush(0);const r=finish();if(r)ga.drawImage(sCan,r.x,r.y,r.w,r.h,x-60+102+r.x-20,top+7+r.y-20,r.w,r.h);}
+  if(!wood&&!front&&k>=1){drawFlag(ga,'ikur',M.T,28,18,null,0,x-60+102,top+7);}
 }
 function shadow(x,w,a){x=Math.round(x);w=Math.round(w);const w2=(w*.62)|0;g.fillStyle='rgba(8,6,30,'+(a||.34)+')';g.fillRect(x-w2,GY-1,w2*2,1);g.fillRect(x-w,GY,w*2,2);g.fillRect(x-w2,GY+2,w2*2,1);}
 function drawFx(e,M){
@@ -2285,7 +2295,7 @@ function drawEnts(M){const cam=M.cam,T=M.T;
     switch(e.type){
       case'heart':{const y=Math.round(e.y),s=2+Math.round(Math.abs(Math.sin(e.age*12)));g.globalAlpha=.35;heartPx(g,x,y,s+1,'#ffffff','#ffffff');g.globalAlpha=1;heartPx(g,x,y,s,'#ff2a4a','#ffc0d0');break;}
       case'estflag':{const k=Math.min(1,e.age/.15),fa=Math.min(1,e.t/.35);g.globalAlpha=fa;const px2=x,py2=Math.round(e.y-e.age*14);g.fillStyle='#6a4a2a';g.fillRect(px2,py2,2,Math.round(26*k));flagSp('est',20,20,T+e.ph,Math.round(24*k)||1,16,e.dir);flush(2);const r=finish();if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,px2+(e.dir>0?2:0)+r.x-20,py2+r.y-20,r.w,r.h);g.globalAlpha=1;break;}
-      case'bigflag':{const s=e.age<.3?e.age/.3:1;g.fillStyle='#6a5a4a';g.fillRect(x,GY-Math.round(150*s),3,Math.round(150*s));flagSp('esp',20,20,T,60,40,1);flush(2);const r=finish();if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,x+3+r.x-20,GY-Math.round(150*s)+r.y-20,r.w,r.h);break;}
+      case'bigflag':{const s=e.age<.3?e.age/.3:1;g.fillStyle='#6a5a4a';g.fillRect(x,GY-Math.round(150*s),3,Math.round(150*s));drawFlag(g,'esp',T,60,40,null,2,x+3,GY-Math.round(150*s));break;}
       case'vortex':{const H=140,grow=Math.min(1,e.age/.35),fade=Math.min(1,e.t/.3);g.globalAlpha=fade;
         /* embut de vent */
         for(let k2=0;k2<26;k2++){const h=k2*H/26*grow,r=4+h*.52,a=-T*7+k2*.9;g.fillStyle=k2%2?'rgba(190,230,255,.38)':'rgba(255,255,255,.28)';g.fillRect(Math.round(x+Math.cos(a)*r)-3,GY-Math.round(h),7,2);g.fillRect(Math.round(x-Math.cos(a)*r*.8)-2,GY-Math.round(h)-1,5,1);}
@@ -2925,10 +2935,14 @@ function startGame(){if(started)return;started=true;keys.clear();pressed.clear()
   const st={s:2,c:['#ffffff','#c8cce0'],b:1},cnv=mkc(VW,VH),c=c2d(cnv);let on=true;
   function draw(t){if(!on)return;fit();c.fillStyle='#000';c.fillRect(0,0,VW,VH);if(((t/560)|0)%2===0)txt(c,'PREM QUALSEVOL TECLA',VW/2,VH/2-7,st,.5);
     ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(cnv,0,0,cv.width,cv.height);requestAnimationFrame(draw);}
-  function begin(e){if(!on||(e&&e.repeat))return;on=false;removeEventListener('keydown',begin,true);removeEventListener('pointerdown',begin,true);
+  /* Al mòbil, el navegador només deixa sonar l'àudio si el gest és en aixecar el dit (pointerup/touchend), no en tocar
+     la pantalla (pointerdown). L'àudio del joc es crea dins d'aquest gest i la intro el fa servir: així sona en tots dos. */
+  const EV=['keydown','pointerup','touchend'];
+  function begin(e){if(!on||(e&&e.repeat))return;on=false;EV.forEach(n=>removeEventListener(n,begin,true));
+    initAudio();
     ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame});return;}catch(err){}}startGame();}
-  addEventListener('keydown',begin,true);addEventListener('pointerdown',begin,true);requestAnimationFrame(draw);})();
+    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame,audioContext:AC||undefined});return;}catch(err){}}startGame();}
+  EV.forEach(n=>addEventListener(n,begin,true));requestAnimationFrame(draw);})();
 
 /* ===== 12_online.js ===== */
 /* ---------------- Joc en línia (sales amb codi, Supabase Realtime) ---------------- */

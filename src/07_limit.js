@@ -111,7 +111,7 @@ function drawEnts(M){const cam=M.cam,T=M.T;
     switch(e.type){
       case'heart':{const y=Math.round(e.y),s=2+Math.round(Math.abs(Math.sin(e.age*12)));g.globalAlpha=.35;heartPx(g,x,y,s+1,'#ffffff','#ffffff');g.globalAlpha=1;heartPx(g,x,y,s,'#ff2a4a','#ffc0d0');break;}
       case'estflag':{const k=Math.min(1,e.age/.15),fa=Math.min(1,e.t/.35);g.globalAlpha=fa;const px2=x,py2=Math.round(e.y-e.age*14);g.fillStyle='#6a4a2a';g.fillRect(px2,py2,2,Math.round(26*k));flagSp('est',20,20,T+e.ph,Math.round(24*k)||1,16,e.dir);flush(2);const r=finish();if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,px2+(e.dir>0?2:0)+r.x-20,py2+r.y-20,r.w,r.h);g.globalAlpha=1;break;}
-      case'bigflag':{const s=e.age<.3?e.age/.3:1;g.fillStyle='#6a5a4a';g.fillRect(x,GY-Math.round(150*s),3,Math.round(150*s));flagSp('esp',20,20,T,60,40,1);flush(2);const r=finish();if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,x+3+r.x-20,GY-Math.round(150*s)+r.y-20,r.w,r.h);break;}
+      case'bigflag':{const s=e.age<.3?e.age/.3:1;g.fillStyle='#6a5a4a';g.fillRect(x,GY-Math.round(150*s),3,Math.round(150*s));drawFlag(g,'esp',T,60,40,null,2,x+3,GY-Math.round(150*s));break;}
       case'vortex':{const H=140,grow=Math.min(1,e.age/.35),fade=Math.min(1,e.t/.3);g.globalAlpha=fade;
         /* embut de vent */
         for(let k2=0;k2<26;k2++){const h=k2*H/26*grow,r=4+h*.52,a=-T*7+k2*.9;g.fillStyle=k2%2?'rgba(190,230,255,.38)':'rgba(255,255,255,.28)';g.fillRect(Math.round(x+Math.cos(a)*r)-3,GY-Math.round(h),7,2);g.fillRect(Math.round(x-Math.cos(a)*r*.8)-2,GY-Math.round(h)-1,5,1);}

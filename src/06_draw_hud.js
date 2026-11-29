@@ -75,7 +75,7 @@ function drawHouse(f,front){
   const h=f.fx.house,M=GM,x=Math.round(f.x-M.cam),wood=h.type==='wood',img=wood?(front?FXS.woodF:FXS.woodB):(front?FXS.concF:FXS.concB),w=img.width,ht=img.height;
   const k=Math.min(1,h.age/.2),vis=Math.max(1,Math.round(ht*k)),top=GY+2-vis;
   ga.drawImage(img,0,0,w,vis,x-(w>>1),top,w,vis);
-  if(!wood&&!front&&k>=1){flagSp('ikur',20,20,M.T,28,18,1);flush(0);const r=finish();if(r)ga.drawImage(sCan,r.x,r.y,r.w,r.h,x-60+102+r.x-20,top+7+r.y-20,r.w,r.h);}
+  if(!wood&&!front&&k>=1){drawFlag(ga,'ikur',M.T,28,18,null,0,x-60+102,top+7);}
 }
 function shadow(x,w,a){x=Math.round(x);w=Math.round(w);const w2=(w*.62)|0;g.fillStyle='rgba(8,6,30,'+(a||.34)+')';g.fillRect(x-w2,GY-1,w2*2,1);g.fillRect(x-w,GY,w*2,2);g.fillRect(x-w2,GY+2,w2*2,1);}
 function drawFx(e,M){

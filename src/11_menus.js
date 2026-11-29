@@ -313,7 +313,11 @@ function startGame(){if(started)return;started=true;keys.clear();pressed.clear()
   const st={s:2,c:['#ffffff','#c8cce0'],b:1},cnv=mkc(VW,VH),c=c2d(cnv);let on=true;
   function draw(t){if(!on)return;fit();c.fillStyle='#000';c.fillRect(0,0,VW,VH);if(((t/560)|0)%2===0)txt(c,'PREM QUALSEVOL TECLA',VW/2,VH/2-7,st,.5);
     ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(cnv,0,0,cv.width,cv.height);requestAnimationFrame(draw);}
-  function begin(e){if(!on||(e&&e.repeat))return;on=false;removeEventListener('keydown',begin,true);removeEventListener('pointerdown',begin,true);
+  /* Al mòbil, el navegador només deixa sonar l'àudio si el gest és en aixecar el dit (pointerup/touchend), no en tocar
+     la pantalla (pointerdown). L'àudio del joc es crea dins d'aquest gest i la intro el fa servir: així sona en tots dos. */
+  const EV=['keydown','pointerup','touchend'];
+  function begin(e){if(!on||(e&&e.repeat))return;on=false;EV.forEach(n=>removeEventListener(n,begin,true));
+    initAudio();
     ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
-    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame});return;}catch(err){}}startGame();}
-  addEventListener('keydown',begin,true);addEventListener('pointerdown',begin,true);requestAnimationFrame(draw);})();
+    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame,audioContext:AC||undefined});return;}catch(err){}}startGame();}
+  EV.forEach(n=>addEventListener(n,begin,true));requestAnimationFrame(draw);})();

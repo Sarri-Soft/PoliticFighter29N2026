@@ -202,8 +202,8 @@ function drawFans(g,bx,t,T,excite){const M=GM;if(!M||!M.f||!M.f[0].d)return;cons
   const tint=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null,ex=excite>0?1:0;
   for(let s=0;s<2;s++){const ks=PFLAGS[fs[s].d.party]||['esp'];
     FANX[s].forEach((px,i)=>{const k=ks[i%ks.length],sw=Math.sin(T*(ex?7:2.4)+i*1.7+s*2)*(ex?5:2.5),top=150+((i*7)%9)-Math.round(Math.abs(Math.sin(T*(ex?9:3)+i))*(ex?4:1)),x=Math.round(bx+px+sw);
-      g.fillStyle='#4a3a2a';for(let yy=top;yy<200;yy++)g.fillRect(Math.round(x-sw*(yy-top)/50),yy,1,1);
-      flagSp(k,20,20,T*1.3+i+s,20,13,1);flush(2);const r=finish(tint);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,x+1+r.x-20,top+r.y-20,r.w,r.h);});}}
+      g.fillStyle='#4a3a2a';{let px0=null,py0=top;for(let yy=top;yy<=200;yy++){const xx=yy<200?Math.round(x-sw*(yy-top)/50):null;if(xx!==px0){if(px0!==null)g.fillRect(px0,py0,1,yy-py0);px0=xx;py0=yy;}}}
+      drawFlag(g,k,T*1.3+i+s,20,13,tint,2,x+1,top);});}}
 /* fons (darrere dels lluitadors) */
 const flashes=[];
 function drawStageBack(g,cam,t,T,excite){
@@ -215,8 +215,8 @@ function drawStageBack(g,cam,t,T,excite){
   const bx=-Math.round(cam*BF);
   g.drawImage((GM&&GM.lionsOut?STG.bldN:STG.bld)[t],bx,0);
   /* banderes */
-  flagSp('esp',20,20,T,22,14,1);flush(2);let r=finish(t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,bx+181+r.x-20,51+r.y-20,r.w,r.h);
-  flagSp('eu',20,20,T+1.3,22,14,1);flush(2);r=finish(t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null);if(r)g.drawImage(sCan,r.x,r.y,r.w,r.h,bx+429+r.x-20,51+r.y-20,r.w,r.h);
+  {const ft=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null;drawFlag(g,'esp',T,22,14,ft,2,bx+181,51);drawFlag(g,'eu',T+1.3,22,14,ft,2,bx+429,51);}
+  let r=null;
   /* terra amb perspectiva */
   const fl=STG.floor[t];for(let y=FLY;y<VH;y++)g.drawImage(fl,Math.round(80+cam*floorF(y)),y-FLY,VW,1,0,y,VW,1);
   /* públic */
