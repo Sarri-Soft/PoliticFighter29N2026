@@ -33,9 +33,12 @@ graupera:{cm:180,name:'Graupera',party:'Alhora',col:'#5a5cf0',skin:SKB,hair:'#9a
   pw:'Pluja de llibres',pd:'Fa ploure llibres: els que li cauen li tornen energia, els que toquen el rival li treuen vida.'},
 /* secundaris */
 ayuso:{name:'Ayuso',f:1,dress:1,skin:SKA,hair:'#3a2418',style:'wavy',len:18,part:1,jaw:'pointed',suit:'#1f5a48',shirt:'#1f5a48',lip:'#c8102e'},
-puigdemont:{name:'Puigdemont',skin:SKA,hair:'#8e8e96',style:'mop',jaw:'round',nose:1,brow:1,browc:'#5e5e66',smile:1,age:1,glasses:'thin',gcol:'#a0a6b4',suit:'#2e4a7a',shirt:'#c4d8ee',tie:'#4a4a8a',pin:'#ffd21e'},
-iglesias:{name:'Iglesias',skin:SKB,hair:'#3a2a1e',style:'short',jaw:'oval',nose:2,brow:2,beard:'goatee',bc:'#4a3426',ear:'#20202a',top:'polo',trim:'#c8202e',suit:'#1c1c22',shirt:'#1c1c22',pants:'#2b3a5a'},
-otegi:{name:'Otegi',skin:SKA,hair:'#7a6a5c',style:'short',jaw:'long',nose:2,brow:2,browc:'#5a4a40',age:2,top:'shirt',suit:'#f0f0ec',shirt:'#f0f0ec',pants:'#3a3a44'}
+/* Puigdemont segons foto: serrell gris fosc, ulleres rodones de pasta transparent, vestit gris fosc, camisa blau cel i corbata blau marí */
+puigdemont:{name:'Puigdemont',skin:SKA,hair:'#55504c',hair2:'#8e8a86',style:'mop',jaw:'round',nose:2,brow:1,browc:'#4a4644',smile:0,age:2,glasses:'round',gcol:'#c8b8a0',suit:'#2e2e34',shirt:'#9cbde4',tie:'#1e2440',pin:'#ffd21e'},
+/* Iglesias segons foto: cabell curt fosc, perilla i bigoti amb canes, arracades, polo negre amb vores vermelles */
+iglesias:{name:'Iglesias',skin:SKB,hair:'#2e241e',style:'short',jaw:'oval',nose:2,brow:2,browc:'#2e241e',age:1,smile:1,beard:'goatee',bc:'#5e4c40',ear:'#20202a',top:'polo',trim:'#c8202e',suit:'#18181c',shirt:'#18181c',pants:'#2b3a5a'},
+/* Otegi segons foto: cabell curt castany fosc amb canes, cara allargada, nas marcat, arracada, americana grisa i samarreta negra */
+otegi:{name:'Otegi',skin:SKA,hair:'#4a3e36',hair2:'#8a8078',style:'short',jaw:'long',nose:2,brow:2,browc:'#3a302a',age:2,smile:1,ear:'#d8d8e0',suit:'#6c6c70',shirt:'#1a1a1e',pants:'#2a2a32'}
 };
 C.aznar={name:'Aznar',skin:SKA,hair:'#4a3e36',hair2:'#8a8078',style:'swept',jaw:'long',nose:2,brow:2,browc:'#3a302a',age:2,smile:2,suit:'#4a4e58',shirt:'#dce6f2',tie:'#3a3e48'};
 C.franco={name:'Franco',skin:'#e8d0b4',hair:'#3a3632',style:'receding',jaw:'round',fat:1,nose:1,brow:2,browc:'#2a2622',age:2,beard:'mous',bc:'#2a2622',suit:'#6b6a4a',shirt:'#c8c4b0',tie:'#5a5a3e',pants:'#5a5a3e',pin:'#c8a030'};
