@@ -1473,8 +1473,9 @@ function drawStageBack(g,cam,t,T,excite){
   const fl=STG.floor[t];for(let y=FLY;y<VH;y++)g.drawImage(fl,Math.round(80+cam*floorF(y)),y-FLY,VW,1,0,y,VW,1);
   /* públic */
   for(const p of STG.crowd){const up=!p.guard&&(excite>0?Math.sin(T*14+p.ph)>-.2:Math.sin(T*2.2+p.ph)>.86),c=p.g[t][up?1:0],bob=p.guard?0:Math.round(Math.sin(T*(excite>0?16:5)+p.ph)*(excite>0?1.2:.6));
-  drawFans(g,bx,t,T,excite);
     g.drawImage(c,bx+p.x+c.dx,p.y+c.dy-bob);}
+  /* l'afició amb banderes, una sola vegada (abans es dibuixava dins del bucle, un cop per cada persona del públic) */
+  drawFans(g,bx,t,T,excite);
 }
 /* primer pla i il·luminació (davant dels lluitadors) */
 function drawStageFront(g,cam,t,T,excite){
@@ -1502,10 +1503,17 @@ function drawStageFront(g,cam,t,T,excite){
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const scn=mkc(VW,VH),g=c2d(scn),act=mkc(VW,VH),ga=c2d(act),hudc=mkc(VW,VH),gh=c2d(hudc);
 let SK=4;
-function fit(){const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();SK=clamp(Math.ceil((r.width||960)*dpr/VW),2,6);if(cv.width!==VW*SK){cv.width=VW*SK;cv.height=VH*SK;}ctx.imageSmoothingEnabled=false;}
+/* Mida interna del llenç: VW×SK. A l'ordinador s'arrodoneix cap amunt (píxels nítids); als dispositius tàctils
+   (mòbils i tauletes) es limita a ×2–×3 i s'arrodoneix al més proper: el navegador acaba d'escalar-ho i cada
+   fotograma copia menys de la meitat de píxels, que és el que més pesa als mòbils. */
+const COARSE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+function fit(){const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect(),q=(r.width||960)*dpr/VW;
+  SK=COARSE?clamp(Math.round(q),2,3):clamp(Math.ceil(q),2,6);if(cv.width!==VW*SK){cv.width=VW*SK;cv.height=VH*SK;}ctx.imageSmoothingEnabled=false;}
 addEventListener('resize',fit);
-function present(M){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+function present(M){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
   let z=1,sx=0,sy=0,fx=VW/2,fy=VH/2;if(M){z=(M.zoom||1)*(1+(M.zp>0?M.zp*.35:0));fx=M.zx||fx;fy=M.zy||fy;if(M.shake>0){const a=Math.min(1,M.shake/.25);sx=Math.round((rnd()-.5)*8*a);sy=Math.round((rnd()-.5)*6*a);}}
+  /* el fons negre només es veu si la imatge es desplaça (tremolor) o s'allunya; si no, l'escena el tapa tot */
+  if(sx||sy||z<1){ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);}
   ctx.setTransform(SK*z,0,0,SK*z,(fx*(1-z)+sx)*SK,(fy*(1-z)+sy)*SK);ctx.drawImage(scn,0,0);ctx.setTransform(SK,0,0,SK,0,0);ctx.drawImage(hudc,0,0);}
 
 /* ---------------- So ---------------- */

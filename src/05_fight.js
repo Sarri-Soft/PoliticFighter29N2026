@@ -2,10 +2,17 @@
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const scn=mkc(VW,VH),g=c2d(scn),act=mkc(VW,VH),ga=c2d(act),hudc=mkc(VW,VH),gh=c2d(hudc);
 let SK=4;
-function fit(){const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();SK=clamp(Math.ceil((r.width||960)*dpr/VW),2,6);if(cv.width!==VW*SK){cv.width=VW*SK;cv.height=VH*SK;}ctx.imageSmoothingEnabled=false;}
+/* Mida interna del llenç: VW×SK. A l'ordinador s'arrodoneix cap amunt (píxels nítids); als dispositius tàctils
+   (mòbils i tauletes) es limita a ×2–×3 i s'arrodoneix al més proper: el navegador acaba d'escalar-ho i cada
+   fotograma copia menys de la meitat de píxels, que és el que més pesa als mòbils. */
+const COARSE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+function fit(){const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect(),q=(r.width||960)*dpr/VW;
+  SK=COARSE?clamp(Math.round(q),2,3):clamp(Math.ceil(q),2,6);if(cv.width!==VW*SK){cv.width=VW*SK;cv.height=VH*SK;}ctx.imageSmoothingEnabled=false;}
 addEventListener('resize',fit);
-function present(M){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+function present(M){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;
   let z=1,sx=0,sy=0,fx=VW/2,fy=VH/2;if(M){z=(M.zoom||1)*(1+(M.zp>0?M.zp*.35:0));fx=M.zx||fx;fy=M.zy||fy;if(M.shake>0){const a=Math.min(1,M.shake/.25);sx=Math.round((rnd()-.5)*8*a);sy=Math.round((rnd()-.5)*6*a);}}
+  /* el fons negre només es veu si la imatge es desplaça (tremolor) o s'allunya; si no, l'escena el tapa tot */
+  if(sx||sy||z<1){ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);}
   ctx.setTransform(SK*z,0,0,SK*z,(fx*(1-z)+sx)*SK,(fy*(1-z)+sy)*SK);ctx.drawImage(scn,0,0);ctx.setTransform(SK,0,0,SK,0,0);ctx.drawImage(hudc,0,0);}
 
 /* ---------------- So ---------------- */
