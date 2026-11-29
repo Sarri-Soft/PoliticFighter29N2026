@@ -3,7 +3,7 @@
 Joc de lluita en pixel art amb els candidats de les eleccions generals del 29N, davant del Congrés dels Diputats.
 Un joc de Sarri Soft · 2026.
 
-**Juga-hi:** https://cookiesanalyst.github.io/PoliticFighter29N2026/ Des del menú, *Descarrega el joc* et baixa un únic fitxer HTML per jugar des del teu ordinador sense internet.
+**Juga-hi:** https://sarri-soft.github.io/PoliticFighter29N2026/ Des del menú, *Descarrega el joc* et baixa un únic fitxer HTML per jugar des del teu ordinador sense internet.
 
 ## Modes
 - 1 jugador contra la màquina (fàcil, normal, difícil)
