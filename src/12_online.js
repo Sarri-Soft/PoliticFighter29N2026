@@ -121,7 +121,8 @@ SCREENS.nethost=()=>({back(){netReset();go('online');},draw(dt){demo(dt);dim(.86
 /* línia d'estat del servidor, per saber si el problema és la connexió o el codi */
 function netSrvLine(y){const t=NETS.srv==='ok'?'SERVIDOR: CONNECTAT':NETS.srv==='err'?'SERVIDOR: ERROR':'SERVIDOR: CONNECTANT...';txt(gh,t,240,y,NETS.srv==='ok'?fst('#7dff8a',1,0):NETS.srv==='err'?fst('#ff8a8a',1,0):TS.dim,.5);}
 const codeIn=document.getElementById('codein');
-codeIn.addEventListener('input',()=>{codeIn.value=codeIn.value.replace(/[^0-9]/g,'').slice(0,4);});
+/* en escriure la 4a xifra s'entra sol: al mòbil el teclat tapa el botó ENTRA i el teclat numèric de l'iPhone no té tecla d'Intro */
+codeIn.addEventListener('input',()=>{codeIn.value=codeIn.value.replace(/[^0-9]/g,'').slice(0,4);if(codeIn.value.length===4)netJoinGo();});
 codeIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();netJoinGo();}e.stopPropagation();});
 function netJoinGo(){const c=codeIn.value.replace(/[^0-9]/g,'');if(c.length!==4){sfx('block',1);return;}
   /* si ja s'està entrant amb aquest codi, no es torna a començar (tindria una altra identitat i l'amfitrió la veuria com un tercer jugador) */
