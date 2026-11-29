@@ -23,11 +23,11 @@ function fighterPose(f){
     case'prejump':p=mix(I,PO.crouch,.6);break;
     case'zen':{p=Object.assign({},PO.zen);p.head=Math.sin(T*2)*3;ex='blink';hop=-18+Math.round(Math.sin(T*3)*3);air=true;break;}
     default:if(f.fx.frozen>0){const k=f.frz||'stun';
-      if(k==='kneel'){p=PO.kneel;ex='hit';}else if(k==='cheer'){p=Object.assign({},PO.cheer);if(CHEERFLAG[f.id])o.flag=CHEERFLAG[f.id];p.aN1+=Math.sin(T*10)*6;p.aF1+=Math.sin(T*10+1)*6;ex='shout';}
+      if(k==='kneel'){p=PO.kneel;ex='hit';}else if(k==='cheer'){p=Object.assign({},PO.cheer);if(CHEERFLAG[f.id]){o.flag=CHEERFLAG[f.id];p.aN1=-155;p.aN2=-175;}p.aN1+=Math.sin(T*10)*6;p.aF1+=Math.sin(T*10+1)*6;ex='shout';}
       else if(k==='think'){p=Object.assign({},PO.think);p.head+=Math.sin(T*2)*4;ex='n';}else if(k==='heart'){p=idlePose(T*.5);p.lean=-6+Math.sin(T*3)*4;ex='win';}
       else if(k==='hands'){p=Object.assign({},PO.cheer);ex='hit';}else{p=mix(I,PO.stun,1);p.head+=Math.sin(q12(T)*6)*8;ex='hit';}}else if(f.guard>0){p=mix(I,PO.block,.9);ex='atk';}else if(f.land>0)p=mix(I,PO.crouch,.5);else if(f.blink<0)ex='blink';
   }
-  if(f.fx.flag>0&&st!=='ko'&&st!=='hit'){p=Object.assign({},p);p.aN1=150;p.aN2=170+Math.sin(T*5)*5;o.flag='gal';}
+  if(f.fx.flag>0&&st!=='ko'&&st!=='hit'){p=Object.assign({},p);p.aN1=-155;p.aN2=-175+Math.sin(T*5)*5;o.flag='gal';}
   o.ex=ex;o.messy=f.messy;o.air=air;if(f.fx.gloves>0)o.gloves=1;
   return{p,o,face,hop};
 }
@@ -53,7 +53,8 @@ function drawFighter(f){
   if(f.st==='cast'&&f.castPose==='mega'){const mx2=Math.round(sx+po.face*22),my2=Math.round(sy-96*sc);ga.fillStyle='#1a1622';for(let i=0;i<10;i++)ga.fillRect(mx2+po.face*i-(po.face<0?1:0),my2-1-Math.floor(i/2),1,3+Math.floor(i/2)*2);ga.fillStyle='#e8e8ee';for(let i=1;i<9;i++)ga.fillRect(mx2+po.face*i-(po.face<0?1:0),my2-Math.floor(i/2),1,1+Math.floor(i/2)*2);}
   if(fx.frozen>0){const hx=Math.round(sx),hy=Math.round(sy-112);for(let i=0;i<3;i++){const a=f.T*5+i*2.1,x=hx+Math.round(Math.cos(a)*14),y=hy+Math.round(Math.sin(a)*4);ga.fillStyle='#ffe24a';ga.fillRect(x-1,y,3,1);ga.fillRect(x,y-1,1,3);}}
 }
-const WAVEP=T=>{const p=Object.assign({},PO.wave);p.aN2=172+Math.sin(T*5)*5;return p;};
+/* braç de la bandera aixecat per darrere del cap, perquè no tapi la cara */
+const WAVEP=T=>{const p=Object.assign({},PO.wave);p.aN1=-155;p.aN2=-175+Math.sin(T*5)*5;return p;};
 function drawComp(f){
   const c=f.comp;if(!c)return;const M=GM,T=M.T,x=c.x-M.cam;
   switch(c.kind){
