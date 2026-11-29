@@ -43,7 +43,8 @@ otegi:{name:'Otegi',skin:SKA,hair:'#4a3e36',hair2:'#8a8078',style:'short',jaw:'l
 };
 C.aznar={name:'Aznar',skin:SKA,hair:'#4a3e36',hair2:'#8a8078',style:'swept',jaw:'long',nose:2,brow:2,browc:'#3a302a',age:2,smile:2,suit:'#4a4e58',shirt:'#dce6f2',tie:'#3a3e48'};
 C.franco={name:'Franco',skin:'#e8d0b4',hair:'#3a3632',style:'receding',jaw:'round',fat:1,nose:1,brow:2,browc:'#2a2622',age:2,beard:'mous',bc:'#2a2622',suit:'#6b6a4a',shirt:'#c8c4b0',tie:'#5a5a3e',pants:'#5a5a3e',pin:'#c8a030'};
-C.junqueras={name:'Junqueras',skin:SKA,hair:'#6a5448',style:'short',jaw:'round',fat:1,nose:1,brow:1,browc:'#4a3a30',age:1,smile:1,beard:'trim',bc:'#7a6a5e',suit:'#3a5488',shirt:'#ffffff',open:1};
+/* Junqueras segons foto: cabell curt fosc, barba plena blanca i grisa, americana blau marí i camisa blanca oberta */
+C.junqueras={name:'Junqueras',skin:SKA,hair:'#3e342e',style:'short',jaw:'round',fat:1,nose:2,brow:2,browc:'#3a302a',age:2,smile:1,beard:'full',bc:'#8a827a',bc2:'#dcd8d2',suit:'#1e2a4a',shirt:'#ffffff',open:1};
 C.sanchezR=Object.assign({},C.sanchez,{suit:'#d4141c',shirt:'#d4141c',tie:null,top:'sweater',pants:'#2a3a5a'});
 C.albiolJ=Object.assign({},C.albiol,{suit:'#0b8a3e',shirt:'#0b8a3e',tie:null,top:'jersey',tank:1,shorts:1,pants:'#141418',num:'7'});
 for(const k in C)C[k].id=k;
