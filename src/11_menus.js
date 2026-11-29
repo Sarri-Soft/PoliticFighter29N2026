@@ -54,7 +54,7 @@ SCREENS.title=()=>({draw(dt){demo(dt);dim(.58);
   mitem('MÚSICA: '+(MUS.on?'SÍ':'NO')+'  (TECLA M)',206,()=>musToggle());
   mitem('CONTROLS',218,()=>go('controls'));mitem('AJUDA: COM ES JUGA',230,()=>go('help'));
   if(DLT>0){DLT-=dt;txt(gh,DLMSG,240,244,TS.y,.5);}else if(DL_OK)mitem('DESCARREGA EL JOC PER JUGAR SENSE INTERNET',243,()=>downloadGame());
-  txt(gh,'UN JOC D\'ESTUDI SARRI',240,259,TS.dim2,.5);
+  txt(gh,'UN JOC DE SARRI SOFT · 2026',240,259,TS.dim2,.5);
 }});
 
 /* --- controls --- */
@@ -303,4 +303,17 @@ function boot(){
   for(const id in C)prep(C[id]);
   go('title');requestAnimationFrame(frame);
 }
-boot();
+
+/* ---------------- Pantalla d'inici i intro de Sarri Soft ----------------
+   El joc no arrenca fins que la intro crida onEnd. Amb ?intro=0 a l'adreça se la salta (per a proves). */
+let started=false;
+function startGame(){if(started)return;started=true;keys.clear();pressed.clear();anyKey=false;mclick=false;mdown=false;boot();}
+(function pressAnyKey(){
+  if(/[?&]intro=0(&|$)/.test(location.search)){startGame();return;}
+  const st={s:2,c:['#ffffff','#c8cce0'],b:1},cnv=mkc(VW,VH),c=c2d(cnv);let on=true;
+  function draw(t){if(!on)return;fit();c.fillStyle='#000';c.fillRect(0,0,VW,VH);if(((t/560)|0)%2===0)txt(c,'PREM QUALSEVOL TECLA',VW/2,VH/2-7,st,.5);
+    ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(cnv,0,0,cv.width,cv.height);requestAnimationFrame(draw);}
+  function begin(e){if(!on||(e&&e.repeat))return;on=false;removeEventListener('keydown',begin,true);removeEventListener('pointerdown',begin,true);
+    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+    if(window.SarriSoftIntro){try{SarriSoftIntro.play({onEnd:startGame});return;}catch(err){}}startGame();}
+  addEventListener('keydown',begin,true);addEventListener('pointerdown',begin,true);requestAnimationFrame(draw);})();

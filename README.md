@@ -1,7 +1,7 @@
 # Politic Fighter 29N
 
 Joc de lluita en pixel art amb els candidats de les eleccions generals del 29N, davant del Congrés dels Diputats.
-Un joc d'Estudi Sarri.
+Un joc de Sarri Soft · 2026.
 
 **Juga-hi:** visita la pàgina de GitHub Pages del repositori. Des del menú, *Descarrega el joc* et baixa un únic fitxer HTML per jugar des del teu ordinador sense internet.
 
@@ -60,5 +60,7 @@ Després de canviar-lo, executa:
 ```bash
 ./build.sh
 ```
+
+La intro animada de Sarri Soft és a `vendor/sarrisoft-intro.js` i `build.sh` la inclou dins d'`index.html` sense modificar-la. El joc mostra «Prem qualsevol tecla», fa sonar la intro i no arrenca fins que acaba. Per saltar-la mentre desenvolupes, obre `index.html?intro=0`.
 
 Això torna a generar `index.html`, que és el fitxer que publica GitHub Pages. No té dependències ni cal instal·lar res.
