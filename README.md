@@ -31,7 +31,7 @@ Al mòbil hi ha un joystick i botons tàctils.
 
 ## Joc en línia
 Funciona amb Supabase Realtime (canals de difusió i presència, sense comptes).
-Qui crea la partida fa córrer el combat i envia l'estat 10 vegades per segon; l'altre envia les seves tecles (com a màxim 12 vegades per segon), per quedar dins del límit de missatges del pla gratuït.
+Qui crea la partida fa córrer el combat i n'envia l'estat; l'altre envia les seves tecles. Els dos jugadors es troben a través de Supabase i, tot seguit, intenten obrir una **connexió directa** entre els dos dispositius (WebRTC, amb els servidors STUN públics de Google). Si s'obre, l'estat hi va 30 vegades per segon i les tecles a l'instant, sense passar pel servidor ni gastar missatges del pla gratuït. Si la xarxa no ho permet, tot continua passant per Supabase: l'estat 10 vegades per segon i les tecles com a màxim 12 vegades per segon. A baix a la dreta de la pantalla s'indica quina de les dues connexions s'està fent servir.
 La llibreria `vendor/supabase.js` (supabase-js 2.45.4, llicència MIT a `vendor/SUPABASE_LICENSE`) va inclosa al repositori.
 Per provar-ho en un sol ordinador sense internet: obre `index.html?net=local` en dues pestanyes del mateix navegador.
 

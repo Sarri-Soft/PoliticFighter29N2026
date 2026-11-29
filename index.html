@@ -2983,7 +2983,7 @@ function startGame(){if(started)return;started=true;keys.clear();pressed.clear()
 const NETCFG={url:'https://nttmojdapmseghvhdkcq.supabase.co',key:'sb_publishable_FCe3iwSXvI5ieX88_E4uTQ_cKzrsXv0',lib:'vendor/supabase.js',rate:1/10};
 const NETMODE=(()=>{try{return new URLSearchParams(location.search).get('net')||'';}catch(e){return'';}})();
 const NET_OK=NETMODE==='local'||!/claude/i.test(location.hostname||'');
-const NETS={room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],sendT:0,kaT:0,rin:null,gin:null,status:''};
+const NETS={room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],sendT:0,kaT:0,rin:null,gin:null,status:'',p2p:null,dc:null,stq:0,stqIn:0,inq:0,inqIn:0};
 let SBCLIENT=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('load'));document.head.appendChild(s);});}
 async function sbClient(){if(SBCLIENT)return SBCLIENT;if(!window.supabase)await loadScript(window.__SBLIB?URL.createObjectURL(new Blob([window.__SBLIB],{type:'text/javascript'})):NETCFG.lib);SBCLIENT=window.supabase.createClient(NETCFG.url,NETCFG.key,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:50}}});return SBCLIENT;}
@@ -3004,8 +3004,35 @@ async function openRoom(code,role,h){const id=Math.random().toString(36).slice(2
   let closed=false;/* en sortir de la sala no s'ha d'interpretar el tancament com un error */
   ch.subscribe(async status=>{if(closed)return;h.status(status);if(status==='SUBSCRIBED'){try{await ch.track({id,role});}catch(e){}}});
   return{id,send:(e,d)=>{try{ch.send({type:'broadcast',event:'m',payload:{e,d}});}catch(_){}},leave:()=>{closed=true;try{ch.untrack();}catch(_){}try{sb.removeChannel(ch);}catch(_){}}};}
-function netSend(e,d){if(NETS.room)NETS.room.send(e,Object.assign({from:NETS.id},d||{}));}
-function netReset(){if(NETS.room)NETS.room.leave();Object.assign(NETS,{room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],status:''});}
+function netSend(e,d){const m=Object.assign({from:NETS.id},d||{});
+  if(NETS.dc&&P2PEV.has(e)&&NETS.dc.readyState==='open'){try{NETS.dc.send(JSON.stringify({e,d:m}));return;}catch(_){}}
+  if(NETS.room)NETS.room.send(e,m);}
+/* ---- connexió directa entre els dos jugadors (WebRTC) ----
+   Supabase només serveix perquè es trobin: s'hi envien l'oferta, la resposta i els candidats de connexió.
+   Quan el canal directe és obert, l'estat del combat i les tecles hi van per dins: sense límit de missatges,
+   30 estats per segon i les tecles a l'instant. Si la xarxa no deixa obrir-lo, tot continua passant pel servidor. */
+const RTCCFG={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+const P2PEV=new Set(['st','in']);
+function p2pClose(){const P=NETS.p2p;NETS.p2p=null;NETS.dc=null;if(P){try{if(P.dc)P.dc.close();}catch(_){}try{P.pc.close();}catch(_){}}}
+function p2pNew(peer){p2pClose();if(!window.RTCPeerConnection)return null;
+  let pc;try{pc=new RTCPeerConnection(RTCCFG);}catch(_){return null;}
+  const P={pc,dc:null,peer,ice:[]};NETS.p2p=P;
+  pc.onicecandidate=e=>{if(e.candidate&&NETS.p2p===P)netSend('ice',{to:P.peer,c:e.candidate.toJSON()});};
+  pc.onconnectionstatechange=()=>{if((pc.connectionState==='failed'||pc.connectionState==='closed')&&NETS.p2p===P)NETS.dc=null;};
+  return P;}
+function p2pWire(P,dc){P.dc=dc;dc.onopen=()=>{if(NETS.p2p===P)NETS.dc=dc;};dc.onclose=()=>{if(NETS.dc===dc)NETS.dc=null;};
+  dc.onmessage=ev=>{let m;try{m=JSON.parse(ev.data);}catch(_){return;}if(m&&m.e&&m.d)netMsg(m.e,m.d);};}
+function p2pFlush(P){const q=P.ice.splice(0);q.forEach(c=>P.pc.addIceCandidate(c).catch(()=>{}));}
+async function p2pOffer(peer){const P=p2pNew(peer);if(!P)return;
+  p2pWire(P,P.pc.createDataChannel('pf',{ordered:false,maxRetransmits:0}));
+  try{await P.pc.setLocalDescription(await P.pc.createOffer());netSend('rtc',{to:peer,sdp:P.pc.localDescription.toJSON()});}catch(_){}}
+async function p2pSignal(e,d){const P0=NETS.p2p;
+  if(e==='ice'){if(!d.c)return;if(P0&&P0.pc.remoteDescription)P0.pc.addIceCandidate(d.c).catch(()=>{});else if(P0)P0.ice.push(d.c);else (NETS.iceEarly=NETS.iceEarly||[]).push(d.c);return;}
+  const s=d.sdp;if(!s)return;
+  if(s.type==='offer'){const P=p2pNew(d.from);if(!P)return;if(NETS.iceEarly){P.ice.push(...NETS.iceEarly);NETS.iceEarly=null;}P.pc.ondatachannel=ev=>p2pWire(P,ev.channel);
+    try{await P.pc.setRemoteDescription(s);p2pFlush(P);await P.pc.setLocalDescription(await P.pc.createAnswer());netSend('rtc',{to:d.from,sdp:P.pc.localDescription.toJSON()});}catch(_){}}
+  else if(s.type==='answer'&&P0){try{await P0.pc.setRemoteDescription(s);p2pFlush(P0);}catch(_){}}}
+function netReset(){p2pClose();if(NETS.room)NETS.room.leave();Object.assign(NETS,{room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],status:'',stq:0,stqIn:0,inq:0,inqIn:0,iceEarly:null});}
 function netLeave(){netSend('bye',{});netReset();GM=null;touchEl.style.display='none';go('title');}
 async function netStart(role,code,tries){netReset();NETS.role=role;NETS.code=code;NETS.status='CONNECTANT AMB EL SERVIDOR...';NETS.srv='';NETS.tries=tries||0;
   try{const room=await openRoom(code,role,{status:s=>{if(NETS.role!==role||NETS.code!==code)return;
@@ -3020,20 +3047,22 @@ function netPeers(ps){if(NETS.role==='host'){const gs=ps.filter(p=>p.role==='gue
     /* si el convidat se n'ha anat abans de començar el combat, s'accepta el següent que entri */
     NETS.pres=gs.map(g=>g.id);
     if(NETS.peer&&!gs.some(g=>g.id===NETS.peer)&&gs.length&&SCR.name==='select'){NETS.peer=null;}
-    if(!NETS.peer&&gs.length){NETS.peer=gs[0].id;NETS.last=performance.now();netSend('welcome',{to:NETS.peer});netSelect();}
+    if(!NETS.peer&&gs.length){NETS.peer=gs[0].id;NETS.last=performance.now();netSend('welcome',{to:NETS.peer});p2pOffer(NETS.peer);netSelect();}
     for(const g of gs)if(g.id!==NETS.peer)netSend('full',{to:g.id});}}
 function netMsg(e,d){if(!d||d.from===NETS.id)return;if(NETS.peer&&d.from!==NETS.peer&&e!=='hello')return;if(d.to&&d.to!==NETS.id)return;NETS.last=performance.now();
   switch(e){
     case'hello':if(NETS.role==='host'&&NETS.peer&&d.from!==NETS.peer&&NETS.pres&&!NETS.pres.includes(NETS.peer)&&SCR.name==='select')NETS.peer=null;
-      if(NETS.role==='host'&&!NETS.peer){NETS.peer=d.from;netSend('welcome',{to:d.from});netSelect();}else if(NETS.role==='host'&&d.from!==NETS.peer)netSend('full',{to:d.from});break;
+      if(NETS.role==='host'&&!NETS.peer){NETS.peer=d.from;netSend('welcome',{to:d.from});p2pOffer(d.from);netSelect();}else if(NETS.role==='host'&&d.from!==NETS.peer)netSend('full',{to:d.from});break;
     case'welcome':if(NETS.role==='guest'&&!NETS.peer){NETS.peer=d.from;netSelect();}break;
     case'full':if(NETS.role==='guest'){NETS.status='AQUESTA PARTIDA JA ESTÀ PLENA';NETS.full=1;}break;
     case'pick':if(NETS.selA){const o=NETS.role==='host'?1:0;NETS.selA.sel[o]=d.id;NETS.selA.anim[o]=0;}break;
     case'ready':NETS.otherReady=d.id;if(NETS.selA){const o=NETS.role==='host'?1:0;NETS.selA.sel[o]=d.id;}hostTryStart();break;
     case'conflict':NETS.ready=false;NETS.otherReady=null;if(NETS.selA){NETS.selA.netMsg=d.msg;NETS.selA.netMsgT=3;}break;
     case'start':if(NETS.role==='guest'){NETS.snap=null;go('vs',{a:{id:d.a,ctrl:'p1'},b:{id:d.b,ctrl:'p2'},diff:'normal',label:'EN LÍNIA',net:1,netGuest:1});}break;
-    case'st':if(NETS.role==='guest')netSnapIn(d.s);break;
-    case'in':if(NETS.role==='host')NETS.rin=d;break;
+    case'rtc':case'ice':p2pSignal(e,d);break;
+    /* pel canal directe els missatges poden arribar desordenats: se'n descarten els antics */
+    case'st':if(NETS.role==='guest'&&!(d.q<=NETS.stqIn)){NETS.stqIn=d.q||NETS.stqIn;netSnapIn(d.s);}break;
+    case'in':if(NETS.role==='host'&&!(d.q<=NETS.inqIn)){NETS.inqIn=d.q||NETS.inqIn;NETS.rin=d;}break;
     case'end':if(NETS.role==='guest'){musPlay('win');go('netresult',{side:d.side});}break;
     case'again':if(SCR.name!=='select')netSelect();break;
     case'bye':NETS.lost=true;break;
@@ -3055,7 +3084,8 @@ function netRead(f){const i=f.inp,r=NETS.rin;if(!r||NETS.lost){for(const k in i)
 function netGuestInput(dt){const pf=NETS.gpf||(NETS.gpf={ctrl:'solo',inp:{}});readInput(pf);const i=pf.inp,G=NETS.gin||(NETS.gin={c:{},h:[0,0,0,0],dirty:true});
   const h=[i.left?1:0,i.right?1:0,i.up?1:0,i.down?1:0];if(h.join()!==G.h.join()){G.h=h;G.dirty=true;}
   for(const k of NETEDGE){const p=k==='up'?codesFor('solo','up').some(c=>pressed.has(c)):i[k];if(p){G.c[k]=(G.c[k]||0)+1;G.dirty=true;}}
-  NETS.sendT-=dt;if((G.dirty&&NETS.sendT<=0)||NETS.sendT<-.9){netSend('in',{h:G.h,c:G.c});G.dirty=false;NETS.sendT=1/12;}}
+  /* directa: s'envien a l'instant i es repeteixen cada 0,1 s per si se'n perd cap; pel servidor, com a màxim 12 per segon */
+  const dir=!!NETS.dc;NETS.sendT-=dt;if((G.dirty&&NETS.sendT<=0)||NETS.sendT<(dir?-.1:-.9)){netSend('in',{h:G.h,c:G.c,q:++NETS.inq});G.dirty=false;NETS.sendT=dir?0:1/12;}}
 /* instantànies de l'estat (amfitrió -> convidat) */
 const DROPF=new Set(['d','ai','inp','o','trail']),DROPM=new Set(['f','ents','events','parts']);
 function r2(v){return Number.isInteger(v)?v:Math.round(v*100)/100;}
@@ -3071,16 +3101,18 @@ function netRevive(S){const G=S.M;G.f=S.f;G.ents=S.e;G.parts=S.p;G.events=[];if(
     if(v.$f!==undefined&&Object.keys(v).length===1)return G.f[v.$f];if(v.$e!==undefined&&Object.keys(v).length===1)return G.ents[v.$e];for(const k in v)v[k]=fix(v[k]);return v;};
   for(const k in G)if(k!=='f'&&k!=='ents')G[k]=fix(G[k]);G.f.forEach(f=>{for(const k in f)if(k!=='o'&&k!=='d')f[k]=fix(f[k]);});G.ents.forEach(e=>{for(const k in e)e[k]=fix(e[k]);});return G;}
 function netSnapIn(S){let G;try{G=netRevive(S);}catch(e){return;}const old=NETS.snap;
-  NETS.snap={G,t:performance.now(),tx:G.f.map(f=>f.x),ty:G.f.map(f=>f.y),tc:G.cam,px:old?old.G.f.map(f=>f.x):G.f.map(f=>f.x),py:old?old.G.f.map(f=>f.y):G.f.map(f=>f.y),pc:old?old.G.cam:G.cam};
+  const now=performance.now();
+  NETS.snap={G,t:now,iv:old?clamp(now-old.t,15,150):NETCFG.rate*1000,tx:G.f.map(f=>f.x),ty:G.f.map(f=>f.y),tc:G.cam,px:old?old.G.f.map(f=>f.x):G.f.map(f=>f.x),py:old?old.G.f.map(f=>f.y):G.f.map(f=>f.y),pc:old?old.G.cam:G.cam};
   for(const s of S.sq||[]){if(s[0]==='s')sfx(s.slice(2),1);else fxs(s.slice(2));}
   musPlay(G.round>=3?'fight3':'fight');}
-function netHostTick(dt,M){NETS.sendT-=dt;if(NETS.sendT<=0){NETS.sendT=NETCFG.rate;netSend('st',{s:netSer(M)});}}
+function netHostTick(dt,M){NETS.sendT-=dt;if(NETS.sendT<=0){NETS.sendT=NETS.dc?1/30:NETCFG.rate;netSend('st',{s:netSer(M),q:++NETS.stq});}}
 /* sons de l'amfitrió que també ha d'escoltar el convidat */
 {const _sfx=sfx,_fxs=fxs;sfx=function(k,f){if(NETS.role==='host'&&GM&&GM.cfg&&GM.cfg.net&&NETS.sq.length<40)NETS.sq.push('s:'+k);return _sfx(k,f);};
   fxs=function(n){if(NETS.role==='host'&&GM&&GM.cfg&&GM.cfg.net&&NETS.sq.length<40)NETS.sq.push('f:'+n);return _fxs(n);};}
 /* senyal de vida i desconnexions */
 function netAlive(dt,quiet){if(!NETS.room||!NETS.peer)return;NETS.kaT-=dt;if(!quiet&&NETS.kaT<=0){NETS.kaT=1.5;netSend('ka',{});}if(performance.now()-NETS.last>7000)NETS.lost=true;}
 function netOverlay(){if(!NETS.room)return;
+  if(NETS.peer&&!NETS.lost)txt(gh,NETS.dc?'CONNEXIÓ DIRECTA':'CONNEXIÓ VIA SERVIDOR',476,262,NETS.dc?fst('#7dff8a',1,0):TS.dim,1);
   if(NETS.lost){dim(.7);panel(110,92,260,78,'#14163a','#e2202e');txt(gh,'L\'ALTRE JUGADOR',240,102,TS.mid,.5);txt(gh,'S\'HA DESCONNECTAT',240,120,TS.mid,.5);
     const f=UI.btns.length;bbtn('TORNA AL MENÚ',180,146,120,16,()=>netLeave());if(UI.focus<0||UI.focus<f)UI.focus=f;return;}
   if(NETS.quitAsk){dim(.6);panel(130,96,220,70,'#14163a','#ffd21e');txt(gh,'VOLS SORTIR DE LA PARTIDA?',240,106,TS.sb,.5);const f=UI.btns.length;
@@ -3119,7 +3151,7 @@ SCREENS.netjoin=()=>{codeIn.value='';return{back(){netReset();go('online');},dra
   bbtn('ENTRA',190,198,100,18,()=>netJoinGo());bbtn('ENRERE',4,252,50,14,()=>{netReset();go('online');},TS.s);}};};
 SCREENS.netview=()=>({back(){NETS.quitAsk=!NETS.quitAsk;},draw(dt){netGuestInput(dt);netAlive(dt,1);const S=NETS.snap;
   if(!S){dim(1);txt(gh,'ESPERANT L\'ALTRE JUGADOR...',240,128,Math.sin(scrT*4)>0?TS.y:TS.s,.5);netOverlay();return;}
-  const G=S.G,a=clamp((performance.now()-S.t)/(NETCFG.rate*1000),0,1);G.f.forEach((f,i)=>{f.x=lerp(S.px[i],S.tx[i],a);f.y=lerp(S.py[i],S.ty[i],a);});G.cam=lerp(S.pc,S.tc,a);
+  const G=S.G,a=clamp((performance.now()-S.t)/(S.iv||NETCFG.rate*1000),0,1);G.f.forEach((f,i)=>{f.x=lerp(S.px[i],S.tx[i],a);f.y=lerp(S.py[i],S.ty[i],a);});G.cam=lerp(S.pc,S.tc,a);
   GM=G;drawFight(G);drawHud(G);netOverlay();}});
 SCREENS.netresult=(a)=>({back(){NETS.quitAsk=!NETS.quitAsk;},draw(dt){netAlive(dt);const G=NETS.role==='guest'?(NETS.snap&&NETS.snap.G):GM;
   if(G){GM=G;drawFight(G);}const mine=(NETS.role==='host'?0:1)===a.side,w=G?G.f[a.side]:null;
