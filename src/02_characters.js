@@ -57,6 +57,10 @@ function prep(d){if(d.M)return d.M;const pants=d.dress?d.skin:(d.pants||d.suit);
 
 /* ---------------- Banderes ---------------- */
 const FLC={};function FM(h){return FLC[h]||(FLC[h]=M(h));}
+/* sigles de 3x5 píxels centrades a la bandera; y0 = fila superior */
+const FTX={P:'111101111100100',S:'111100111001111',O:'111101101101111',E:'111100110100111',R:'110101110101101',C:'111100100100111'};
+function flagTxt(str,i,j,w,y0){const W=str.length*4-1,x0=Math.round((w-W)/2),yy=j-Math.round(y0),xx=i-x0;if(yy<0||yy>4||xx<0||xx>=W||xx%4===3)return false;
+  const g=FTX[str[(xx/4)|0]];return !!g&&g[yy*3+xx%4]==='1';}
 function flagCol(k,i,j,w,h){
   if(k==='ikur'){if(Math.abs(i-w/2+.5)<2.1||Math.abs(j-h/2+.5)<2.1)return'#ffffff';const d=i*h/w;if(Math.abs(j-d)<2.3||Math.abs(j-(h-1-d))<2.3)return'#0a8a3a';return'#d52b1e';}
   {const dx=i-w/2+.5,dy=j-h/2+.5,ax=Math.abs(dx),ay=Math.abs(dy);
@@ -65,7 +69,8 @@ function flagCol(k,i,j,w,h){
   if(k==='lgtb')return['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787'][Math.min(5,Math.floor(j*6/h))];
   if(k==='can')return i<w/3?'#ffffff':i<w*2/3?'#0768a9':'#ffcc00';
   if(k==='pp'){if(Math.abs(dy+2-ax*.45)<1.3&&ax<w*.34)return'#1d8fe0';if(ay<1&&ax<1)return'#1d8fe0';return'#ffffff';}
-  if(k==='psoe'){if(Math.hypot(dx,dy+2)<h*.24)return(Math.hypot(dx-1,dy+3)<1.5)?'#ffd0d0':'#ffffff';if(ax<.8&&dy>0&&dy<h*.42)return'#ffffff';if(Math.abs(dy-2.5+dx*.6)<.8&&dx>0&&dx<4)return'#ffffff';return'#e30613';}
+  /* PSOE: rosa blanca a dalt i les sigles a sota, com a les banderes dels mítings */
+  if(k==='psoe'){const rr=Math.hypot(i-w/2+.5,j-h*.24);if(rr<2.4)return rr<1?'#e30613':'#ffffff';if(flagTxt('PSOE',i,j,w,h*.52))return'#ffffff';return'#e30613';}
   if(k==='vox'){const top=-h*.32,yy=dy-top;if(yy>=0&&yy<h*.64&&Math.abs(ax-(h*.64-yy)*.42)<1.2)return'#ffffff';return'#5aa832';}
   if(k==='arrano'){if((ax<1.4&&dy>-h*.32&&dy<h*.28)||(Math.abs(dy+ax*.35)<1.4&&ax<w*.4)||(Math.abs(dy-h*.22-ax*.15)<.9&&ax<w*.18)||Math.hypot(dx,dy+h*.36)<1.6)return'#141414';return'#ffd21e';}
   if(k==='junts'){if((Math.abs(dx-2)<1&&dy>-h*.3&&dy<h*.15)||(Math.hypot(dx+.5,dy-h*.15)<3&&Math.hypot(dx+.5,dy-h*.15)>1.6&&dy>h*.12))return'#ffffff';return'#00b5a5';}
@@ -73,7 +78,8 @@ function flagCol(k,i,j,w,h){
   if(k==='pnv'){const cx=w*.34,cy=h/2-.5,r=h*.42,x=i-cx,y=j-cy;
     if(x*x+y*y<=r*r){const s=y+Math.sin(x/r*PI)*r*.32;if(Math.abs(s)<r*.2)return'#ffffff';return s<0?'#be1824':'#046e44';}
     const tx=i-w*.68;if(tx>=0&&tx<w*.26&&((Math.abs(j-h*.36)<1.1)||(Math.abs(j-h*.66)<1.1))&&((tx|0)%3!==2))return'#1c1c19';return'#ffffff';}
-  if(k==='erc'){if(star(w/2,h/2,h*.32))return'#ffffff';return'#f5a800';}
+  /* ERC: estrella blanca petita i les sigles */
+  if(k==='erc'){if(star(w/2-.5,h*.22,2.4))return'#ffffff';if(flagTxt('ERC',i,j,w,h*.5))return'#ffffff';return'#f5a800';}
   if(k==='alhora'){const yy=dy+h*.32;if(yy>=0&&yy<h*.64&&(Math.abs(ax-yy*.42)<1.1||(Math.abs(dy-h*.08)<.7&&ax<yy*.42)))return'#ffffff';return'#5a5cf0';}
   if(k==='fem'){const r=Math.hypot(dx,dy+2.2);if(Math.abs(r-h*.2)<.9)return'#ffffff';if(ax<.8&&dy>h*.02&&dy<h*.4)return'#ffffff';if(ay-h*.3<.8&&Math.abs(dy-h*.28)<.8&&ax<2.5)return'#ffffff';return'#7a2a9a';}
   if(k==='podemos'){const r=Math.hypot(dx,dy);if(Math.abs(r-h*.32)<.9||Math.abs(r-h*.16)<.9)return'#ffffff';return'#6b2d8b';}}
