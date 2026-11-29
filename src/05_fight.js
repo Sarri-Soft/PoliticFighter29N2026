@@ -33,7 +33,9 @@ addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>keys.clear());
 function ptr(e){const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*VW;my=(e.clientY-r.top)/r.height*VH;}
 cv.addEventListener('pointermove',ptr);
-cv.addEventListener('pointerdown',e=>{ptr(e);initAudio();mdown=true;e.preventDefault();});
+cv.addEventListener('pointerdown',e=>{ptr(e);initAudio();mdown=true;e.preventDefault();
+  /* si la casella del codi té el focus (teclat del mòbil obert), tocar la pantalla el tanca perquè els botons responguin */
+  const ae=document.activeElement;if(ae&&ae.id==='codein')ae.blur();});
 cv.addEventListener('pointerup',e=>{ptr(e);if(mdown)mclick=true;mdown=false;});
 cv.addEventListener('pointerleave',()=>{mdown=false;});
 const KM={p1:{left:['KeyA'],right:['KeyD'],up:['KeyW'],down:['KeyS'],punch:['KeyF'],kick:['KeyG'],special:['KeyH']},

@@ -35,11 +35,16 @@ async function netStart(role,code,tries){netReset();NETS.role=role;NETS.code=cod
         else NETS.status='NO ES POT CONNECTAR AMB EL SERVIDOR ('+s+')';}},
     peers:ps=>netPeers(ps),msg:(e,d)=>netMsg(e,d)});NETS.room=room;NETS.id=room.id;NETS.t0=performance.now();}
   catch(e){NETS.status='NO S\'HA POGUT CONNECTAR';}}
-function netPeers(ps){if(NETS.role==='host'){const gs=ps.filter(p=>p.role==='guest');if(!NETS.peer&&gs.length){NETS.peer=gs[0].id;NETS.last=performance.now();netSend('welcome',{to:NETS.peer});netSelect();}
+function netPeers(ps){if(NETS.role==='host'){const gs=ps.filter(p=>p.role==='guest');
+    /* si el convidat se n'ha anat abans de començar el combat, s'accepta el següent que entri */
+    NETS.pres=gs.map(g=>g.id);
+    if(NETS.peer&&!gs.some(g=>g.id===NETS.peer)&&gs.length&&SCR.name==='select'){NETS.peer=null;}
+    if(!NETS.peer&&gs.length){NETS.peer=gs[0].id;NETS.last=performance.now();netSend('welcome',{to:NETS.peer});netSelect();}
     for(const g of gs)if(g.id!==NETS.peer)netSend('full',{to:g.id});}}
 function netMsg(e,d){if(!d||d.from===NETS.id)return;if(NETS.peer&&d.from!==NETS.peer&&e!=='hello')return;if(d.to&&d.to!==NETS.id)return;NETS.last=performance.now();
   switch(e){
-    case'hello':if(NETS.role==='host'&&!NETS.peer){NETS.peer=d.from;netSend('welcome',{to:d.from});netSelect();}else if(NETS.role==='host'&&d.from!==NETS.peer)netSend('full',{to:d.from});break;
+    case'hello':if(NETS.role==='host'&&NETS.peer&&d.from!==NETS.peer&&NETS.pres&&!NETS.pres.includes(NETS.peer)&&SCR.name==='select')NETS.peer=null;
+      if(NETS.role==='host'&&!NETS.peer){NETS.peer=d.from;netSend('welcome',{to:d.from});netSelect();}else if(NETS.role==='host'&&d.from!==NETS.peer)netSend('full',{to:d.from});break;
     case'welcome':if(NETS.role==='guest'&&!NETS.peer){NETS.peer=d.from;netSelect();}break;
     case'full':if(NETS.role==='guest'){NETS.status='AQUESTA PARTIDA JA ESTÀ PLENA';NETS.full=1;}break;
     case'pick':if(NETS.selA){const o=NETS.role==='host'?1:0;NETS.selA.sel[o]=d.id;NETS.selA.anim[o]=0;}break;
@@ -118,7 +123,9 @@ function netSrvLine(y){const t=NETS.srv==='ok'?'SERVIDOR: CONNECTAT':NETS.srv===
 const codeIn=document.getElementById('codein');
 codeIn.addEventListener('input',()=>{codeIn.value=codeIn.value.replace(/[^0-9]/g,'').slice(0,4);});
 codeIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();netJoinGo();}e.stopPropagation();});
-function netJoinGo(){const c=codeIn.value.replace(/[^0-9]/g,'');if(c.length!==4){sfx('block',1);return;}codeIn.blur();netStart('guest',c).then(()=>{netSend('hello',{});NETS.helloT=1;});NETS.code=c;}
+function netJoinGo(){const c=codeIn.value.replace(/[^0-9]/g,'');if(c.length!==4){sfx('block',1);return;}
+  /* si ja s'està entrant amb aquest codi, no es torna a començar (tindria una altra identitat i l'amfitrió la veuria com un tercer jugador) */
+  if(NETS.role==='guest'&&NETS.code===c&&NETS.room&&!NETS.full)return;codeIn.blur();netStart('guest',c).then(()=>{netSend('hello',{});NETS.helloT=1;});NETS.code=c;}
 SCREENS.netjoin=()=>{codeIn.value='';return{back(){netReset();go('online');},draw(dt){demo(dt);dim(.86);txt(gh,'UNEIX-T\'HI',240,14,TS.big3,.5);
   panel(120,56,240,136,'#14163a','#ffd21e');txt(gh,'ESCRIU EL CODI DE LA PARTIDA',240,66,TS.y,.5);
   const r=cv.getBoundingClientRect(),k=r.width/VW;Object.assign(codeIn.style,{display:'block',left:(150*k)+'px',top:(82*k)+'px',width:(180*k)+'px',height:(44*k)+'px',fontSize:(28*k)+'px'});
