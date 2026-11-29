@@ -26,9 +26,17 @@ function drawShout(e){const t=e.tgt,M=GM,lines=wrapText(e.txt,18),st={s:2,c:e.co
 function fitTxt(ctx,str,x,y,maxW,styles,al){for(const st of styles){if(txtW(str,st)<=maxW){txt(ctx,str,x,y,st,al);return;}}txt(ctx,str,x,y,styles[styles.length-1],al);}
 /* pilotes que sempre van cap al rival */
 /* la pilota corregeix la trajectòria fins a 0,3 s abans d'arribar: un salt o un pas enrere a l'últim moment l'esquiva */
-function homeBall(e,dt){const o=e.back?e.owner:e.tgt;if(!e.home||!o)return;e.el=(e.el||0)+dt;const rem=e.tt-e.el;if(rem<.3)return;
-  /* apunta a l'alçada de les espatlles: si t'ajups, la pilota et passa per sobre */
-  const ty=GY+o.y-74*scaleOf(o)*heightK(o.d);e.vx=(o.x-e.x)/rem;e.vy=(ty-e.y-.5*e.g*rem*rem)/rem;}
+/* La pilota apunta on seràs quan hi arribi: mesura com et mous (velocitat suavitzada) i ho preveu, també si saltes.
+   Corregeix la trajectòria fins a 0,3 s abans d'arribar: un canvi brusc a l'últim moment (ajupir-se, girar cua o aturar-se) l'esquiva.
+   Apunta a l'alçada de les espatlles: si t'ajups, et passa per sobre. */
+function homeBall(e,dt){const o=e.back?e.owner:e.tgt;if(!e.home||!o)return;e.el=(e.el||0)+dt;const rem=e.tt-e.el;
+  if(e.lx!==undefined&&dt>0){const v=(o.x-e.lx)/dt;e.tv=e.tv===undefined?v:e.tv+(v-e.tv)*Math.min(1,dt*8);}e.lx=o.x;
+  if(rem<.3)return;
+  let px=clamp(o.x+(e.tv||0)*rem,WALLL,WALLR);
+  /* el rival no pot travessar qui llança: la previsió no va mai per darrere seu */
+  if(!e.back&&e.owner&&e.dir0!==undefined&&(px-e.owner.x)*e.dir0<26)px=e.owner.x+e.dir0*26;
+  const py=o.y<0||o.vy<0?Math.min(0,o.y+o.vy*rem+.5*1100*rem*rem):0;
+  const ty=GY+py-74*scaleOf(o)*heightK(o.d);e.vx=(px-e.x)/rem;e.vy=(ty-e.y-.5*e.g*rem*rem)/rem;}
 function spawnFireball(f,o,aim){const M=GM;const x0=M.cam+70,y0=FLY-112,tt=.95+rnd()*.35,tx=aim?o.x+o.vx*.3+(rnd()-.5)*30:M.cam+30+rnd()*(VW-60),gg=320;
   ent({type:'fireball',x:x0,y:y0,vx:(tx-x0)/tt,vy:(GY-6-y0-.5*gg*tt*tt)/tt,g:gg,owner:f,tgt:o,t:3});fxs('fire');}
 const GPH=['VIVA','GALIZA','CEIBE!'],GST={s:2,c:['#ffffff','#d8f0ff','#5aa7dd'],o:'#0c1830',ow:2,b:1,sh:'#000000'},GWD=.6,GMV=1.9;
