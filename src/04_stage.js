@@ -216,13 +216,12 @@ function drawStageBack(g,cam,t,T,excite){
   g.drawImage((GM&&GM.lionsOut?STG.bldN:STG.bld)[t],bx,0);
   /* banderes */
   {const ft=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null;drawFlag(g,'esp',T,22,14,ft,2,bx+181,51);drawFlag(g,'eu',T+1.3,22,14,ft,2,bx+429,51);}
-  let r=null;
   /* terra amb perspectiva */
   const fl=STG.floor[t];for(let y=FLY;y<VH;y++)g.drawImage(fl,Math.round(80+cam*floorF(y)),y-FLY,VW,1,0,y,VW,1);
   /* públic */
   for(const p of STG.crowd){const up=!p.guard&&(excite>0?Math.sin(T*14+p.ph)>-.2:Math.sin(T*2.2+p.ph)>.86),c=p.g[t][up?1:0],bob=p.guard?0:Math.round(Math.sin(T*(excite>0?16:5)+p.ph)*(excite>0?1.2:.6));
     g.drawImage(c,bx+p.x+c.dx,p.y+c.dy-bob);}
-  /* l'afició amb banderes, una sola vegada (abans es dibuixava dins del bucle, un cop per cada persona del públic) */
+  /* l'afició amb banderes, per sobre del públic */
   drawFans(g,bx,t,T,excite);
 }
 /* primer pla i il·luminació (davant dels lluitadors) */

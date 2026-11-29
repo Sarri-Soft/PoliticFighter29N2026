@@ -64,3 +64,9 @@ Després de canviar-lo, executa:
 La intro animada de Sarri Soft és a `vendor/sarrisoft-intro.js` i `build.sh` la inclou dins d'`index.html` sense modificar-la. El joc mostra «Prem qualsevol tecla», fa sonar la intro i no arrenca fins que acaba. Per saltar-la mentre desenvolupes, obre `index.html?intro=0`.
 
 Això torna a generar `index.html`, que és el fitxer que publica GitHub Pages. No té dependències ni cal instal·lar res.
+
+### Rendiment als mòbils
+El joc ha d'anar a 30 fps o més en un mòbil normal. Per mantenir-ho:
+- No rasteritzis sprites a cada fotograma si es repeteixen: les banderes es dibuixen una sola vegada per fase de l'onada (`flagImg` / `drawFlag`) i després només es copien.
+- No posis crides de dibuix dins de bucles que no els toquen, com el del públic (`STG.crowd`).
+- Als dispositius tàctils el llenç intern és ×2–×3 i el navegador n'acaba l'escalat; a l'ordinador és més gran perquè es vegi més nítid.

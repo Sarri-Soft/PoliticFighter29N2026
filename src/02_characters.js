@@ -89,8 +89,7 @@ function flagSp(k,x,y,T,w,h,dir){x=Math.round(x);y=Math.round(y);dir=dir||1;
   for(let i=0;i<w;i++){const ph=T*8-i*.42,oy=Math.round(Math.sin(ph)*2.2*(i/w)),c=Math.cos(ph),t=i<2?3:c>.45?4:c<-.5?2:3;
     for(let j=0;j<h;j++){const xx=x+dir*i,yy=y+j+oy;if(xx<2||yy<2||xx>SPW-3||yy>SPH-3)continue;sMat[yy*SPW+xx]=FM(flagCol(k,i,j,w,h));sTn[yy*SPW+xx]=t;}}
   bb(Math.max(2,Math.min(x,x+dir*w)),Math.max(2,y-3),Math.min(SPW-3,Math.max(x,x+dir*w)),Math.min(SPH-3,y+h+3));}
-/* bandera onejant amb memòria cau: cada fase de l'onada (16 per període) i cada tint es dibuixen una sola vegada.
-   Abans es tornaven a rasteritzar a cada fotograma, i als mòbils això feia baixar molt els fotogrames per segon. */
+/* bandera onejant amb memòria cau: cada fase de l'onada (16 per període) i cada tint es rasteritzen una sola vegada */
 const FLAGIMG={};
 function flagImg(k,T,w,h,fx,mode){
   const N=16,PER=PI*2/8,ph=((Math.floor(T/PER*N)%N)+N)%N,key=k+'|'+w+'|'+h+'|'+ph+'|'+(mode|0)+'|'+(fx&&fx.tint?fx.tint.join(','):'');

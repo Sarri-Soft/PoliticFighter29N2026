@@ -952,8 +952,7 @@ function flagSp(k,x,y,T,w,h,dir){x=Math.round(x);y=Math.round(y);dir=dir||1;
   for(let i=0;i<w;i++){const ph=T*8-i*.42,oy=Math.round(Math.sin(ph)*2.2*(i/w)),c=Math.cos(ph),t=i<2?3:c>.45?4:c<-.5?2:3;
     for(let j=0;j<h;j++){const xx=x+dir*i,yy=y+j+oy;if(xx<2||yy<2||xx>SPW-3||yy>SPH-3)continue;sMat[yy*SPW+xx]=FM(flagCol(k,i,j,w,h));sTn[yy*SPW+xx]=t;}}
   bb(Math.max(2,Math.min(x,x+dir*w)),Math.max(2,y-3),Math.min(SPW-3,Math.max(x,x+dir*w)),Math.min(SPH-3,y+h+3));}
-/* bandera onejant amb memòria cau: cada fase de l'onada (16 per període) i cada tint es dibuixen una sola vegada.
-   Abans es tornaven a rasteritzar a cada fotograma, i als mòbils això feia baixar molt els fotogrames per segon. */
+/* bandera onejant amb memòria cau: cada fase de l'onada (16 per període) i cada tint es rasteritzen una sola vegada */
 const FLAGIMG={};
 function flagImg(k,T,w,h,fx,mode){
   const N=16,PER=PI*2/8,ph=((Math.floor(T/PER*N)%N)+N)%N,key=k+'|'+w+'|'+h+'|'+ph+'|'+(mode|0)+'|'+(fx&&fx.tint?fx.tint.join(','):'');
@@ -1468,13 +1467,12 @@ function drawStageBack(g,cam,t,T,excite){
   g.drawImage((GM&&GM.lionsOut?STG.bldN:STG.bld)[t],bx,0);
   /* banderes */
   {const ft=t==='night'?{tint:[30,40,110,.45]}:t==='sunset'?{tint:[255,150,90,.15]}:null;drawFlag(g,'esp',T,22,14,ft,2,bx+181,51);drawFlag(g,'eu',T+1.3,22,14,ft,2,bx+429,51);}
-  let r=null;
   /* terra amb perspectiva */
   const fl=STG.floor[t];for(let y=FLY;y<VH;y++)g.drawImage(fl,Math.round(80+cam*floorF(y)),y-FLY,VW,1,0,y,VW,1);
   /* públic */
   for(const p of STG.crowd){const up=!p.guard&&(excite>0?Math.sin(T*14+p.ph)>-.2:Math.sin(T*2.2+p.ph)>.86),c=p.g[t][up?1:0],bob=p.guard?0:Math.round(Math.sin(T*(excite>0?16:5)+p.ph)*(excite>0?1.2:.6));
     g.drawImage(c,bx+p.x+c.dx,p.y+c.dy-bob);}
-  /* l'afició amb banderes, una sola vegada (abans es dibuixava dins del bucle, un cop per cada persona del públic) */
+  /* l'afició amb banderes, per sobre del públic */
   drawFans(g,bx,t,T,excite);
 }
 /* primer pla i il·luminació (davant dels lluitadors) */
