@@ -86,7 +86,13 @@ padEl.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();padId=e.
 padEl.addEventListener('pointermove',e=>{if(e.pointerId===padId){e.preventDefault();padMove(e);}});
 padEl.addEventListener('pointerup',padEnd);padEl.addEventListener('pointercancel',padEnd);
 document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
-const isTouch=('ontouchstart'in window)||navigator.maxTouchPoints>0;
+/* Botons tàctils: només en mòbils i tauletes (punter principal tàctil). En un ordinador amb pantalla tàctil
+   apareixen si es toca la pantalla, i s'amaguen en tornar a fer servir el teclat o el ratolí. */
+let isTouch=COARSE;
+function setTouchUI(v){if(isTouch===v)return;isTouch=v;document.body.classList.toggle('touchui',v);}
+document.body.classList.toggle('touchui',isTouch);
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setTouchUI(true);else if(e.pointerType==='mouse'&&!COARSE)setTouchUI(false);},true);
+addEventListener('keydown',()=>{if(!COARSE)setTouchUI(false);},true);
 
 /* ---------------- Sprites d'efectes i attrezzo ---------------- */
 const FXS={};
