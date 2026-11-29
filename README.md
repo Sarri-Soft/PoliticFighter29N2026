@@ -61,6 +61,8 @@ Després de canviar-lo, executa:
 ./build.sh
 ```
 
+La imatge que es veu en compartir l'enllaç del joc (WhatsApp, xarxes) és `social.png` (1440×756); les etiquetes `og:` i `twitter:` són a `src/00_shell.html`.
+
 La intro animada de Sarri Soft és a `vendor/sarrisoft-intro.js` i `build.sh` la inclou dins d'`index.html` sense modificar-la. El joc mostra «Prem qualsevol tecla», fa sonar la intro i no arrenca fins que acaba. Per saltar-la mentre desenvolupes, obre `index.html?intro=0`.
 
 Això torna a generar `index.html`, que és el fitxer que publica GitHub Pages. No té dependències ni cal instal·lar res.
