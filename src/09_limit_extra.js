@@ -25,8 +25,10 @@ function drawShout(e){const t=e.tgt,M=GM,lines=wrapText(e.txt,18),st={s:2,c:e.co
 /* text que cap en un ample */
 function fitTxt(ctx,str,x,y,maxW,styles,al){for(const st of styles){if(txtW(str,st)<=maxW){txt(ctx,str,x,y,st,al);return;}}txt(ctx,str,x,y,styles[styles.length-1],al);}
 /* pilotes que sempre van cap al rival */
-function homeBall(e,dt){const o=e.back?e.owner:e.tgt;if(!e.home||!o)return;e.el=(e.el||0)+dt;const rem=e.tt-e.el;if(rem<.06)return;
-  const ty=GY+o.y-58*scaleOf(o)*heightK(o.d);e.vx=(o.x-e.x)/rem;e.vy=(ty-e.y-.5*e.g*rem*rem)/rem;}
+/* la pilota corregeix la trajectòria fins a 0,3 s abans d'arribar: un salt o un pas enrere a l'últim moment l'esquiva */
+function homeBall(e,dt){const o=e.back?e.owner:e.tgt;if(!e.home||!o)return;e.el=(e.el||0)+dt;const rem=e.tt-e.el;if(rem<.3)return;
+  /* apunta a l'alçada de les espatlles: si t'ajups, la pilota et passa per sobre */
+  const ty=GY+o.y-74*scaleOf(o)*heightK(o.d);e.vx=(o.x-e.x)/rem;e.vy=(ty-e.y-.5*e.g*rem*rem)/rem;}
 function spawnFireball(f,o,aim){const M=GM;const x0=M.cam+70,y0=FLY-112,tt=.95+rnd()*.35,tx=aim?o.x+o.vx*.3+(rnd()-.5)*30:M.cam+30+rnd()*(VW-60),gg=320;
   ent({type:'fireball',x:x0,y:y0,vx:(tx-x0)/tt,vy:(GY-6-y0-.5*gg*tt*tt)/tt,g:gg,owner:f,tgt:o,t:3});fxs('fire');}
 const GPH=['VIVA','GALIZA','CEIBE!'],GST={s:2,c:['#ffffff','#d8f0ff','#5aa7dd'],o:'#0c1830',ow:2,b:1,sh:'#000000'},GWD=.6,GMV=1.9;

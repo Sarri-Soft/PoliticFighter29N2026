@@ -152,12 +152,14 @@ SCREENS.preview=(a)=>{let M,pv,stage;
     updGame(dt);if(M.phase!=='fight'){M.phase='fight';M.winner=null;}
     drawFight(M);drawHud(M);
     const d=C[a.id];
-    gh.fillStyle='rgba(8,6,30,.82)';gh.fillRect(0,0,VW,30);gh.fillStyle=d.col;gh.fillRect(0,29,VW,1);
-    {const tt=a.limit?'LÍMIT: '+limName(a.id,a.rival):'DEMOSTRACIÓ · '+d.pw;txt(gh,tt,240,4,tt.length>30?TS.sb:TS.midw,.5);}txt(gh,d.name+' · '+d.party+(a.id==='abascal'||(a.limit&&a.id==='sanchez')?'  (CONTRA '+C[a.rival].name+')':''),240,21,TS.dim,.5);
-    gh.fillStyle='rgba(8,6,30,.82)';gh.fillRect(0,228,VW,42);gh.fillStyle=d.col;gh.fillRect(0,228,VW,1);
-    wrapText(a.limit?limDesc(a.id,a.rival):d.pd,78).forEach((l,i)=>txt(gh,l,240,231+i*9,TS.s,.5));
-    if(a.limit)txt(gh,'UNA SOLA VEGADA · 3A RONDA · MENYS DEL 50% DE VIDA · BARRA PLENA',240,34,fst('#ff8ac8',1,1),.5);
-    bbtn('REPETEIX',120,251,110,16,()=>{GM=null;a.vq=0;start();});bbtn('TORNA A LA SELECCIÓ',240,251,130,16,()=>this.back());
+    const HB=a.limit?45:32;gh.fillStyle='rgba(8,6,30,.82)';gh.fillRect(0,0,VW,HB);gh.fillStyle=d.col;gh.fillRect(0,HB-1,VW,1);
+    {const tt=a.limit?'LÍMIT: '+limName(a.id,a.rival):'DEMOSTRACIÓ · '+d.pw;txt(gh,tt,240,4,tt.length>30?TS.sb:TS.midw,.5);}txt(gh,d.name+' · '+d.party+(a.id==='abascal'||(a.limit&&a.id==='sanchez')?'  (CONTRA '+C[a.rival].name+')':''),240,23,TS.dim,.5);
+    /* franja inferior: tantes línies com calgui, sempre per sobre dels botons */
+    const DL=wrapText(a.limit?limDesc(a.id,a.rival):d.pd,78),ty=249-DL.length*9;
+    gh.fillStyle='rgba(8,6,30,.82)';gh.fillRect(0,ty-4,VW,VH-ty+4);gh.fillStyle=d.col;gh.fillRect(0,ty-4,VW,1);
+    DL.forEach((l,i)=>txt(gh,l,240,ty+i*9,TS.s,.5));
+    if(a.limit)txt(gh,'UNA SOLA VEGADA · 3A RONDA · MENYS DEL 50% DE VIDA · BARRA PLENA',240,35,fst('#ff8ac8',1,1),.5);
+    bbtn('REPETEIX',120,252,110,15,()=>{GM=null;a.vq=0;start();});bbtn('TORNA A LA SELECCIÓ',240,252,130,15,()=>this.back());
   }};};
 function fight(cfg){lastCfg=cfg;cfg.onEnd=(side,w,M)=>{M.phase='done';go('result',{w});};go('vs',cfg);}
 
