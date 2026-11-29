@@ -50,7 +50,7 @@ canvas{width:100%;height:100%;display:block;cursor:pointer}
 <body>
 <div id="wrap">
 <canvas id="c" width="1920" height="1080"></canvas>
-<input id="codein" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="Codi de la partida">
+<input id="codein" maxlength="4" autocomplete="off" spellcheck="false" inputmode="numeric" pattern="[0-9]*" aria-label="Codi de la partida (4 xifres)">
 </div>
 <div id="touch">
 <div id="pad"><div id="knob"></div></div>
@@ -2978,7 +2978,8 @@ const NETS={room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAs
 let SBCLIENT=null;
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('load'));document.head.appendChild(s);});}
 async function sbClient(){if(SBCLIENT)return SBCLIENT;if(!window.supabase)await loadScript(window.__SBLIB?URL.createObjectURL(new Blob([window.__SBLIB],{type:'text/javascript'})):NETCFG.lib);SBCLIENT=window.supabase.createClient(NETCFG.url,NETCFG.key,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:50}}});return SBCLIENT;}
-function netCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=A[(Math.random()*A.length)|0];return s;}
+/* codi d'amic: 4 xifres, sense lletres que es puguin confondre amb números */
+function netCode(){return String(Math.floor(Math.random()*10000)).padStart(4,'0');}
 /* sala: dues implementacions amb la mateixa interfície */
 async function openRoom(code,role,h){const id=Math.random().toString(36).slice(2,10);
   if(NETMODE==='local'){const bc=new BroadcastChannel('pf29n-'+code),peers=new Map();const now=()=>performance.now();
@@ -2991,13 +2992,19 @@ async function openRoom(code,role,h){const id=Math.random().toString(36).slice(2
   const ch=sb.channel('pf29n-'+code,{config:{broadcast:{self:false,ack:false},presence:{key:id}}});
   ch.on('broadcast',{event:'m'},msg=>{const p=msg&&msg.payload;if(p)h.msg(p.e,p.d);});
   ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState(),out=[];for(const k in st){const a=st[k];if(a&&a[0])out.push({id:a[0].id||k,role:a[0].role});}h.peers(out);});
-  ch.subscribe(async status=>{h.status(status);if(status==='SUBSCRIBED'){try{await ch.track({id,role});}catch(e){}}});
-  return{id,send:(e,d)=>{try{ch.send({type:'broadcast',event:'m',payload:{e,d}});}catch(_){}},leave:()=>{try{ch.untrack();}catch(_){}try{sb.removeChannel(ch);}catch(_){}}};}
+  let closed=false;/* en sortir de la sala no s'ha d'interpretar el tancament com un error */
+  ch.subscribe(async status=>{if(closed)return;h.status(status);if(status==='SUBSCRIBED'){try{await ch.track({id,role});}catch(e){}}});
+  return{id,send:(e,d)=>{try{ch.send({type:'broadcast',event:'m',payload:{e,d}});}catch(_){}},leave:()=>{closed=true;try{ch.untrack();}catch(_){}try{sb.removeChannel(ch);}catch(_){}}};}
 function netSend(e,d){if(NETS.room)NETS.room.send(e,Object.assign({from:NETS.id},d||{}));}
 function netReset(){if(NETS.room)NETS.room.leave();Object.assign(NETS,{room:null,role:null,code:'',id:'',peer:null,last:0,lost:false,quitAsk:false,ready:false,otherReady:null,selA:null,snap:null,sq:[],status:''});}
 function netLeave(){netSend('bye',{});netReset();GM=null;touchEl.style.display='none';go('title');}
-async function netStart(role,code){netReset();NETS.role=role;NETS.code=code;NETS.status='CONNECTANT...';
-  try{const room=await openRoom(code,role,{status:s=>{if(s==='SUBSCRIBED')NETS.status=role==='host'?'ESPERANT L\'ALTRE JUGADOR...':'BUSCANT LA PARTIDA...';else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')NETS.status='ERROR DE CONNEXIÓ';},
+async function netStart(role,code,tries){netReset();NETS.role=role;NETS.code=code;NETS.status='CONNECTANT AMB EL SERVIDOR...';NETS.srv='';NETS.tries=tries||0;
+  try{const room=await openRoom(code,role,{status:s=>{if(NETS.role!==role||NETS.code!==code)return;
+      if(s==='SUBSCRIBED'){NETS.srv='ok';NETS.subT=performance.now();NETS.status=role==='host'?'ESPERANT L\'ALTRE JUGADOR...':'BUSCANT LA PARTIDA '+code+'...';}
+      else if((s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED')&&!NETS.peer){NETS.srv='err';
+        /* si el servidor falla, es torna a provar sol unes quantes vegades */
+        if(NETS.tries<4){NETS.status='ERROR DE CONNEXIÓ ('+s+') · TORNANT-HO A PROVAR...';const t=NETS.tries+1;setTimeout(()=>{if(NETS.role===role&&NETS.code===code&&!NETS.peer){netStart(role,code,t).then(()=>{if(role==='guest'){netSend('hello',{});NETS.helloT=1;}});}},2000);}
+        else NETS.status='NO ES POT CONNECTAR AMB EL SERVIDOR ('+s+')';}},
     peers:ps=>netPeers(ps),msg:(e,d)=>netMsg(e,d)});NETS.room=room;NETS.id=room.id;NETS.t0=performance.now();}
   catch(e){NETS.status='NO S\'HA POGUT CONNECTAR';}}
 function netPeers(ps){if(NETS.role==='host'){const gs=ps.filter(p=>p.role==='guest');if(!NETS.peer&&gs.length){NETS.peer=gs[0].id;NETS.last=performance.now();netSend('welcome',{to:NETS.peer});netSelect();}
@@ -3076,19 +3083,22 @@ SCREENS.online=()=>({back(){go('title');},draw(dt){demo(dt);dim(.86);txt(gh,'JUG
 SCREENS.nethost=()=>({back(){netReset();go('online');},draw(dt){demo(dt);dim(.86);txt(gh,'PARTIDA CREADA',240,14,TS.big3,.5);
   panel(120,56,240,130,'#14163a','#ffd21e');txt(gh,'CODI DE LA PARTIDA',240,66,TS.y,.5);
   txtS(gh,NETS.code,240,108,{s:6,c:['#ffffff','#fff0a0','#ffb02a'],o:'#1c0c30',ow:2,b:1,sp:2,sh:'#000000'},1);
-  txt(gh,'DONA AQUEST CODI A L\'ALTRE JUGADOR',240,146,TS.s,.5);txt(gh,NETS.status+(NETS.status.endsWith('...')?'':''),240,164,Math.sin(scrT*4)>0?TS.y:TS.s,.5);
+  txt(gh,'DONA AQUEST CODI A L\'ALTRE JUGADOR',240,146,TS.s,.5);txt(gh,NETS.status,240,160,NETS.srv==='err'?fst('#ff8a8a',1,1):(Math.sin(scrT*4)>0?TS.y:TS.s),.5);netSrvLine(174);
   bbtn('CANCEL·LA',200,250,80,15,()=>{netReset();go('online');},TS.s);}});
+/* línia d'estat del servidor, per saber si el problema és la connexió o el codi */
+function netSrvLine(y){const t=NETS.srv==='ok'?'SERVIDOR: CONNECTAT':NETS.srv==='err'?'SERVIDOR: ERROR':'SERVIDOR: CONNECTANT...';txt(gh,t,240,y,NETS.srv==='ok'?fst('#7dff8a',1,0):NETS.srv==='err'?fst('#ff8a8a',1,0):TS.dim,.5);}
 const codeIn=document.getElementById('codein');
-codeIn.addEventListener('input',()=>{codeIn.value=codeIn.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);});
+codeIn.addEventListener('input',()=>{codeIn.value=codeIn.value.replace(/[^0-9]/g,'').slice(0,4);});
 codeIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();netJoinGo();}e.stopPropagation();});
-function netJoinGo(){const c=codeIn.value.trim().toUpperCase();if(c.length!==4){sfx('block',1);return;}codeIn.blur();netStart('guest',c).then(()=>{netSend('hello',{});NETS.helloT=1;});NETS.code=c;}
+function netJoinGo(){const c=codeIn.value.replace(/[^0-9]/g,'');if(c.length!==4){sfx('block',1);return;}codeIn.blur();netStart('guest',c).then(()=>{netSend('hello',{});NETS.helloT=1;});NETS.code=c;}
 SCREENS.netjoin=()=>{codeIn.value='';return{back(){netReset();go('online');},draw(dt){demo(dt);dim(.86);txt(gh,'UNEIX-T\'HI',240,14,TS.big3,.5);
   panel(120,56,240,136,'#14163a','#ffd21e');txt(gh,'ESCRIU EL CODI DE LA PARTIDA',240,66,TS.y,.5);
   const r=cv.getBoundingClientRect(),k=r.width/VW;Object.assign(codeIn.style,{display:'block',left:(150*k)+'px',top:(82*k)+'px',width:(180*k)+'px',height:(44*k)+'px',fontSize:(28*k)+'px'});
   if(document.activeElement===codeIn)UI.block=true;
   if(NETS.role==='guest'){txt(gh,NETS.status,240,160,NETS.full?fst('#ff8a8a',1,1):(Math.sin(scrT*4)>0?TS.y:TS.s),.5);
-    if(NETS.helloT!==undefined&&!NETS.peer){NETS.helloT-=dt;if(NETS.helloT<=0){NETS.helloT=1;netSend('hello',{});}if(performance.now()-NETS.t0>9000&&!NETS.full)NETS.status='NO S\'HA TROBAT CAP PARTIDA AMB AQUEST CODI';}}
-  else txt(gh,'TOCA LA CASELLA PER ESCRIURE',240,160,TS.dim,.5);
+    if(NETS.helloT!==undefined&&!NETS.peer){NETS.helloT-=dt;if(NETS.helloT<=0){NETS.helloT=1;netSend('hello',{});}if(NETS.srv==='ok'&&performance.now()-NETS.subT>8000&&!NETS.full)NETS.status='NO S\'HA TROBAT CAP PARTIDA AMB EL CODI '+NETS.code;}
+    netSrvLine(178);}
+  else txt(gh,'ESCRIU LES 4 XIFRES DEL CODI',240,160,TS.dim,.5);
   bbtn('ENTRA',190,198,100,18,()=>netJoinGo());bbtn('ENRERE',4,252,50,14,()=>{netReset();go('online');},TS.s);}};};
 SCREENS.netview=()=>({back(){NETS.quitAsk=!NETS.quitAsk;},draw(dt){netGuestInput(dt);netAlive(dt,1);const S=NETS.snap;
   if(!S){dim(1);txt(gh,'ESPERANT L\'ALTRE JUGADOR...',240,128,Math.sin(scrT*4)>0?TS.y:TS.s,.5);netOverlay();return;}

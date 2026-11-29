@@ -9,7 +9,7 @@ Un joc de Sarri Soft · 2026.
 - 1 jugador contra la màquina (fàcil, normal, difícil)
 - 2 jugadors al mateix dispositiu (teclat o dos comandaments)
 - Torneig de 4, 8 o 12 participants
-- **En línia amb codi d'amic:** un jugador crea la partida i rep un codi de 4 lletres; l'altre l'escriu a *Jugar en línia → Uneix-t'hi*
+- **En línia amb codi d'amic:** un jugador crea la partida i rep un codi de 4 xifres; l'altre l'escriu a *Jugar en línia → Uneix-t'hi*. A sota del codi es veu si el servidor està connectat; si falla, el joc ho torna a provar sol.
 
 15 candidats en un sol menú. Els del mateix partit (PP, PSOE, VOX) no es poden enfrontar.
 
