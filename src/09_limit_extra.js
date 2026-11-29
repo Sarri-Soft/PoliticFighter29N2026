@@ -11,7 +11,8 @@ function regoShout(t){const id=t.id,M=GM;
   else if(id==='nogueras'||id==='graupera'){freeze(t,5,'cheer','VISCA CATALUNYA LLIURE!','#1e4fc4');burst(t.x,GY-80,['#ffd21e','#c60b1e','#1e4fc4'],30,220,{conf:1,ph:0,t:2.5,gr:140});}
   else if(id==='matute'){freeze(t,5,'cheer','GORA EUSKAL HERRIA ASKATUTA!','#0a7a3a');burst(t.x,GY-80,['#d52b1e','#0a8a3a','#ffffff'],30,220,{conf:1,ph:0,t:2.5,gr:140});}
   else if(id==='vaquero'){freeze(t,5,'cheer','GORA EUSKADI ASKATUTA!','#0a7a3a');burst(t.x,GY-80,['#d52b1e','#0a8a3a','#ffffff'],30,220,{conf:1,ph:0,t:2.5,gr:140});}
-  else if(id==='rufian'){freeze(t,5,'cheer');ent({type:'junq',x:t.face>0?M.cam-30:M.cam+VW+30,tgt:t,t:5,face:t.face});}
+  /* el Rufián espera quiet fins que el Junqueras se li posa darrere; llavors aixeca l'estelada i crida */
+  else if(id==='rufian'){freeze(t,5,'wait');ent({type:'junq',x:t.face>0?M.cam-30:M.cam+VW+30,tgt:t,t:5,face:t.face});}
   else freeze(t,5,'think','...?','#6a5aa0');
   sfx('win');}
 function drawShout(e){const t=e.tgt,M=GM,lines=wrapText(e.txt,18),st={s:2,c:e.col,b:1},lw=Math.max(...lines.map(l=>txtW(l,st))),w=lw+18,h=lines.length*18+10;

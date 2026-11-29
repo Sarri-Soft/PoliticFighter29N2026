@@ -25,7 +25,7 @@ function fighterPose(f){
     default:if(f.fx.frozen>0){const k=f.frz||'stun';
       if(k==='kneel'){p=PO.kneel;ex='hit';}else if(k==='cheer'){p=Object.assign({},PO.cheer);if(CHEERFLAG[f.id]){o.flag=CHEERFLAG[f.id];p.aN1=-155;p.aN2=-175;}p.aN1+=Math.sin(T*10)*6;p.aF1+=Math.sin(T*10+1)*6;ex='shout';}
       else if(k==='think'){p=Object.assign({},PO.think);p.head+=Math.sin(T*2)*4;ex='n';}else if(k==='heart'){p=idlePose(T*.5);p.lean=-6+Math.sin(T*3)*4;ex='win';}
-      else if(k==='hands'){p=Object.assign({},PO.cheer);ex='hit';}else{p=mix(I,PO.stun,1);p.head+=Math.sin(q12(T)*6)*8;ex='hit';}}else if(f.guard>0){p=mix(I,PO.block,.9);ex='atk';}else if(f.land>0)p=mix(I,PO.crouch,.5);else if(f.blink<0)ex='blink';
+      else if(k==='hands'){p=Object.assign({},PO.cheer);ex='hit';}else if(k==='wait'){p=idlePose(T);ex='n';}else{p=mix(I,PO.stun,1);p.head+=Math.sin(q12(T)*6)*8;ex='hit';}}else if(f.guard>0){p=mix(I,PO.block,.9);ex='atk';}else if(f.land>0)p=mix(I,PO.crouch,.5);else if(f.blink<0)ex='blink';
   }
   if(f.fx.flag>0&&st!=='ko'&&st!=='hit'){p=Object.assign({},p);p.aN1=-155;p.aN2=-175+Math.sin(T*5)*5;o.flag='gal';}
   o.ex=ex;o.messy=f.messy;o.air=air;if(f.fx.gloves>0)o.gloves=1;

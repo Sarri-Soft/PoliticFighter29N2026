@@ -70,7 +70,7 @@ function updEnts(dt){const M=GM;if(M.bw>0)M.bw-=dt;if(M.night>0)M.night-=dt;M.li
         if(rnd()<dt*40)M.parts.push({x:e.x,y:GY-20-rnd()*24,vx:-e.dir*30,vy:-40*rnd(),t:.3,c:rnd()<.5?'#ff7a1a':'#ffd21e',w:2,h:2});if(Math.abs(e.x-M.cam-VW/2)>VW)dead=true;break;
       case'npc':if(e.who==='aznar'&&e.shoot>-1){e.shoot-=dt;if(e.shoot<=0&&!e.shot){e.shot=1;fxs('gun');say(e.x,-150,'PAM!','#c81a2a',2);M.wflash=.3;M.shake=.55;M.zp=.3;M.zx=clamp(e.x-M.cam,80,VW-80);M.zy=GY-110;{const tx=e.x+e.face*RC.tip[0],ty=GY+RC.tip[1];shock(tx,ty,1);burst(tx,ty,['#ffffff','#ffe24a','#ff9a1e'],26,320);for(let i=0;i<8;i++)M.parts.push({x:tx,y:ty-6,vx:(rnd()-.5)*40,vy:-40-rnd()*50,t:1.6,c:'#cfcfd6',w:4,h:4});}for(let i=0;i<10;i++)M.parts.push({x:e.x+e.face*6,y:GY-128,vx:(rnd()-.5)*50,vy:-30-rnd()*40,t:.6,c:'#d8d8d8',w:3,h:3});}}
         if(e.ghost&&rnd()<dt*30)M.parts.push({x:e.x+(rnd()-.5)*30,y:GY-rnd()*100,vx:(rnd()-.5)*10,vy:-20-rnd()*20,t:.8,c:rnd()<.5?'#2a1a3a':'#5a2a6a',w:3,h:3});break;
-      case'junq':{const tx=o.x-o.face*20;e.x+=Math.sign(tx-e.x)*Math.min(Math.abs(tx-e.x),220*dt);if(Math.abs(tx-e.x)<2&&!e.said){e.said=1;e.y=0;e.fx={frozen:9};ent({type:'shout',tgt:e,txt:'VISCA CATALUNYA LLIURE!',col:'#1e4fc4',t:3.8});burst(e.x,GY-80,['#ffd21e','#c60b1e','#1e4fc4'],30,220,{conf:1,ph:0,t:2.5,gr:140});}break;}
+      case'junq':{const tx=o.x-o.face*20;e.x+=Math.sign(tx-e.x)*Math.min(Math.abs(tx-e.x),220*dt);if(Math.abs(tx-e.x)<2&&!e.said){e.said=1;e.y=0;if(o.fx.frozen>0){o.frz='cheer';o.fx.frozen=Math.max(o.fx.frozen,3.2);M.ents=M.ents.filter(q=>!(q.type==='shout'&&q.tgt===o));ent({type:'shout',tgt:o,txt:'VISCA CATALUNYA LLIURE!',col:'#1e4fc4',t:Math.min(o.fx.frozen,3.8)});sfx('win');}burst(o.x,GY-80,['#ffd21e','#c60b1e','#1e4fc4'],30,220,{conf:1,ph:0,t:2.5,gr:140});}break;}
     }
     if(dead)M.ents.splice(k,1);}
 }
@@ -152,7 +152,7 @@ function drawEntsActors(M){/* personatges secundaris i lleons, a la capa d'actor
     if(e.type==='npc'){const d=C[e.who],p=e.who==='aznar'?keys2(e.age,[[0,idlePose(T)],[.25,PO.gunFwd],[.45,PO.gunFwd],[.65,PO.gunUp],[9,PO.gunUp]]):idlePose(T);if(e.ghost)ga.globalAlpha=.82*Math.min(1,e.age/.6,e.t/.6);else ga.globalAlpha=Math.min(1,e.age/.25,e.t/.3);
       renderChar(d,p,{ex:e.who==='aznar'?(e.shoot>0?'atk':'win'):'n',gun:e.who==='aznar'});const r=finish(e.ghost?{tint:[60,20,80,.25]}:{rim:1});putSprite(ga,r,x,GY,e.face);ga.globalAlpha=1;
       if(e.who==='aznar'&&e.shoot<=0&&e.shoot>-.14){const tx=Math.round(x+e.face*RC.tip[0]),ty=Math.round(GY+RC.tip[1]);ga.fillStyle='#fff6a0';ga.fillRect(tx-5,ty-1,11,3);ga.fillRect(tx-1,ty-6,3,11);ga.fillStyle='#ffffff';ga.fillRect(tx-2,ty-2,5,5);ga.fillStyle='#ff9a1e';ga.fillRect(tx-3,ty-8,1,3);ga.fillRect(tx+3,ty-8,1,3);}}
-    else if(e.type==='junq'){const tx=e.tgt.x-e.tgt.face*20,arr=Math.abs(tx-e.x)<3;renderChar(C.junqueras,arr?PO.cheer:walkPose(T*1.6,false),{ex:'shout'});putSprite(ga,finish(),x,GY,arr?e.tgt.face:(Math.sign(tx-e.x)||e.tgt.face));}
+    else if(e.type==='junq'){const tx=e.tgt.x-e.tgt.face*20,arr=Math.abs(tx-e.x)<3;renderChar(C.junqueras,arr?idlePose(T):walkPose(T*1.6,false),{ex:arr?'win':'n'});putSprite(ga,finish(),x,GY,arr?e.tgt.face:(Math.sign(tx-e.x)||e.tgt.face));}
     else if(e.type==='bull')drawBullE(e,x);
     else if(e.type==='lion')drawLionE(e,x);
   }
