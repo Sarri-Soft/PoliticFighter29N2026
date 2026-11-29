@@ -58,9 +58,12 @@ function prep(d){if(d.M)return d.M;const pants=d.dress?d.skin:(d.pants||d.suit);
 /* ---------------- Banderes ---------------- */
 const FLC={};function FM(h){return FLC[h]||(FLC[h]=M(h));}
 /* sigles de 3x5 píxels centrades a la bandera; y0 = fila superior */
-const FTX={P:'111101111100100',S:'111100111001111',O:'111101101101111',E:'111100110100111',R:'110101110101101',C:'111100100100111'};
+const FTX={H:'101101111101101',B:'110101110101110',I:'111010010010111',L:'100100100100111',D:'110101101101110',U:'101101101101111',P:'111101111100100',S:'111100111001111',O:'111101101101111',E:'111100110100111',R:'110101110101101',C:'111100100100111'};
 function flagTxt(str,i,j,w,y0){const W=str.length*4-1,x0=Math.round((w-W)/2),yy=j-Math.round(y0),xx=i-x0;if(yy<0||yy>4||xx<0||xx>=W||xx%4===3)return false;
   const g=FTX[str[(xx/4)|0]];return !!g&&g[yy*3+xx%4]==='1';}
+/* estrella de cinc puntes dibuixada píxel a píxel (5x5, escalada si la bandera és gran); (cx,cy) = centre */
+const STAR5=['00100','11111','01110','01010','10001'];
+function star5(i,j,cx,cy,sc){const n=5*sc,l=Math.round(cx-n/2),t=Math.round(cy-n/2),u=Math.floor((i-l)/sc),v=Math.floor((j-t)/sc);return u>=0&&u<5&&v>=0&&v<5&&STAR5[v][u]==='1';}
 function flagCol(k,i,j,w,h){
   if(k==='ikur'){if(Math.abs(i-w/2+.5)<2.1||Math.abs(j-h/2+.5)<2.1)return'#ffffff';const d=i*h/w;if(Math.abs(j-d)<2.3||Math.abs(j-(h-1-d))<2.3)return'#0a8a3a';return'#d52b1e';}
   {const dx=i-w/2+.5,dy=j-h/2+.5,ax=Math.abs(dx),ay=Math.abs(dy);
@@ -72,7 +75,8 @@ function flagCol(k,i,j,w,h){
   /* PSOE: rosa blanca a dalt i les sigles a sota, com a les banderes dels mítings */
   if(k==='psoe'){const rr=Math.hypot(i-w/2+.5,j-h*.24);if(rr<2.4)return rr<1?'#e30613':'#ffffff';if(flagTxt('PSOE',i,j,w,h*.52))return'#ffffff';return'#e30613';}
   if(k==='vox'){const top=-h*.32,yy=dy-top;if(yy>=0&&yy<h*.64&&Math.abs(ax-(h*.64-yy)*.42)<1.2)return'#ffffff';return'#5aa832';}
-  if(k==='arrano'){if((ax<1.4&&dy>-h*.32&&dy<h*.28)||(Math.abs(dy+ax*.35)<1.4&&ax<w*.4)||(Math.abs(dy-h*.22-ax*.15)<.9&&ax<w*.18)||Math.hypot(dx,dy+h*.36)<1.6)return'#141414';return'#ffd21e';}
+  /* EH Bildu: el nom en verd (Pantone 2240) sobre blanc, en dues línies */
+  if(k==='bildu'){if(flagTxt('EH',i,j,w,h*.08)||flagTxt('BILDU',i,j,w,h*.55))return'#00a88f';return'#ffffff';}
   if(k==='junts'){if((Math.abs(dx-2)<1&&dy>-h*.3&&dy<h*.15)||(Math.hypot(dx+.5,dy-h*.15)<3&&Math.hypot(dx+.5,dy-h*.15)>1.6&&dy>h*.12))return'#ffffff';return'#00b5a5';}
   /* EAJ-PNB: cercle amb una ona vermella a dalt i una de verda a baix, separades per una franja blanca, i el text eaj/pnv */
   if(k==='pnv'){const cx=w*.34,cy=h/2-.5,r=h*.42,x=i-cx,y=j-cy;
@@ -82,12 +86,12 @@ function flagCol(k,i,j,w,h){
   if(k==='erc'){if(star(w/2-.5,h*.22,2.4))return'#ffffff';if(flagTxt('ERC',i,j,w,h*.5))return'#ffffff';return'#f5a800';}
   if(k==='alhora'){const yy=dy+h*.32;if(yy>=0&&yy<h*.64&&(Math.abs(ax-yy*.42)<1.1||(Math.abs(dy-h*.08)<.7&&ax<yy*.42)))return'#ffffff';return'#5a5cf0';}
   if(k==='fem'){const r=Math.hypot(dx,dy+2.2);if(Math.abs(r-h*.2)<.9)return'#ffffff';if(ax<.8&&dy>h*.02&&dy<h*.4)return'#ffffff';if(ay-h*.3<.8&&Math.abs(dy-h*.28)<.8&&ax<2.5)return'#ffffff';return'#7a2a9a';}
-  if(k==='podemos'){const r=Math.hypot(dx,dy);if(Math.abs(r-h*.32)<.9||Math.abs(r-h*.16)<.9)return'#ffffff';return'#6b2d8b';}}
-  if(k==='gal'){const dx=i-w/2+.5,dy=j-h/2+.5;if(Math.abs(dx)+Math.abs(dy)<4.2&&(Math.abs(dx)<1.6||Math.abs(dy)<1.6||Math.abs(dx)+Math.abs(dy)<3))return'#d4141c';if(Math.abs(j-i*h/w)<3)return'#3a9be0';return'#ffffff';}
+  if(k==='podemos'){const r=Math.hypot(dx,dy);if(r<=h*.42&&r>=h*.25)return'#ffffff';return'#6b2d8b';}}
+  if(k==='gal'){const sc=Math.max(1,Math.round(h/13));if(star5(i,j,w/2,h/2,sc))return'#d4141c';if(Math.abs(j-i*h/w)<h*.23)return'#3a9be0';return'#ffffff';}
   if(k==='fra'){const b=Math.round(h/4);if(Math.abs(i-w*.36)<4&&Math.abs(j-h/2+.5)<3.2||(Math.abs(i-w*.36)<7&&Math.abs(j-h/2+1.5)<1.2))return'#26222a';return(j<b||j>=h-b)?'#c60b1e':'#ffc400';}
   if(k==='esp'){const b=Math.round(h/4);if(j>=b&&j<h-b&&Math.abs(i-w*.3)<2&&Math.abs(j-h/2+.5)<2)return'#a8322a';return(j<b||j>=h-b)?'#c60b1e':'#ffc400';}
   if(k==='eu'){const dx=i-w/2+.5,dy=j-h/2+.5,r=Math.hypot(dx,dy*1.15);return(Math.abs(r-h*.3)<1&&((Math.atan2(dy,dx)/PI*6+12.25)%1)<.5)?'#ffd21e':'#1e3fae';}
-  if(k==='est'){const d=Math.abs(j-h/2+.5);if(i<(h/2-d)*1.1){const dx=i-h*.2,dy=j-h/2+.5;return(Math.abs(dx)+Math.abs(dy)<2.6&&(Math.abs(dx)<1||Math.abs(dy)<1||Math.abs(dx)+Math.abs(dy)<1.8))?'#ffffff':'#1e4fc4';}return((j*9/h)|0)%2?'#c60b1e':'#ffd21e';}
+  if(k==='est'){const d=Math.abs(j-h/2+.5),sc=Math.max(1,Math.round(h/13));if(i<(h/2-d)*1.1+(star5(i,j,h*.2+.5,h/2,sc)?2:0)){return star5(i,j,h*.2+.5,h/2,sc)?'#ffffff':'#1e4fc4';}return((j*9/h)|0)%2?'#c60b1e':'#ffd21e';}
   return'#ffffff';
 }
 /* bandera onejant dins del sprite actual; (x,y) cantonada del pal, dir sentit */
